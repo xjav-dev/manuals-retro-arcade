@@ -10,7 +10,7 @@ Nov 30, 2026 · @sam
 
 | Dificultat | ★☆☆ Fàcil |
 | --- | --- |
-| **Temps** | 1 o 2 sessions |
+| **Llargada** | 🧩 Curt |
 | **Què has de saber abans** | Res: és el primer joc. |
 | **Què aprendràs** | Crear personatges (sprites), moure'ls amb els botons, fer que xoquin, i comptar vides i punts. |
 

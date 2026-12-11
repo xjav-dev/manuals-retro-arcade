@@ -4,11 +4,11 @@ Manuals pas a pas per crear jocs amb blocs a [MakeCode Arcade](https://arcade.ma
 
 **Web dels manuals:** https://xjav-dev.github.io/manuals-retro-arcade/
 
-| Joc | Dificultat | Temps | Manual | PDF |
+| Joc | Dificultat | Llargada | Manual | PDF |
 | --- | --- | --- | --- | --- |
-| Batalla aèria | ★☆☆ Fàcil | 1 o 2 sessions | [web](jocs/batalla-aeria/index.html) | [PDF](jocs/batalla-aeria/manual.pdf) |
-| Corre i salta | ★★☆ Mitjana | 2 sessions | [web](jocs/corre-i-salta/index.html) | [PDF](jocs/corre-i-salta/manual.pdf) |
-| Tetris | ★★★ Difícil | 4 sessions o més | [web](jocs/tetris/index.html) | [PDF](jocs/tetris/manual.pdf) |
+| Batalla aèria | ★☆☆ Fàcil | 🧩 Curt | [web](jocs/batalla-aeria/index.html) | [PDF](jocs/batalla-aeria/manual.pdf) |
+| Corre i salta | ★★☆ Mitjana | 🧩🧩 Mitjà | [web](jocs/corre-i-salta/index.html) | [PDF](jocs/corre-i-salta/manual.pdf) |
+| Tetris | ★★★ Difícil | 🧩🧩🧩 Llarg | [web](jocs/tetris/index.html) | [PDF](jocs/tetris/manual.pdf) |
 
 Es recomana fer-los en aquest ordre: cada joc fa servir coses apreses a l'anterior.
 

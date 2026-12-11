@@ -10,7 +10,7 @@ Nov 30, 2026 · @sam
 
 | Dificultat | ★★☆ Mitjana |
 | --- | --- |
-| **Temps** | 2 sessions |
+| **Llargada** | 🧩🧩 Mitjà |
 | **Què has de saber abans** | Haver fet el joc de naus, o saber crear sprites i fer servir blocs com `on start` i `on A button pressed`. |
 | **Què aprendràs** | Com funcionen la gravetat i els salts, com fer que les coses surtin a l'atzar i com fer que un joc sigui cada vegada més difícil. |
 

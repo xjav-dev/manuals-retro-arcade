@@ -10,7 +10,7 @@ Nov 30, 2026 · @sam
 
 | Dificultat | ★★★ Difícil |
 | --- | --- |
-| **Temps** | 4 sessions o més |
+| **Llargada** | 🧩🧩🧩 Llarg |
 | **Què has de saber abans** | Haver fet els jocs de naus i de Corre i salta. |
 | **Què aprendràs** | Guardar moltes dades en una llista, crear les teves pròpies funcions i girar peces amb coordenades. |
 

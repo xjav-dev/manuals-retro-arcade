@@ -7,7 +7,7 @@
     python3 eines/construeix.py --nomes-html
 
 Fonts:
-    src/jocs.json        dades de cada joc (títol, dificultat, temps…)
+    src/jocs.json        dades de cada joc (títol, dificultat, llargada…)
     src/<id>.md          text del manual (exportat del document original)
     src/imatges.json     a quin fitxer de jocs/<id>/img/ correspon cada imatge
 Resultat:
@@ -29,6 +29,10 @@ PLACEHOLDER = re.compile(r"&#91;image: (.+?)\\\]")
 
 def estrelles(n):
     return "★" * n + "☆" * (3 - n)
+
+
+def peces(n):
+    return "🧩" * n
 
 
 def prepara_markdown(text, imatges):
@@ -73,7 +77,7 @@ def pagina_manual(joc, cos_html, seccions):
   <p class="avant">Manual de l'alumne · MakeCode Arcade i RETRO Arcade</p>
   <h1>{joc['titol']}</h1>
   <p class="xips"><span class="xip">Dificultat: <b>{estrelles(joc['estrelles'])} {joc['dificultat']}</b></span>
-  <span class="xip">Temps: <b>{joc['temps']}</b></span></p>
+  <span class="xip">Llargada: <b>{peces(joc['peces'])} {joc['llargada']}</b></span></p>
   <a class="boto-pdf" href="manual.pdf" download>📄 Descarrega el manual en PDF</a>
 </header>
 <div class="cos">
@@ -103,7 +107,8 @@ def pagina_inici(jocs):
     <div class="text">
       <h2><a href="jocs/{j['id']}/index.html">{j['titol']}</a></h2>
       <p>{j['resum']}</p>
-      <p class="dificultat">{estrelles(j['estrelles'])} {j['dificultat']} · {j['temps']}</p>
+      <p class="dificultat">Dificultat: {estrelles(j['estrelles'])} {j['dificultat']}</p>
+      <p class="dificultat">Llargada: {peces(j['peces'])} {j['llargada']}</p>
       <p class="abans">Cal haver fet abans: {j['abans']}</p>
       <p class="enllacos"><a class="boto" href="jocs/{j['id']}/index.html">Obre el manual</a>
       <a href="jocs/{j['id']}/manual.pdf" download>📄 PDF</a></p>
@@ -121,7 +126,7 @@ def pagina_inici(jocs):
 <header class="cap">
   <p class="avant">MakeCode Arcade i RETRO Arcade</p>
   <h1>Programem jocs per a la RETRO Arcade</h1>
-  <p class="intro">Manuals pas a pas per crear els teus propis jocs amb blocs a MakeCode Arcade i jugar-hi a la consola RETRO Arcade. Comença pel primer i ves pujant de dificultat.</p>
+  <p class="intro">Manuals pas a pas per crear els teus propis jocs amb blocs a MakeCode Arcade i jugar-hi a la consola RETRO Arcade. Comença pel primer i ves pujant de dificultat. Les estrelles ★ indiquen com és de difícil cada joc, i les peces 🧩, com és de llarg.</p>
 </header>
 <main class="graella">
 {chr(10).join(targetes)}

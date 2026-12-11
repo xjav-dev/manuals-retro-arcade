@@ -83,7 +83,7 @@ tr:nth-child(even) td { background: #fbfaff; }
 .targeta h2 { margin: 0 0 6px; font-size: 26px; }
 .targeta h2 a { text-decoration: none; color: var(--lila-fosc); }
 .targeta p { margin: 0 0 8px; }
-.targeta .dificultat { font-weight: 600; color: var(--turquesa); }
+.targeta .dificultat { font-weight: 600; color: var(--turquesa); margin-bottom: 2px; }
 .targeta .abans { font-size: 15px; color: var(--gris); }
 .targeta .enllacos { margin-top: auto; padding-top: 8px; display: flex; gap: 16px; align-items: center; }
 
