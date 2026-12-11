@@ -1,0 +1,31 @@
+# Programem jocs per a la RETRO Arcade
+
+Manuals pas a pas per crear jocs amb blocs a [MakeCode Arcade](https://arcade.makecode.com) i jugar-hi a la consola **RETRO Arcade** d'Elecfreaks. Pensats per a alumnes de 5è i 6è de primària.
+
+**Web dels manuals:** https://xjav-dev.github.io/manuals-retro-arcade/
+
+| Joc | Dificultat | Temps | Manual | PDF |
+| --- | --- | --- | --- | --- |
+| Batalla aèria | ★☆☆ Fàcil | 1 o 2 sessions | [web](jocs/batalla-aeria/index.html) | [PDF](jocs/batalla-aeria/manual.pdf) |
+| Corre i salta | ★★☆ Mitjana | 2 sessions | [web](jocs/corre-i-salta/index.html) | [PDF](jocs/corre-i-salta/manual.pdf) |
+| Tetris | ★★★ Difícil | 4 sessions o més | [web](jocs/tetris/index.html) | [PDF](jocs/tetris/manual.pdf) |
+
+Es recomana fer-los en aquest ordre: cada joc fa servir coses apreses a l'anterior.
+
+## Què hi ha al repositori
+
+- `index.html` i `jocs/<joc>/index.html`: la web que veu l'alumnat.
+- `jocs/<joc>/manual.pdf`: el mateix manual en PDF, que es pot descarregar des de cada pàgina.
+- `jocs/<joc>/img/`: captures del joc i dels blocs.
+- `src/`: el text de cada manual en Markdown i les dades dels jocs.
+- `eines/construeix.py`: torna a generar la web i els PDF a partir de `src/`.
+
+## Com actualitzar un manual
+
+```bash
+pip install markdown playwright
+playwright install chromium
+python3 eines/construeix.py
+```
+
+Edita `src/<joc>.md` (o `src/jocs.json` per a la portada) i torna a executar l'script: regenera els HTML i els PDF.

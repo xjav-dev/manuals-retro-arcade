@@ -1,0 +1,29 @@
+[
+  {
+    "id": "batalla-aeria",
+    "titol": "Batalla aèria",
+    "resum": "Pilota una nau espacial i destrueix els enemics que cauen del cel.",
+    "estrelles": 1,
+    "dificultat": "Fàcil",
+    "temps": "1 o 2 sessions",
+    "abans": "res, és el primer joc."
+  },
+  {
+    "id": "corre-i-salta",
+    "titol": "Corre i salta",
+    "resum": "Salta els cactus, esquiva els ocells i aguanta tanta estona com puguis.",
+    "estrelles": 2,
+    "dificultat": "Mitjana",
+    "temps": "2 sessions",
+    "abans": "Batalla aèria."
+  },
+  {
+    "id": "tetris",
+    "titol": "Tetris",
+    "resum": "Col·loca les peces que cauen i completa files senceres per guanyar punts.",
+    "estrelles": 3,
+    "dificultat": "Difícil",
+    "temps": "4 sessions o més",
+    "abans": "Batalla aèria i Corre i salta."
+  }
+]

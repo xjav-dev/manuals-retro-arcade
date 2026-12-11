@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batalla aèria · Manual de l'alumne · RETRO Arcade</title>
+<link rel="stylesheet" href="../../assets/estil.css">
+</head>
+<body class="manual">
+<header class="cap">
+  <a class="tornar" href="../../index.html">← Tots els jocs</a>
+  <p class="avant">Manual de l'alumne · MakeCode Arcade i RETRO Arcade</p>
+  <h1>Batalla aèria</h1>
+  <p class="xips"><span class="xip">Dificultat: <b>★☆☆ Fàcil</b></span>
+  <span class="xip">Temps: <b>1 o 2 sessions</b></span></p>
+  <a class="boto-pdf" href="manual.pdf" download>📄 Descarrega el manual en PDF</a>
+</header>
+<div class="cos">
+<nav class="index" aria-label="Apartats del manual">
+  <p><b>En aquest manual</b></p>
+  <ol>
+<li><a href="#el-joc-que-faras">El joc que faràs</a></li>
+<li><a href="#abans-de-comencar">Abans de començar</a></li>
+<li><a href="#pas-1-crea-la-teva-nau">Pas 1. Crea la teva nau</a></li>
+<li><a href="#pas-2-fes-caure-enemics">Pas 2. Fes caure enemics</a></li>
+<li><a href="#pas-3-perd-una-vida-quan-et-toca-un-enemic">Pas 3. Perd una vida quan et toca un enemic</a></li>
+<li><a href="#pas-4-dispara-amb-el-boto-a">Pas 4. Dispara amb el botó A</a></li>
+<li><a href="#pas-5-destrueix-enemics-i-suma-punts">Pas 5. Destrueix enemics i suma punts</a></li>
+<li><a href="#pas-6-passa-el-joc-a-la-retro">Pas 6. Passa el joc a la RETRO</a></li>
+<li><a href="#si-alguna-cosa-no-funciona">Si alguna cosa no funciona</a></li>
+<li><a href="#programa-complet">Programa complet</a></li>
+  </ol>
+</nav>
+<main class="contingut">
+<h2 id="el-joc-que-faras">El joc que faràs</h2>
+<p><strong>Objectiu del joc:</strong> pilota una nau espacial i destrueix els enemics que cauen del cel. Dispares amb el botó <strong>A</strong>. Cada enemic destruït et dona 1 punt. Si un enemic et toca, perds una vida, i quan les perds totes 3 s'acaba la partida.</p>
+<figure><img src="img/joc.png" alt="Captura del joc de naus: la nau dispara contra dos enemics"></figure>
+
+<table>
+<thead>
+<tr>
+<th>Dificultat</th>
+<th>★☆☆ Fàcil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Temps</strong></td>
+<td>1 o 2 sessions</td>
+</tr>
+<tr>
+<td><strong>Què has de saber abans</strong></td>
+<td>Res: és el primer joc.</td>
+</tr>
+<tr>
+<td><strong>Què aprendràs</strong></td>
+<td>Crear personatges (sprites), moure'ls amb els botons, fer que xoquin, i comptar vides i punts.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="abans-de-comencar">Abans de començar</h2>
+<p>Faràs un joc de naus en 6 passos: la teva nau es mou amb la creu, dispara amb el botó A i ha de destruir els enemics que cauen des de dalt. Tens 3 vides i cada enemic destruït suma 1 punt.</p>
+<p><strong>Què necessites:</strong> un ordinador amb Chrome o Edge, una consola RETRO Arcade i el seu cable USB.</p>
+<p><strong>Obre el projecte:</strong></p>
+<ol>
+<li>Entra a <strong>arcade.makecode.com</strong>.</li>
+<li>Prem <strong>New Project</strong> i posa-li el nom <code>Batalla aèria</code>.</li>
+<li>Comprova que ets a la pestanya <strong>Blocks</strong> (a dalt, al mig).</li>
+</ol>
+<p><strong>Com és la pantalla de MakeCode:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Zona</th>
+<th>Per a què serveix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Esquerra: el simulador</td>
+<td>Hi veus el joc funcionant. Prem ▶ per començar i ⟳ per reiniciar.</td>
+</tr>
+<tr>
+<td>Al mig: les categories</td>
+<td>Cada color és una família de blocs: <strong>Sprites</strong>, <strong>Controller</strong>, <strong>Game</strong>, <strong>Scene</strong>, <strong>Info</strong>, <strong>Math</strong>…</td>
+</tr>
+<tr>
+<td>Dreta: l'espai de treball</td>
+<td>Hi arrossegues els blocs i els encaixes.</td>
+</tr>
+</tbody>
+</table>
+<p>Al simulador, juga amb el teclat: <strong>fletxes</strong> = creu de direcció, <strong>espai</strong> o <strong>Z</strong> = botó A.</p>
+<p><strong>Tres paraules que sortiran sovint:</strong></p>
+<ul>
+<li><strong>Sprite</strong>: qualsevol personatge o objecte del joc (la nau, un enemic, una bala).</li>
+<li><strong>Kind (tipus)</strong>: el grup al qual pertany un sprite. En aquest joc en fem servir tres: <code>Player</code> (la teva nau), <code>Enemy</code> (els enemics) i <code>Projectile</code> (les bales).</li>
+<li><strong>Bloc contenidor</strong>: un bloc amb forma de pinça que s'executa quan passa alguna cosa, com <code>on start</code> (en començar el joc). Els blocs que hi posis a dins s'executen en ordre, de dalt a baix.</li>
+</ul>
+<p>Si tens MakeCode en català (⚙️ › Language), els blocs són a la mateixa categoria i tenen el mateix color que en aquest manual.</p>
+<h2 id="pas-1-crea-la-teva-nau">Pas 1. Crea la teva nau</h2>
+<p>Tot el que posis dins d'<code>on start</code> passa una sola vegada, quan comença el joc. Aquí hi prepares la nau, el fons i les vides.</p>
+<p>El bloc <code>on start</code> ja hi és quan obres el projecte. Posa-hi a dins aquests 5 blocs, en aquest ordre:</p>
+<ol>
+<li>De <strong>Sprites</strong>, arrossega <code>set mySprite to sprite [ ] of kind Player</code>.<ul>
+<li>Clica el quadre gris del mig: s'obre l'editor de dibuix. Dibuixa la teva nau mirant cap amunt i prem <strong>Done</strong>.</li>
+<li>Comprova que el tipus és <code>Player</code>.</li>
+</ul>
+</li>
+<li>De <strong>Controller</strong>, arrossega <code>move mySprite with buttons</code>. Ara la nau es mourà amb la creu.</li>
+<li>De <strong>Sprites</strong>, arrossega <code>set mySprite stay in screen</code> i deixa'l en <strong>ON</strong>. Així la nau no surt de la pantalla.</li>
+<li>De <strong>Scene</strong>, arrossega <code>start screen [ ] effect</code> i tria <strong>star field</strong> (camp d'estrelles).</li>
+<li>De <strong>Info</strong>, arrossega <code>set life to 3</code>.</li>
+</ol>
+<p><strong>Així ha de quedar</strong> (la nau serà la que hagis dibuixat tu):</p>
+<figure><img src="img/pas1-on-start.png" alt="Bloc on start amb els 5 blocs del pas 1"></figure>
+
+<p><strong>Prova-ho:</strong> prem ▶ al simulador. Has de veure la nau al mig de la pantalla, el fons d'estrelles movent-se i 3 cors a dalt a l'esquerra. Mou la nau amb les fletxes fins a les vores: no n'ha de sortir.</p>
+<h2 id="pas-2-fes-caure-enemics">Pas 2. Fes caure enemics</h2>
+<p>Cada segon caurà un enemic des de dalt, en un lloc diferent de la pantalla.</p>
+<p><strong>Abans, dues idees:</strong></p>
+<ul>
+<li>La pantalla de la RETRO fa <strong>160 punts d'ample</strong> (x de 0 a 160) i <strong>120 d'alt</strong> (y de 0 a 120). La <strong>y = 0 és a dalt</strong> i creix cap avall.</li>
+<li>La velocitat té dues parts: <strong>vx</strong> mou cap als costats i <strong>vy</strong> mou amunt o avall. Una <strong>vy positiva fa baixar</strong> i una <strong>vy negativa fa pujar</strong>.</li>
+</ul>
+<p><strong>Fes-ho així:</strong></p>
+<ol>
+<li>De <strong>Game</strong>, arrossega <code>on game update every … ms</code> a l'espai de treball, fora d'<code>on start</code>. Posa-hi <strong>1000</strong> ms (1 segon).</li>
+<li>Dins seu, de <strong>Sprites</strong>, posa <code>set projectile to projectile [ ] from side with vx … vy …</code>.<ul>
+<li>Dibuixa l'enemic mirant cap avall.</li>
+<li>Posa <strong>vx 0</strong> i <strong>vy 50</strong>: l'enemic baixarà recte.</li>
+</ul>
+</li>
+<li>A sota, de <strong>Sprites</strong>, posa <code>set projectile position to x … y …</code>.<ul>
+<li>De <strong>Math</strong>, arrossega <code>pick random … to …</code> i encaixa'l al forat de la <strong>x</strong>. Posa-hi <strong>0 to 160</strong>.</li>
+<li>Posa la <strong>y a 0</strong> perquè l'enemic surti de dalt de tot.</li>
+</ul>
+</li>
+<li>A sota, de <strong>Sprites</strong>, posa <code>set projectile kind to …</code> i tria <strong>Enemy</strong> a la llista.</li>
+</ol>
+<p>L'últim bloc és molt important. El bloc del punt 2 crea l'objecte de tipus <code>Projectile</code>, el mateix tipus que tindran les teves bales. Si no el canvies a <code>Enemy</code>, el joc no sabrà distingir enemics i bales.</p>
+<p><strong>Així ha de quedar:</strong></p>
+<figure><img src="img/pas2-enemics.png" alt="Bloc on game update every 1000 ms amb els 3 blocs del pas 2"></figure>
+
+<p><strong>Prova-ho:</strong> prem ▶. Cada segon ha de caure un enemic des de dalt, cada vegada en un lloc diferent. De moment no et fan res si et toquen: ho arreglaràs al pas 3.</p>
+<h2 id="pas-3-perd-una-vida-quan-et-toca-un-enemic">Pas 3. Perd una vida quan et toca un enemic</h2>
+<p>Quan un enemic toqui la teva nau, perdràs una vida i l'enemic desapareixerà.</p>
+<ol>
+<li>De <strong>Sprites</strong>, arrossega <code>on sprite of kind … overlaps otherSprite of kind …</code> a l'espai de treball.<ul>
+<li>Al primer desplegable tria <strong>Player</strong> (la teva nau).</li>
+<li>Al segon tria <strong>Enemy</strong>.</li>
+</ul>
+</li>
+<li>Dins seu, de <strong>Info</strong>, posa <code>change life by -1</code>.</li>
+<li>A sota, de <strong>Sprites</strong>, posa <code>destroy …</code>.<ul>
+<li>Arrossega la pastilla vermella <strong>otherSprite</strong> des de la capçalera del bloc i deixa-la al forat del <code>destroy</code>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Així ha de quedar:</strong></p>
+<figure><img src="img/pas3-xoc.png" alt="Bloc on sprite of kind Player overlaps otherSprite of kind Enemy"></figure>
+
+<p>Dins d'aquest bloc, <strong>sprite</strong> és la teva nau i <strong>otherSprite</strong> és l'enemic que t'ha tocat. Per això destrueixes <code>otherSprite</code>: si destruïssis <code>sprite</code>, desapareixeria la teva nau.</p>
+<p><strong>Prova-ho:</strong> prem ▶ i deixa't tocar per un enemic. Has de perdre un cor i l'enemic ha de desaparèixer. Quan perds els 3 cors, surt <strong>GAME OVER</strong>: MakeCode acaba la partida sol quan la vida arriba a 0.</p>
+<h2 id="pas-4-dispara-amb-el-boto-a">Pas 4. Dispara amb el botó A</h2>
+<p>Cada vegada que premis A, sortirà una bala de la nau cap amunt.</p>
+<ol>
+<li>De <strong>Controller</strong>, arrossega <code>on A button pressed</code> a l'espai de treball.</li>
+<li>Dins seu, de <strong>Sprites</strong>, posa <code>set projectile to projectile [ ] from mySprite with vx … vy …</code>.<ul>
+<li>Clica el desplegable <strong>projectile</strong> i tria <strong>New variable…</strong>. Anomena-la <code>projectile2</code>. Així no es barreja amb la variable dels enemics.</li>
+<li>Dibuixa una bala petita.</li>
+<li>Posa <strong>vx 0</strong> i <strong>vy -70</strong>. Recorda: vy negativa vol dir que puja.</li>
+</ul>
+</li>
+<li>A sota, de <strong>Sprites</strong> (apartat <strong>Effects</strong>), posa el bloc <code>… start … effect</code>.<ul>
+<li>Al primer desplegable tria <code>projectile2</code>.</li>
+<li>Al segon tria <strong>fire</strong>: la bala deixarà un rastre de foc.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Així ha de quedar:</strong></p>
+<figure><img src="img/pas4-disparar.png" alt="Bloc on A button pressed amb la bala i l&#x27;efecte de foc"></figure>
+
+<p>Cada pulsació dispara una sola bala. Si mantens premut A, no en surten més: has de tornar a prémer.</p>
+<p><strong>Prova-ho:</strong> prem ▶ i després <strong>espai</strong> (o Z). Ha de sortir una bala amb foc cap amunt. De moment travessa els enemics: ho arreglaràs al pas 5.</p>
+<h2 id="pas-5-destrueix-enemics-i-suma-punts">Pas 5. Destrueix enemics i suma punts</h2>
+<p>Quan una bala toqui un enemic, desapareixeran tots dos i guanyaràs 1 punt.</p>
+<ol>
+<li>De <strong>Sprites</strong>, arrossega un altre <code>on sprite of kind … overlaps otherSprite of kind …</code>.<ul>
+<li>Al primer desplegable tria <strong>Projectile</strong> (la bala).</li>
+<li>Al segon tria <strong>Enemy</strong>.</li>
+</ul>
+</li>
+<li>Dins seu, de <strong>Sprites</strong>, posa <code>destroy …</code> i arrossega-hi la pastilla <strong>sprite</strong> (la bala).</li>
+<li>A sota, un altre <code>destroy …</code> amb la pastilla <strong>otherSprite</strong> (l'enemic).</li>
+<li>A sota, de <strong>Info</strong>, posa <code>change score by 1</code>.</li>
+</ol>
+<p><strong>Així ha de quedar:</strong></p>
+<figure><img src="img/pas5-punts.png" alt="Bloc on sprite of kind Projectile overlaps otherSprite of kind Enemy"></figure>
+
+<p><strong>Prova-ho:</strong> prem ▶ i dispara als enemics. Quan n'encertes un, la bala i l'enemic desapareixen i la puntuació de dalt a la dreta puja 1.</p>
+<p>Ja tens el joc acabat: la <strong>vida</strong> baixa quan un enemic et toca i, quan arriba a 0, s'acaba la partida; la <strong>puntuació</strong> puja cada vegada que destrueixes un enemic.</p>
+<h2 id="pas-6-passa-el-joc-a-la-retro">Pas 6. Passa el joc a la RETRO</h2>
+<p>Quan el joc funcioni bé al simulador, descarrega'l a la consola. Fes servir <strong>Chrome</strong> o <strong>Edge</strong>: amb altres navegadors no es pot connectar.</p>
+<ol>
+<li>Connecta la RETRO a l'ordinador amb el cable USB i engega-la.</li>
+<li>A MakeCode, prem el botó lila <strong>Download</strong> (a baix a l'esquerra).</li>
+<li>Si et demana quin maquinari tens, tria <strong>F4</strong>: és la placa de la RETRO.</li>
+<li>Quan el navegador t'ensenyi la llista de dispositius, tria <strong>Arcade (app)</strong> i prem <strong>Connecta</strong>.</li>
+<li>Espera que acabi la descàrrega. No desconnectis el cable mentrestant.</li>
+<li>Si no troba la consola, prem el botó <strong>reset</strong> de la RETRO i torna a prémer <strong>Download</strong>.</li>
+</ol>
+<p>La connexió només cal fer-la el primer cop. Les vegades següents, prémer <strong>Download</strong> ja envia el joc a la consola.</p>
+<h2 id="si-alguna-cosa-no-funciona">Si alguna cosa no funciona</h2>
+<table>
+<thead>
+<tr>
+<th>Què passa</th>
+<th>Què has de revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La nau no es mou</td>
+<td>El bloc <code>move mySprite with buttons</code> ha d'estar <strong>dins</strong> d'<code>on start</code>, encaixat (no solt al costat).</td>
+</tr>
+<tr>
+<td>La nau surt de la pantalla</td>
+<td><code>set mySprite stay in screen</code> ha d'estar en <strong>ON</strong>.</td>
+</tr>
+<tr>
+<td>No cau cap enemic</td>
+<td>El bloc <code>on game update every 1000 ms</code> ha d'estar solt a l'espai de treball, <strong>no</strong> dins d'<code>on start</code>.</td>
+</tr>
+<tr>
+<td>Els enemics surten tots pel mateix lloc</td>
+<td>Falta el <code>pick random 0 to 160</code> al forat de la x.</td>
+</tr>
+<tr>
+<td>Els enemics pugen en lloc de baixar</td>
+<td>La <strong>vy</strong> dels enemics ha de ser <strong>positiva</strong> (50).</td>
+</tr>
+<tr>
+<td>Els enemics no et treuen vides</td>
+<td>Revisa <code>set projectile kind to Enemy</code> (pas 2) i els desplegables <strong>Player</strong> i <strong>Enemy</strong> del pas 3.</td>
+</tr>
+<tr>
+<td>Quan et toca un enemic, desapareix la teva nau</td>
+<td>Has posat <code>destroy sprite</code> en lloc de <code>destroy otherSprite</code> al pas 3.</td>
+</tr>
+<tr>
+<td>La bala va cap avall</td>
+<td>La <strong>vy</strong> de la bala ha de ser <strong>negativa</strong> (-70).</td>
+</tr>
+<tr>
+<td>Les bales no destrueixen els enemics</td>
+<td>Al pas 5, el primer desplegable ha de ser <strong>Projectile</strong> i el segon <strong>Enemy</strong>.</td>
+</tr>
+<tr>
+<td>Hi ha un triangle groc o un bloc gris</td>
+<td>Un bloc no està ben encaixat. Arrossega'l fins que faci «clic» dins del contenidor.</td>
+</tr>
+<tr>
+<td>La RETRO no es connecta</td>
+<td>Fes servir Chrome o Edge, prova un altre port USB i prem <strong>reset</strong> a la consola. Si encara no va, avisa el docent.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="programa-complet">Programa complet</h2>
+<p>El programa acabat té <strong>5 blocs contenidors</strong>. Fes-los servir per comprovar el teu:</p>
+<table>
+<thead>
+<tr>
+<th>Bloc contenidor</th>
+<th>Què hi ha a dins</th>
+<th>Pas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on start</code></td>
+<td>Crear la nau (Player) · moure-la amb botons · no sortir de la pantalla · fons d'estrelles · 3 vides</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>on game update every 1000 ms</code></td>
+<td>Crear un enemic (vx 0, vy 50) · posar-lo a x a l'atzar (0 a 160), y 0 · canviar-lo a tipus Enemy</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>on sprite of kind Player overlaps otherSprite of kind Enemy</code></td>
+<td>Restar 1 vida · destruir otherSprite</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>on A button pressed</code></td>
+<td>Crear projectile2 des de la nau (vx 0, vy -70) · efecte de foc</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>on sprite of kind Projectile overlaps otherSprite of kind Enemy</code></td>
+<td>Destruir sprite · destruir otherSprite · sumar 1 punt</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>L'ordre dels blocs contenidors a l'espai de treball no importa. El que sí que importa és l'ordre dels blocs de dins d'<code>on start</code> i d'<code>on game update</code>.</p>
+</main>
+</div>
+<footer class="peu">
+  <a href="../../index.html">← Tots els jocs</a> · <a href="manual.pdf" download>Manual en PDF</a>
+</footer>
+</body>
+</html>

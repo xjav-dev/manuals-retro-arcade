@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corre i salta · Manual de l'alumne · RETRO Arcade</title>
+<link rel="stylesheet" href="../../assets/estil.css">
+</head>
+<body class="manual">
+<header class="cap">
+  <a class="tornar" href="../../index.html">← Tots els jocs</a>
+  <p class="avant">Manual de l'alumne · MakeCode Arcade i RETRO Arcade</p>
+  <h1>Corre i salta</h1>
+  <p class="xips"><span class="xip">Dificultat: <b>★★☆ Mitjana</b></span>
+  <span class="xip">Temps: <b>2 sessions</b></span></p>
+  <a class="boto-pdf" href="manual.pdf" download>📄 Descarrega el manual en PDF</a>
+</header>
+<div class="cos">
+<nav class="index" aria-label="Apartats del manual">
+  <p><b>En aquest manual</b></p>
+  <ol>
+<li><a href="#el-joc-que-faras">El joc que faràs</a></li>
+<li><a href="#abans-de-comencar">Abans de començar</a></li>
+<li><a href="#pas-1-el-cel-el-terra-i-el-personatge">Pas 1. El cel, el terra i el personatge</a></li>
+<li><a href="#pas-2-la-gravetat-i-el-terra">Pas 2. La gravetat i el terra</a></li>
+<li><a href="#pas-3-salta-amb-el-boto-a">Pas 3. Salta amb el botó A</a></li>
+<li><a href="#pas-4-fes-apareixer-cactus-a-latzar">Pas 4. Fes aparèixer cactus a l&#x27;atzar</a></li>
+<li><a href="#pas-5-si-toques-un-cactus-game-over">Pas 5. Si toques un cactus, GAME OVER</a></li>
+<li><a href="#pas-6-punts-i-velocitat-creixent">Pas 6. Punts i velocitat creixent</a></li>
+<li><a href="#pas-7-nuvols-de-decoracio">Pas 7. Núvols de decoració</a></li>
+<li><a href="#pas-8-ocells-de-vegades-millor-no-saltar">Pas 8. Ocells: de vegades, millor no saltar</a></li>
+<li><a href="#pas-9-passa-el-joc-a-la-retro">Pas 9. Passa el joc a la RETRO</a></li>
+<li><a href="#si-alguna-cosa-no-funciona">Si alguna cosa no funciona</a></li>
+<li><a href="#reptes-per-millorar-el-joc">Reptes per millorar el joc</a></li>
+  </ol>
+</nav>
+<main class="contingut">
+<h2 id="el-joc-que-faras">El joc que faràs</h2>
+<p><strong>Objectiu del joc:</strong> ajuda el teu personatge a córrer pel desert tanta estona com puguis. Salta els cactus amb el botó <strong>A</strong> però, quan passi un ocell, no saltis! Cada segon guanyes punts, i el joc va cada vegada més ràpid. Si toques un cactus o un ocell, s'acaba la partida.</p>
+<figure><img src="img/joc.png" alt="Captura del joc Corre i salta: el personatge, un cactus i núvols"></figure>
+
+<table>
+<thead>
+<tr>
+<th>Dificultat</th>
+<th>★★☆ Mitjana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Temps</strong></td>
+<td>2 sessions</td>
+</tr>
+<tr>
+<td><strong>Què has de saber abans</strong></td>
+<td>Haver fet el joc de naus, o saber crear sprites i fer servir blocs com <code>on start</code> i <code>on A button pressed</code>.</td>
+</tr>
+<tr>
+<td><strong>Què aprendràs</strong></td>
+<td>Com funcionen la gravetat i els salts, com fer que les coses surtin a l'atzar i com fer que un joc sigui cada vegada més difícil.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="abans-de-comencar">Abans de començar</h2>
+<p>Faràs un joc de córrer i saltar en 9 passos. El teu personatge corre pel desert, salta amb el botó <strong>A</strong> i ha d'esquivar els cactus i, de tant en tant, un ocell que l'obliga a no saltar. Cada vegada van més ràpid. Com més temps aguantes, més punts. Si toques un cactus, s'acaba la partida.</p>
+<p>El personatge el dibuixes tu: un robot, un gat, un monstre inventat… El que vulguis, mirant cap a la dreta.</p>
+<p><strong>Un truc del joc:</strong> el personatge no es mou. Són els cactus i els núvols els que viénen cap a ell, i això fa semblar que corre.</p>
+<p><strong>Tres idees que faràs servir</strong></p>
+<ul>
+<li><strong>Coordenades.</strong> La pantalla fa 160 × 120 punts i la <strong>y creix cap avall</strong>. En aquest joc, el terra comença a la <strong>y = 100</strong>.</li>
+<li><strong>Velocitat (vx, vy).</strong> Quants punts es mou un sprite cada segon. Una <strong>vy negativa fa pujar</strong> i una vx negativa fa anar cap a l'esquerra.</li>
+<li><strong>Acceleració (ay).</strong> És la gravetat: cada segon, la vy augmenta. Quan saltes, la gravetat et frena i et torna a fer baixar, com a la vida real.</li>
+</ul>
+<p><strong>Obre el projecte</strong></p>
+<ol>
+<li>Entra a <strong>arcade.makecode.com</strong>, prem <strong>New Project</strong> i posa-li el nom <code>Corre i salta</code>.</li>
+<li>Treballa a la pestanya <strong>Blocks</strong>.</li>
+<li>Crea les variables a <strong>Variables › Make a Variable…</strong> amb aquests noms: <code>imatgeTerra</code>, <code>terra</code>, <code>corredor</code>, <code>velocitat</code>, <code>tirada</code>, <code>cactus</code>, <code>ocell</code>, <code>nuvol</code>.</li>
+</ol>
+<p>Al simulador: <strong>espai</strong> o <strong>Z</strong> = botó A.</p>
+<h2 id="pas-1-el-cel-el-terra-i-el-personatge">Pas 1. El cel, el terra i el personatge</h2>
+<p>Dins d'<code>on start</code> posa aquests blocs, en aquest ordre:</p>
+<ol>
+<li><strong>Scene</strong> › <code>set background color to</code> i tria el <strong>blau clar</strong>: és el cel.</li>
+<li>El terra:<ul>
+<li><code>set imatgeTerra to</code> <strong>Advanced › Images</strong> › <code>create image width 160 height 20</code>.</li>
+<li><strong>Advanced › Images</strong> › <code>fill imatgeTerra with</code> un color de sorra.</li>
+<li><strong>Sprites</strong> › <code>set terra to sprite … of kind …</code>. Arrossega la variable <code>imatgeTerra</code> al lloc del dibuix. Al desplegable del tipus, tria <strong>Add a new kind…</strong> i escriu <code>Decorat</code>.</li>
+<li><strong>Sprites</strong> › <code>set terra x to …</code>: canvia <strong>x</strong> per <strong>bottom</strong> i posa <strong>120</strong>. El terra queda enganxat a baix de tot.</li>
+</ul>
+</li>
+<li>El personatge:<ul>
+<li><strong>Sprites</strong> › <code>set corredor to sprite [ ] of kind Player</code>. Clica el quadre gris i dibuixa el teu personatge mirant cap a la dreta. No el facis gaire alt: unes 15 caselles.</li>
+<li><code>set corredor x to 30</code>: a l'esquerra de la pantalla.</li>
+<li><code>set corredor bottom to 100</code>: amb els peus sobre el terra.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Prova-ho:</strong> prem ▶. Has de veure el cel blau, el terra a baix i el teu personatge a l'esquerra, dret sobre el terra.</p>
+<p>Així quedarà <code>on start</code> quan acabis el pas 6 (els tres últims blocs els afegiràs més endavant):</p>
+<figure><img src="img/pas1-on-start.png" alt="Bloc on start complet"></figure>
+
+<h2 id="pas-2-la-gravetat-i-el-terra">Pas 2. La gravetat i el terra</h2>
+<p>Primer posaràs gravetat al personatge i veuràs què passa. Després faràs que el terra l'aguanti.</p>
+<ol>
+<li>Al final d'<code>on start</code>, <strong>Sprites</strong> › <code>set corredor x to …</code>: canvia <strong>x</strong> per <strong>ay (acceleration y)</strong> i posa <strong>600</strong>.</li>
+<li><strong>Prova-ho:</strong> prem ▶. El personatge cau i travessa el terra! La gravetat l'estira cap avall, però encara no hi ha res que l'aturi.</li>
+<li><strong>Game</strong> › <code>on game update</code> (sense «every»): s'executa moltes vegades per segon. A dins:<ul>
+<li><strong>Logic</strong> › <code>if … then</code> amb la condició <code>corredor bottom &gt; 100</code>. Fes servir <strong>Logic</strong> › <code>0 &lt; 0</code> i, a l'esquerra, <strong>Sprites</strong> › <code>corredor x</code> canviat per <strong>bottom</strong>.</li>
+<li>Dins de l'<code>if</code>: <code>set corredor bottom to 100</code>. El tornem a posar sobre el terra.</li>
+<li>A sota: <code>set corredor vy (velocity y) to 0</code>. L'aturem perquè no continuï caient.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Prova-ho:</strong> ara el personatge s'ha de quedar quiet sobre el terra.</p>
+<p><strong>Així ha de quedar:</strong></p>
+<figure><img src="img/pas2-terra.png" alt="Bloc on game update que aguanta el personatge sobre el terra"></figure>
+
+<h2 id="pas-3-salta-amb-el-boto-a">Pas 3. Salta amb el botó A</h2>
+<p>Saltar vol dir donar al personatge una velocitat cap amunt. La gravetat del pas 2 ja s'encarrega de frenar-lo i fer-lo baixar.</p>
+<ol>
+<li><strong>Controller</strong> › <code>on A button pressed</code>.</li>
+<li>A dins, <code>if corredor bottom ≥ 100 then</code>. Només es pot saltar quan es trepitja el terra: així no pots saltar enlaire.</li>
+<li>Dins de l'<code>if</code>: <code>set corredor vy (velocity y) to -220</code>. Negatiu vol dir cap amunt.</li>
+</ol>
+<p><strong>Prova-ho:</strong> prem <strong>espai</strong> o <strong>Z</strong>. El personatge ha de fer un salt i tornar a caure sobre el terra. Si prems A mentre és enlaire, no ha de passar res.</p>
+<p>Pots provar altres números: amb <strong>-300</strong> salta més alt, i amb una <strong>ay</strong> més gran cau més de pressa.</p>
+<p><strong>Així ha de quedar:</strong></p>
+<figure><img src="img/pas3-saltar.png" alt="Bloc on A button pressed per saltar"></figure>
+
+<h2 id="pas-4-fes-apareixer-cactus-a-latzar">Pas 4. Fes aparèixer cactus a l'atzar</h2>
+<p>Cada 0,9 segons el joc tira un dau de 10 cares: tria un número de l'1 al 10. Si surt 1, 2, 3 o 4, apareix un cactus per la dreta. Passa 4 vegades de cada 10, i així no saps mai quan vindrà el següent. Al pas 8 faràs servir aquest mateix dau per treure ocells.</p>
+<ol>
+<li>Al final d'<code>on start</code>, <code>set velocitat to 80</code>. És la velocitat dels cactus, en punts per segon.</li>
+<li><strong>Game</strong> › <code>on game update every … ms</code> i posa-hi <strong>900</strong>.</li>
+<li>A dins, <code>set tirada to</code> <strong>Math</strong> › <code>pick random 1 to 10</code>. És el dau.</li>
+<li>A sota, <strong>Logic</strong> › <code>if … then</code> amb la condició <code>tirada ≤ 4</code>. Fes servir <strong>Logic</strong> › <code>0 &lt; 0</code> i canvia <code>&lt;</code> per <code>≤</code>.</li>
+<li>Dins de l'<code>if</code>:<ul>
+<li><strong>Sprites</strong> › <code>set projectile to projectile [ ] from side with vx … vy …</code>. Canvia la variable per <code>cactus</code>.</li>
+<li>Dibuixa el cactus: unes 8 caselles d'ample i 14 d'alt, de color verd.</li>
+<li>A la <strong>vx</strong> posa <strong>Math</strong> › <code>0 − velocitat</code>: negatiu vol dir cap a l'esquerra. A la <strong>vy</strong> posa <strong>0</strong>.</li>
+<li><code>set cactus kind to Enemy</code>.</li>
+<li><code>set cactus bottom to 100</code>: el cactus surt plantat al terra.</li>
+</ul>
+</li>
+</ol>
+<p>Un projectil amb vx negativa apareix sol pel costat dret de la pantalla i desapareix quan surt per l'esquerra.</p>
+<p><strong>Prova-ho:</strong> prem ▶. Han de venir cactus des de la dreta, de vegades seguits i de vegades amb més espai. Salta'ls amb A. De moment, si et toquen no passa res.</p>
+<p><strong>Així ha de quedar:</strong></p>
+<figure><img src="img/pas4-cactus.png" alt="Bloc on game update every 900 ms amb el dau i els cactus"></figure>
+
+<h2 id="pas-5-si-toques-un-cactus-game-over">Pas 5. Si toques un cactus, GAME OVER</h2>
+<ol>
+<li><strong>Sprites</strong> › <code>on sprite of kind Player overlaps otherSprite of kind …</code> i tria <strong>Enemy</strong> al segon desplegable.</li>
+<li>A dins, <strong>Game</strong> › <code>game over LOSE</code>.</li>
+</ol>
+<p>El terra i (al pas 7) els núvols són de tipus <code>Decorat</code>: com que no són <code>Enemy</code>, no et fan res.</p>
+<p><strong>Prova-ho:</strong> deixa que un cactus et toqui. Ha de sortir <strong>GAME OVER</strong>.</p>
+<p><strong>Així ha de quedar:</strong></p>
+<figure><img src="img/pas5-xoc.png" alt="Bloc on sprite of kind Player overlaps otherSprite of kind Enemy"></figure>
+
+<h2 id="pas-6-punts-i-velocitat-creixent">Pas 6. Punts i velocitat creixent</h2>
+<p>Com més temps aguantis, més punts. I perquè no sigui sempre igual de fàcil, cada 5 segons els cactus vindran una mica més ràpid.</p>
+<p><strong>Els punts</strong></p>
+<ol>
+<li>Al final d'<code>on start</code>, <strong>Info</strong> › <code>set score to 0</code>.</li>
+<li><strong>Game</strong> › <code>on game update every 100 ms</code>. A dins, <strong>Info</strong> › <code>change score by 1</code>. Així guanyes 10 punts cada segon.</li>
+</ol>
+<p><strong>La velocitat</strong></p>
+<ol>
+<li><strong>Game</strong> › <code>on game update every 5000 ms</code> (5 segons).</li>
+<li>A dins, <code>if velocitat &lt; 200 then</code> → <code>change velocitat by 10</code>. El límit de 200 evita que el joc sigui impossible.</li>
+</ol>
+<p>Només canvien de velocitat els cactus nous: els que ja són a la pantalla mantenen la que tenien.</p>
+<p><strong>Prova-ho:</strong> la puntuació ha de pujar sola a dalt a la dreta. Al cap d'una estona, els cactus han d'anar clarament més ràpid. En el GAME OVER, MakeCode t'ensenya la puntuació final.</p>
+<p><strong>Així han de quedar:</strong></p>
+<figure><img src="img/pas6-punts.png" alt="Bloc on game update every 100 ms per sumar punts"></figure>
+
+<figure><img src="img/pas6-velocitat.png" alt="Bloc on game update every 5000 ms per accelerar els cactus"></figure>
+
+<h2 id="pas-7-nuvols-de-decoracio">Pas 7. Núvols de decoració</h2>
+<p>Els núvols passen lentament pel cel i ajuden a fer veure que el personatge corre. No fan mal.</p>
+<ol>
+<li><strong>Game</strong> › <code>on game update every 2000 ms</code>.</li>
+<li>A dins:<ul>
+<li><code>set nuvol to projectile [ ] from side with vx -20 vy 0</code>. Dibuixa un núvol blanc, ample i baixet.</li>
+<li><code>set nuvol kind to Decorat</code>.</li>
+<li><code>set nuvol y to</code> <strong>Math</strong> › <code>pick random 10 to 50</code>: cada núvol surt a una altura diferent.</li>
+</ul>
+</li>
+</ol>
+<p>Els núvols van a −20 i els cactus a −80 o més: les coses llunyanes semblen moure's més a poc a poc.</p>
+<p><strong>Prova-ho:</strong> han de passar núvols pel cel a diferents altures, més lents que els cactus.</p>
+<p><strong>Així ha de quedar:</strong></p>
+<figure><img src="img/pas7-nuvols.png" alt="Bloc on game update every 2000 ms que crea els núvols"></figure>
+
+<h2 id="pas-8-ocells-de-vegades-millor-no-saltar">Pas 8. Ocells: de vegades, millor no saltar</h2>
+<p>De tant en tant passarà un ocell a l'altura del cap. Si estàs dret, et passa per sobre; si saltes, hi xoques.</p>
+<p>L'ocell surt del mateix dau que els cactus, quan surt un 5 o un 6. Així mai no poden sortir un cactus i un ocell alhora, i entre un obstacle i el següent sempre hi ha almenys 0,9 segons. Com que tots van a la mateixa velocitat, aquesta distància no s'escurça: sempre tens temps d'aterrar abans del següent obstacle.</p>
+<ol>
+<li>Al bloc dels cactus (pas 4), clica el ⊕ de sota de l'<code>if</code> fins que aparegui un <code>else if</code>. Si també apareix un <code>else</code> buit, treu-lo amb el ⊖.</li>
+<li>Posa-hi la condició <code>tirada ≤ 6</code>. Com que els números de l'1 al 4 ja han entrat a l'<code>if</code> de dalt, aquí només hi arriben el 5 i el 6.</li>
+<li>Dins de l'<code>else if</code>:<ul>
+<li><code>set ocell to projectile [ ] from side with vx (0 − velocitat) vy 0</code>. Dibuixa l'ocell mirant cap a l'esquerra, d'unes 16 caselles d'ample i 7 d'alt. Ha d'anar a la mateixa velocitat que els cactus.</li>
+<li><code>set ocell kind to Enemy</code>.</li>
+<li><code>set ocell bottom to 82</code>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Per què 82?</strong> El personatge dret té el cap a uns 15 punts per sobre del terra (y = 85). Un ocell amb el <code>bottom</code> a 82 passa just per sobre. Si el teu personatge fa més de 18 caselles d'alt, l'ocell el tocarà encara que no salti: fes el personatge més baix o posa un número més petit.</p>
+<p><strong>Prova-ho:</strong> queda't quiet quan passa un ocell: t'ha de passar per sobre. Salta quan n'arriba un: ha de sortir GAME OVER. Mai no han de sortir un ocell i un cactus junts.</p>
+<p><strong>Així ha de quedar el bloc sencer:</strong></p>
+<figure><img src="img/pas8-ocells.png" alt="Bloc on game update every 900 ms amb el dau, els cactus i els ocells"></figure>
+
+<h2 id="pas-9-passa-el-joc-a-la-retro">Pas 9. Passa el joc a la RETRO</h2>
+<p>Fes servir <strong>Chrome</strong> o <strong>Edge</strong>.</p>
+<ol>
+<li>Connecta la RETRO a l'ordinador amb el cable USB i engega-la.</li>
+<li>A MakeCode, prem <strong>Download</strong>.</li>
+<li>Si et demana el maquinari, tria <strong>F4</strong>.</li>
+<li>A la llista de dispositius, tria <strong>Arcade (app)</strong> i prem <strong>Connecta</strong>.</li>
+<li>Espera que acabi. Si no troba la consola, prem <strong>reset</strong> a la RETRO i torna a prémer <strong>Download</strong>.</li>
+</ol>
+<p>A la consola, el botó <strong>A</strong> fa saltar.</p>
+<h2 id="si-alguna-cosa-no-funciona">Si alguna cosa no funciona</h2>
+<table>
+<thead>
+<tr>
+<th>Què passa</th>
+<th>Què has de revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No es veu el terra</td>
+<td><code>set terra bottom to 120</code>: ha de ser <strong>bottom</strong>, no x ni y. I <code>imatgeTerra</code> ha d'estar al lloc del dibuix del sprite.</td>
+</tr>
+<tr>
+<td>El personatge travessa el terra</td>
+<td>El bloc del pas 2 ha de ser <code>on game update</code> sense «every», i la condició <code>corredor bottom &gt; 100</code>.</td>
+</tr>
+<tr>
+<td>El personatge no cau quan salta</td>
+<td>Falta <code>set corredor ay to 600</code> a <code>on start</code>.</td>
+</tr>
+<tr>
+<td>No salta</td>
+<td>La condició ha de ser <code>corredor bottom ≥ 100</code> (major o igual) i la vy <strong>negativa</strong> (-220).</td>
+</tr>
+<tr>
+<td>Pot saltar enlaire sense parar</td>
+<td>Falta l'<code>if corredor bottom ≥ 100</code> al botó A.</td>
+</tr>
+<tr>
+<td>No surt cap cactus</td>
+<td>El bloc <code>on game update every 900 ms</code> ha d'estar solt, no dins d'<code>on start</code>. I <code>velocitat</code> ha de valer 80 a <code>on start</code>.</td>
+</tr>
+<tr>
+<td>Els cactus surten per l'esquerra o no es mouen</td>
+<td>La vx ha de ser <code>0 − velocitat</code> (negativa). Si velocitat val 0, els cactus no es mouen.</td>
+</tr>
+<tr>
+<td>Els cactus floten o són enterrats</td>
+<td><code>set cactus bottom to 100</code>, igual que el personatge.</td>
+</tr>
+<tr>
+<td>Tocar un cactus no fa res</td>
+<td>El tipus del cactus ha de ser <code>Enemy</code> i el bloc del pas 5, <code>Player</code> amb <code>Enemy</code>.</td>
+</tr>
+<tr>
+<td>Tocar un núvol o el terra acaba la partida</td>
+<td>El terra i els núvols han de ser de tipus <code>Decorat</code>.</td>
+</tr>
+<tr>
+<td>La puntuació no puja</td>
+<td><code>on game update every 100 ms</code> amb <code>change score by 1</code>.</td>
+</tr>
+<tr>
+<td>Hi ha blocs grisos o un triangle groc</td>
+<td>Un bloc no està ben encaixat. Arrossega'l fins que faci «clic».</td>
+</tr>
+<tr>
+<td>Un ocell et toca encara que no saltis</td>
+<td>L'ocell ha de tenir el bottom a 82. Si el teu personatge fa més de 18 caselles d'alt, fes-lo més baix o posa un número més petit.</td>
+</tr>
+<tr>
+<td>Un ocell i un cactus surten alhora</td>
+<td>L'ocell ha d'anar a l'else if del mateix bloc que els cactus, no en un bloc on game update a part.</td>
+</tr>
+<tr>
+<td>L'ocell atrapa un cactus o se n'allunya</td>
+<td>La vx de l'ocell ha de ser la mateixa que la dels cactus: 0 − velocitat.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reptes-per-millorar-el-joc">Reptes per millorar el joc</h2>
+<p>Si acabes abans, tria'n un o més.</p>
+<table>
+<thead>
+<tr>
+<th>Repte</th>
+<th>Pista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>També es pot saltar amb la fletxa amunt</td>
+<td>Copia el bloc del botó A (clic dret › <strong>Duplicate</strong>) i canvia <strong>A</strong> per <strong>up</strong>.</td>
+</tr>
+<tr>
+<td>Sona un so en saltar</td>
+<td><strong>Music</strong> › <code>play sound … in background</code> dins de l'<code>if</code> del botó A.</td>
+</tr>
+<tr>
+<td>Els ocells només surten a partir de 200 punts</td>
+<td>A l'<code>else if</code>, canvia la condició per <code>tirada ≤ 6</code> <strong>and</strong> <code>score &gt; 200</code> (<strong>Logic</strong> › <code>and</code>, <strong>Info</strong> › <code>score</code>).</td>
+</tr>
+<tr>
+<td>Cactus de mides diferents</td>
+<td>Dins de l'<code>if</code> dels cactus, un altre <code>if 50 % chance</code> que creï un cactus petit i, a l'<strong>else</strong>, un de gran.</td>
+</tr>
+<tr>
+<td>El personatge mou les cames</td>
+<td><strong>Animation</strong> › <code>animate corredor frames [ ] interval 200 loop ON</code> dins d'<code>on start</code>, amb 2 dibuixos del personatge amb les cames diferents.</td>
+</tr>
+</tbody>
+</table>
+</main>
+</div>
+<footer class="peu">
+  <a href="../../index.html">← Tots els jocs</a> · <a href="manual.pdf" download>Manual en PDF</a>
+</footer>
+</body>
+</html>

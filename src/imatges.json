@@ -1,0 +1,37 @@
+{
+ "batalla-aeria": {
+  "Captura del joc de naus: la nau dispara contra dos enemics": "joc.png",
+  "Bloc on start amb els 5 blocs del pas 1": "pas1-on-start.png",
+  "Bloc on game update every 1000 ms amb els 3 blocs del pas 2": "pas2-enemics.png",
+  "Bloc on sprite of kind Player overlaps otherSprite of kind Enemy": "pas3-xoc.png",
+  "Bloc on A button pressed amb la bala i l'efecte de foc": "pas4-disparar.png",
+  "Bloc on sprite of kind Projectile overlaps otherSprite of kind Enemy": "pas5-punts.png"
+ },
+ "corre-i-salta": {
+  "Captura del joc Corre i salta: el personatge, un cactus i núvols": "joc.png",
+  "Bloc on start complet": "pas1-on-start.png",
+  "Bloc on game update que aguanta el personatge sobre el terra": "pas2-terra.png",
+  "Bloc on A button pressed per saltar": "pas3-saltar.png",
+  "Bloc on game update every 900 ms amb el dau i els cactus": "pas4-cactus.png",
+  "Bloc on sprite of kind Player overlaps otherSprite of kind Enemy": "pas5-xoc.png",
+  "Bloc on game update every 100 ms per sumar punts": "pas6-punts.png",
+  "Bloc on game update every 5000 ms per accelerar els cactus": "pas6-velocitat.png",
+  "Bloc on game update every 2000 ms que crea els núvols": "pas7-nuvols.png",
+  "Bloc on game update every 900 ms amb el dau, els cactus i els ocells": "pas8-ocells.png"
+ },
+ "tetris": {
+  "Captura del Tetris: peces de colors al tauler i una barra que cau": "joc.png",
+  "Bloc on start complet": "pas1-on-start.png",
+  "Funció potMoure": "pas2-potMoure.png",
+  "Funció novaPeca": "pas3-novaPeca.png",
+  "Funció pintarCasella": "pas4-pintarCasella.png",
+  "Funció dibuixar": "pas4-dibuixar.png",
+  "Bloc on game update every 500 ms": "pas5-gravetat.png",
+  "Blocs on left, on right i on down button pressed": "pas6-creu.png",
+  "Funció girar": "pas7-girar.png",
+  "Bloc on A button pressed": "pas7-boto-A.png",
+  "Funció filaPlena": "pas8-filaPlena.png",
+  "Funció esborrarLinies": "pas8-esborrarLinies.png",
+  "Funció fixarPeca acabada, amb call esborrarLinies": "pas8-fixarPeca.png"
+ }
+}

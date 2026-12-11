@@ -1,0 +1,121 @@
+/* Manuals RETRO Arcade · estil comú per a la web i els PDF */
+:root {
+  --lila: #4b2fa8;
+  --lila-fosc: #33207a;
+  --lila-clar: #efeaff;
+  --turquesa: #1f8a8a;
+  --taronja: #e8743b;
+  --text: #24242a;
+  --gris: #5c5c66;
+  --vora: #dddbe6;
+  --fons: #f7f6fb;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--fons);
+}
+a { color: var(--lila); }
+
+/* Capçalera */
+.cap {
+  background: linear-gradient(135deg, var(--lila) 0%, var(--turquesa) 100%);
+  color: #fff;
+  padding: 24px 24px 28px;
+}
+.cap a { color: #fff; }
+.cap .tornar { font-size: 15px; text-decoration: none; opacity: .9; }
+.cap .avant { margin: 12px 0 0; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
+.cap h1 { margin: 4px 0 12px; font-size: 40px; line-height: 1.15; }
+.cap .intro { max-width: 720px; margin: 0; font-size: 19px; }
+.xips { margin: 0 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.xip { background: rgba(255,255,255,.18); border-radius: 999px; padding: 4px 12px; font-size: 15px; }
+.boto-pdf, .boto {
+  display: inline-block;
+  background: var(--taronja);
+  color: #fff !important;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 10px 18px;
+}
+.boto-pdf:hover, .boto:hover { filter: brightness(1.08); }
+
+/* Manual: índex + contingut */
+.cos { max-width: 1180px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: start; }
+.index { position: sticky; top: 16px; background: #fff; border: 1px solid var(--vora); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+.index p { margin: 0 0 6px; }
+.index ol { margin: 0; padding-left: 20px; }
+.index li { margin: 4px 0; }
+.index a { text-decoration: none; }
+.contingut { background: #fff; border: 1px solid var(--vora); border-radius: 16px; padding: 8px 36px 32px; min-width: 0; }
+.contingut h2 { color: var(--lila-fosc); font-size: 28px; margin: 36px 0 12px; padding-top: 12px; border-top: 3px solid var(--lila-clar); }
+.contingut h2:first-child { border-top: 0; }
+.contingut p, .contingut li { max-width: 72ch; }
+.contingut li { margin: 6px 0; }
+.contingut code {
+  background: var(--lila-clar);
+  color: var(--lila-fosc);
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: .88em;
+}
+.contingut pre { background: #1f1d2b; color: #f1f0f7; border-radius: 10px; padding: 14px; overflow-x: auto; }
+.contingut pre code { background: none; color: inherit; padding: 0; }
+figure { margin: 16px 0 20px; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--vora); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: 16px; }
+th, td { border: 1px solid var(--vora); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--lila-clar); color: var(--lila-fosc); }
+tr:nth-child(even) td { background: #fbfaff; }
+
+/* Portada */
+.graella { max-width: 1180px; margin: 0 auto; padding: 28px 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.targeta { background: #fff; border: 1px solid var(--vora); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+.targeta .imatge img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; image-rendering: pixelated; }
+.targeta .text { padding: 16px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.targeta h2 { margin: 0 0 6px; font-size: 26px; }
+.targeta h2 a { text-decoration: none; color: var(--lila-fosc); }
+.targeta p { margin: 0 0 8px; }
+.targeta .dificultat { font-weight: 600; color: var(--turquesa); }
+.targeta .abans { font-size: 15px; color: var(--gris); }
+.targeta .enllacos { margin-top: auto; padding-top: 8px; display: flex; gap: 16px; align-items: center; }
+
+.peu { max-width: 1180px; margin: 0 auto; padding: 8px 24px 40px; color: var(--gris); font-size: 15px; }
+
+@media (max-width: 860px) {
+  body { font-size: 17px; }
+  .cos { grid-template-columns: 1fr; padding: 16px; }
+  .index { position: static; }
+  .contingut { padding: 4px 18px 24px; }
+  .cap h1 { font-size: 32px; }
+}
+
+/* PDF i impressió */
+@media print {
+  body { background: #fff; font-size: 10.5pt; }
+  .cap { background: none; color: var(--text); padding: 0 0 6mm; border-bottom: 2px solid var(--lila); }
+  .cap a, .cap .tornar, .boto-pdf, .index, .peu { display: none; }
+  .cap h1 { color: var(--lila-fosc); font-size: 24pt; }
+  .cap .avant { color: var(--gris); }
+  .xip { background: var(--lila-clar); color: var(--lila-fosc); }
+  .cos { display: block; padding: 0; max-width: none; }
+  .contingut { border: 0; padding: 0; border-radius: 0; }
+  .contingut h2 { font-size: 16pt; margin: 8mm 0 3mm; break-after: avoid; }
+  .contingut p, .contingut li { max-width: none; }
+  figure { break-inside: avoid; margin: 3mm 0 5mm; }
+  figure img { max-height: 130mm; width: auto; max-width: 100%; }
+  table { font-size: 9.5pt; }
+  tr { break-inside: avoid; }
+  pre { white-space: pre-wrap; }
+}
+
+/* Captura del joc a l'inici de cada manual: píxels nítids */
+.contingut figure img[src$="joc.png"] { image-rendering: pixelated; width: 100%; max-width: 480px; }
+@media print { .contingut figure img[src$="joc.png"] { width: 90mm; } }

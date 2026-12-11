@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tetris · Manual de l'alumne · RETRO Arcade</title>
+<link rel="stylesheet" href="../../assets/estil.css">
+</head>
+<body class="manual">
+<header class="cap">
+  <a class="tornar" href="../../index.html">← Tots els jocs</a>
+  <p class="avant">Manual de l'alumne · MakeCode Arcade i RETRO Arcade</p>
+  <h1>Tetris</h1>
+  <p class="xips"><span class="xip">Dificultat: <b>★★★ Difícil</b></span>
+  <span class="xip">Temps: <b>4 sessions o més</b></span></p>
+  <a class="boto-pdf" href="manual.pdf" download>📄 Descarrega el manual en PDF</a>
+</header>
+<div class="cos">
+<nav class="index" aria-label="Apartats del manual">
+  <p><b>En aquest manual</b></p>
+  <ol>
+<li><a href="#el-joc-que-faras">El joc que faràs</a></li>
+<li><a href="#abans-de-comencar">Abans de començar</a></li>
+<li><a href="#pas-1-prepara-la-pantalla-i-les-dades">Pas 1. Prepara la pantalla i les dades</a></li>
+<li><a href="#pas-2-funcio-potmoure-hi-cap-la-peca">Pas 2. Funció potMoure: hi cap la peça?</a></li>
+<li><a href="#pas-3-funcio-novapeca-treu-una-peca-a-latzar">Pas 3. Funció novaPeca: treu una peça a l&#x27;atzar</a></li>
+<li><a href="#pas-4-dibuixa-el-tauler-i-la-peca">Pas 4. Dibuixa el tauler i la peça</a></li>
+<li><a href="#pas-5-fes-caure-la-peca-i-fixa-la">Pas 5. Fes caure la peça i fixa-la</a></li>
+<li><a href="#pas-6-mou-la-peca-amb-la-creu">Pas 6. Mou la peça amb la creu</a></li>
+<li><a href="#pas-7-gira-la-peca-amb-el-boto-a">Pas 7. Gira la peça amb el botó A</a></li>
+<li><a href="#pas-8-esborra-les-linies-plenes-i-suma-punts">Pas 8. Esborra les línies plenes i suma punts</a></li>
+<li><a href="#pas-9-passa-el-joc-a-la-retro">Pas 9. Passa el joc a la RETRO</a></li>
+<li><a href="#si-alguna-cosa-no-funciona">Si alguna cosa no funciona</a></li>
+<li><a href="#reptes-per-millorar-el-joc">Reptes per millorar el joc</a></li>
+  </ol>
+</nav>
+<main class="contingut">
+<h2 id="el-joc-que-faras">El joc que faràs</h2>
+<p><strong>Objectiu del joc:</strong> col·loca les peces que cauen perquè formin files senceres, sense forats. Les mous amb la creu i les gires amb el botó <strong>A</strong>. Cada fila plena desapareix i et dona 100 punts. Si les peces arriben a dalt de tot, s'acaba la partida.</p>
+<figure><img src="img/joc.png" alt="Captura del Tetris: peces de colors al tauler i una barra que cau"></figure>
+
+<table>
+<thead>
+<tr>
+<th>Dificultat</th>
+<th>★★★ Difícil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Temps</strong></td>
+<td>4 sessions o més</td>
+</tr>
+<tr>
+<td><strong>Què has de saber abans</strong></td>
+<td>Haver fet els jocs de naus i de Corre i salta.</td>
+</tr>
+<tr>
+<td><strong>Què aprendràs</strong></td>
+<td>Guardar moltes dades en una llista, crear les teves pròpies funcions i girar peces amb coordenades.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Consell:</strong> és un repte llarg. Fes-lo en parella, segueix els passos en ordre i prova el joc cada vegada que el manual t'ho digui.</p>
+<h2 id="abans-de-comencar">Abans de començar</h2>
+<p>Faràs un Tetris en 9 passos. Les peces cauen, les mous amb la creu, les gires amb el botó <strong>A</strong> i, quan omples una fila sencera, desapareix i guanyes 100 punts. Si una peça nova ja no hi cap, s'acaba la partida.</p>
+<p>Aquest joc és més llarg que el de naus: fa servir <strong>llistes</strong> i <strong>funcions</strong>. Llegeix aquesta pàgina abans de començar i prova el joc cada vegada que el manual t'ho digui.</p>
+<p><strong>Com funciona el tauler</strong></p>
+<ul>
+<li>El tauler és una graella de <strong>10 columnes</strong> (de 0 a 9) i <strong>20 files</strong> (de 0 a 19). La fila 0 és a dalt.</li>
+<li>Cada casella fa <strong>6 punts</strong> de costat a la pantalla, així que el tauler fa 60 × 120 punts.</li>
+<li>El joc guarda el tauler en una llista anomenada <code>tauler</code> amb <strong>200 números</strong> (10 × 20). Cada número diu què hi ha en una casella: <strong>0 = buida</strong>, qualsevol altre número = el color d'un tros de peça.</li>
+<li>Per saber quina posició de la llista correspon a una casella, es fa servir aquesta fórmula: <strong>posició = fila × 10 + columna</strong>. Per exemple, la casella de la fila 2, columna 3 és la posició 23.</li>
+</ul>
+<p><strong>Com funcionen les peces</strong></p>
+<ul>
+<li>Cada peça té <strong>4 quadrats</strong>. La peça que cau es guarda en dues llistes de 4 números: <code>pecaX</code> (columnes) i <code>pecaY</code> (files).</li>
+<li>Aquests números són <strong>desplaçaments</strong> respecte al centre de la peça. El centre és a la casella (<code>posX</code>, <code>posY</code>). Per exemple, si <code>posX</code> és 4 i un quadrat té X = −1, aquell quadrat és a la columna 3.</li>
+</ul>
+<p><strong>Obre el projecte</strong></p>
+<ol>
+<li>Entra a <strong>arcade.makecode.com</strong>, prem <strong>New Project</strong> i posa-li el nom <code>Tetris</code>.</li>
+<li>Treballa a la pestanya <strong>Blocks</strong>.</li>
+<li>Les variables i les funcions es creen a <strong>Variables › Make a Variable…</strong> i a <strong>Advanced › Functions › Make a Function…</strong>. Escriu els noms exactament com al manual, sense accents: <code>tauler</code>, <code>pecaX</code>, <code>pecaY</code>, <code>posX</code>, <code>posY</code>, <code>tipus</code>, <code>pantalla</code>, <code>formesX</code>, <code>formesY</code>, <code>colors</code>.</li>
+</ol>
+<h2 id="pas-1-prepara-la-pantalla-i-les-dades">Pas 1. Prepara la pantalla i les dades</h2>
+<p>Dins d'<code>on start</code> crearàs el tauler negre, la llista de 200 caselles buides i les dades de les 7 peces.</p>
+<p>Posa aquests blocs dins d'<code>on start</code>, en aquest ordre:</p>
+<ol>
+<li><strong>Scene</strong> › <code>set background color to</code> i tria un color fosc (el lila fosc, per exemple).</li>
+<li><strong>Variables</strong> › <code>set pantalla to</code> amb <strong>Advanced › Images</strong> › <code>create image width 60 height 120</code> a dins. Aquesta imatge serà el tauler: hi dibuixaràs les peces.</li>
+<li><strong>Sprites</strong> › <code>set mySprite to sprite [ ] of kind Player</code>.<ul>
+<li>Canvia la variable <code>mySprite</code> per una de nova anomenada <code>taulerSprite</code>.</li>
+<li>Arrossega la variable <code>pantalla</code> al lloc del dibuix.</li>
+</ul>
+</li>
+<li><strong>Variables</strong> › <code>set tauler to</code> amb <strong>Advanced › Arrays</strong> › <code>empty array</code> a dins.</li>
+<li><strong>Loops</strong> › <code>repeat 200 times</code>. A dins, <strong>Arrays</strong> › <code>tauler add value 0 to end</code>. Així la llista tindrà 200 zeros: totes les caselles buides.</li>
+<li>Tres blocs <strong>Variables</strong> › <code>set … to</code> amb un text (<strong>Advanced › Text</strong> › <code>" "</code>) a dins. Copia els textos amb molta cura:<ul>
+<li><code>formesX</code> = <code>0123001220121212120110120112</code></li>
+<li><code>formesY</code> = <code>1111011101111122112201111122</code></li>
+<li><code>colors</code> = <code>9845732</code></li>
+</ul>
+</li>
+<li><strong>Info</strong> › <code>set score to 0</code>.</li>
+</ol>
+<p><strong>Què volen dir aquests textos?</strong> Cada peça ocupa 4 xifres seguides de <code>formesX</code> i 4 de <code>formesY</code>, una per quadrat. A cada xifra li restarem 1, per això el 0 vol dir −1 (una casella a l'esquerra o a dalt del centre), l'1 vol dir 0 (el centre) i el 2 vol dir +1. El text <code>colors</code> té un número de color per a cada peça.</p>
+<table>
+<thead>
+<tr>
+<th>Peça</th>
+<th>Número (tipus)</th>
+<th>X (4 xifres)</th>
+<th>Y (4 xifres)</th>
+<th>Color</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I (barra)</td>
+<td>0</td>
+<td>0123</td>
+<td>1111</td>
+<td>9 (blau clar)</td>
+</tr>
+<tr>
+<td>J</td>
+<td>1</td>
+<td>0012</td>
+<td>0111</td>
+<td>8 (blau)</td>
+</tr>
+<tr>
+<td>L</td>
+<td>2</td>
+<td>2012</td>
+<td>0111</td>
+<td>4 (taronja)</td>
+</tr>
+<tr>
+<td>O (quadrat)</td>
+<td>3</td>
+<td>1212</td>
+<td>1122</td>
+<td>5 (groc)</td>
+</tr>
+<tr>
+<td>S</td>
+<td>4</td>
+<td>1201</td>
+<td>1122</td>
+<td>7 (verd)</td>
+</tr>
+<tr>
+<td>T</td>
+<td>5</td>
+<td>1012</td>
+<td>0111</td>
+<td>3 (rosa)</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>6</td>
+<td>0112</td>
+<td>1122</td>
+<td>2 (vermell)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prova-ho:</strong> prem ▶. Has de veure un rectangle negre al mig de la pantalla i la puntuació 0 a dalt a la dreta. Encara no surt cap peça.</p>
+<p>Així quedarà <code>on start</code> quan acabis el pas 4 (els dos blocs <code>call</code> del final els afegiràs llavors):</p>
+<figure><img src="img/pas1-on-start.png" alt="Bloc on start complet"></figure>
+
+<h2 id="pas-2-funcio-potmoure-hi-cap-la-peca">Pas 2. Funció potMoure: hi cap la peça?</h2>
+<p>Aquesta funció respon <strong>true</strong> (sí) o <strong>false</strong> (no) a una pregunta: si movem la peça <code>dx</code> caselles cap als costats i <code>dy</code> cap avall, hi cap? La faràs servir per caure, moure, girar i saber si s'ha acabat la partida.</p>
+<ol>
+<li><strong>Advanced › Functions</strong> › <strong>Make a Function…</strong>. Posa-li el nom <code>potMoure</code> i afegeix dos paràmetres de tipus <strong>Number</strong>: <code>dx</code> i <code>dy</code>.</li>
+<li>A dins, <strong>Loops</strong> › <code>for index from 0 to 4</code>. Canvia la variable per una de nova anomenada <code>i</code> i el 4 per <strong>3</strong> (els 4 quadrats: 0, 1, 2 i 3).</li>
+<li>Dins del <code>for</code>, calcula on aniria cada quadrat:<ul>
+<li><code>set cx to</code> posX + (pecaX get value at i) + dx. Fes servir dos blocs <strong>Math</strong> › <code>+</code> un dins de l'altre, i <strong>Arrays</strong> › <code>get value at</code>.</li>
+<li><code>set cy to</code> posY + (pecaY get value at i) + dy.</li>
+</ul>
+</li>
+<li>Tres blocs <strong>Logic</strong> › <code>if … then</code>, cadascun amb <strong>Functions</strong> › <code>return false</code> a dins:<ul>
+<li>Surt pels costats: <code>cx &lt; 0</code> <strong>or</strong> <code>cx &gt; 9</code>.</li>
+<li>Surt per dalt o per baix: <code>cy &lt; 0</code> <strong>or</strong> <code>cy &gt; 19</code>.</li>
+<li>La casella ja està ocupada: <code>tauler get value at (cy × 10 + cx)</code> <strong>&gt;</strong> 0.</li>
+</ul>
+</li>
+<li>Fora del <code>for</code>, al final de tot, <code>return true</code>. Si cap quadrat ha fallat, la peça hi cap.</li>
+</ol>
+<p>El <code>return false</code> acaba la funció de seguida: n'hi ha prou que un sol quadrat no hi càpiga.</p>
+<p><strong>Així ha de quedar:</strong></p>
+<figure><img src="img/pas2-potMoure.png" alt="Funció potMoure"></figure>
+
+<h2 id="pas-3-funcio-novapeca-treu-una-peca-a-latzar">Pas 3. Funció novaPeca: treu una peça a l'atzar</h2>
+<p>Aquesta funció tria una de les 7 peces, en llegeix la forma i el color i la posa a dalt del tauler. Si no hi cap, s'acaba la partida.</p>
+<ol>
+<li>Crea la funció <code>novaPeca</code> (sense paràmetres).</li>
+<li><code>set tipus to</code> <strong>Math</strong> › <code>pick random 0 to 6</code>.</li>
+<li><code>set colorPeca to</code> <strong>Text</strong> › <code>parse to number</code> amb <strong>Text</strong> › <code>char from colors at tipus</code> a dins. Agafa la xifra número <code>tipus</code> del text <code>colors</code>.</li>
+<li><code>set pecaX to empty array</code> i <code>set pecaY to empty array</code>: comencem la peça de zero.</li>
+<li><strong>Loops</strong> › <code>for j from 0 to 3</code>. A dins:<ul>
+<li><code>set n to tipus × 4 + j</code>. És la posició de la xifra dins de <code>formesX</code> i <code>formesY</code>: la peça 2 comença a la posició 8.</li>
+<li><code>pecaX add value (parse to number (char from formesX at n)) − 1 to end</code>.</li>
+<li><code>pecaY add value (parse to number (char from formesY at n)) − 1 to end</code>.</li>
+</ul>
+</li>
+<li><code>set posX to 4</code> i <code>set posY to 1</code>: el centre de la peça nova, a dalt i al mig.</li>
+<li><strong>Logic</strong> › <code>if … then</code> amb <strong>Logic</strong> › <code>not</code> i <code>call potMoure 0 0</code> a dins. Dins de l'<code>if</code>, <strong>Game</strong> › <code>game over LOSE</code>.</li>
+</ol>
+<p>El <code>− 1</code> de les dues llistes és el que converteix les xifres 0, 1, 2, 3 en −1, 0, 1, 2.</p>
+<p><strong>Així ha de quedar:</strong></p>
+<figure><img src="img/pas3-novaPeca.png" alt="Funció novaPeca"></figure>
+
+<h2 id="pas-4-dibuixa-el-tauler-i-la-peca">Pas 4. Dibuixa el tauler i la peça</h2>
+<p>Ara faràs dues funcions: una que pinta una sola casella i una altra que redibuixa tot el tauler. Després acabaràs <code>on start</code> i, per primera vegada, veuràs una peça.</p>
+<p><strong>Funció pintarCasella</strong></p>
+<ol>
+<li>Crea la funció <code>pintarCasella</code> amb tres paràmetres <strong>Number</strong>: <code>col</code>, <code>fil</code> i <code>color</code>.</li>
+<li>A dins, <strong>Advanced › Images</strong> › <code>fill rectangle in pantalla at x … y … width … height … color</code>:<ul>
+<li>x = <code>col × 6</code> i y = <code>fil × 6</code> (cada casella fa 6 punts).</li>
+<li>width <strong>5</strong> i height <strong>5</strong>: deixem 1 punt de separació entre caselles.</li>
+<li>color = el paràmetre <code>color</code>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Funció dibuixar</strong></p>
+<ol>
+<li>Crea la funció <code>dibuixar</code>.</li>
+<li><strong>Advanced › Images</strong> › <code>fill pantalla with</code> negre: esborra el dibuix anterior.</li>
+<li>Dos <strong>Loops</strong> › <code>for</code> un dins de l'altre: <code>for fila from 0 to 19</code> i, a dins, <code>for columna from 0 to 9</code>. Dins del segon:<ul>
+<li><code>set valor to tauler get value at (fila × 10 + columna)</code>.</li>
+<li><code>if valor &gt; 0 then</code> → <code>call pintarCasella columna fila valor</code>.</li>
+</ul>
+</li>
+<li>Després dels dos <code>for</code> (fora d'ells), un altre <code>for k from 0 to 3</code> per pintar la peça que cau:<ul>
+<li><code>set cx to posX + (pecaX get value at k)</code>.</li>
+<li><code>set cy to posY + (pecaY get value at k)</code>.</li>
+<li><code>call pintarCasella cx cy colorPeca</code>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Acaba on start:</strong> al final d'<code>on start</code>, afegeix <code>call novaPeca</code> i, a sota, <code>call dibuixar</code>.</p>
+<p><strong>Prova-ho:</strong> prem ▶ diverses vegades amb ⟳. Cada cop ha de sortir una peça diferent, quieta, a dalt del tauler. Si una peça surt desfeta, revisa els textos <code>formesX</code> i <code>formesY</code> del pas 1.</p>
+<p><strong>Així han de quedar:</strong></p>
+<figure><img src="img/pas4-pintarCasella.png" alt="Funció pintarCasella"></figure>
+
+<figure><img src="img/pas4-dibuixar.png" alt="Funció dibuixar"></figure>
+
+<h2 id="pas-5-fes-caure-la-peca-i-fixa-la">Pas 5. Fes caure la peça i fixa-la</h2>
+<p>Cada mig segon la peça baixa una casella. Quan ja no pot baixar més, es queda enganxada al tauler i en surt una de nova.</p>
+<p><strong>Funció fixarPeca</strong> (de moment, sense esborrar línies)</p>
+<ol>
+<li>Crea la funció <code>fixarPeca</code>.</li>
+<li><code>for l from 0 to 3</code>. A dins:<ul>
+<li><code>set cx to posX + (pecaX get value at l)</code>.</li>
+<li><code>set cy to posY + (pecaY get value at l)</code>.</li>
+<li><strong>Arrays</strong> › <code>tauler set value at (cy × 10 + cx) to colorPeca</code>. Ara aquella casella del tauler queda pintada per sempre.</li>
+</ul>
+</li>
+<li>Fora del <code>for</code>, <code>call novaPeca</code>.</li>
+</ol>
+<p><strong>La gravetat</strong></p>
+<ol>
+<li><strong>Game</strong> › <code>on game update every 500 ms</code>, solt a l'espai de treball.</li>
+<li>A dins, <strong>Logic</strong> › <code>if … then … else</code> amb <code>call potMoure 0 1</code> com a condició:<ul>
+<li>Si hi cap una casella més avall: <code>change posY by 1</code>.</li>
+<li>Si no (<strong>else</strong>): <code>call fixarPeca</code>.</li>
+</ul>
+</li>
+<li>Fora de l'<code>if</code>, al final, <code>call dibuixar</code>.</li>
+</ol>
+<p><strong>Prova-ho:</strong> prem ▶. Les peces han de caure, quedar-se apilades a baix i sortir-ne de noves. Com que encara no les pots moure, s'apilaran al mig fins que arribin a dalt i surti <strong>GAME OVER</strong>.</p>
+<p><strong>Així ha de quedar la gravetat:</strong></p>
+<figure><img src="img/pas5-gravetat.png" alt="Bloc on game update every 500 ms"></figure>
+
+<h2 id="pas-6-mou-la-peca-amb-la-creu">Pas 6. Mou la peça amb la creu</h2>
+<p>Cada vegada que premis esquerra, dreta o avall, la peça es mou una casella, però només si hi cap.</p>
+<p>Fes tres blocs <strong>Controller</strong> › <code>on … button pressed</code>, solts a l'espai de treball:</p>
+<table>
+<thead>
+<tr>
+<th>Botó</th>
+<th>Condició de l'<code>if</code></th>
+<th>Què fa si hi cap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>left</strong></td>
+<td><code>call potMoure -1 0</code></td>
+<td><code>change posX by -1</code></td>
+</tr>
+<tr>
+<td><strong>right</strong></td>
+<td><code>call potMoure 1 0</code></td>
+<td><code>change posX by 1</code></td>
+</tr>
+<tr>
+<td><strong>down</strong></td>
+<td><code>call potMoure 0 1</code></td>
+<td><code>change posY by 1</code></td>
+</tr>
+</tbody>
+</table>
+<p>A tots tres, després de l'<code>if</code> (fora d'ell), posa <code>call dibuixar</code> perquè el canvi es vegi de seguida.</p>
+<p><strong>Prova-ho:</strong> mou les peces amb les fletxes. No han de poder sortir del tauler ni travessar les peces que ja hi ha.</p>
+<p><strong>Així han de quedar:</strong></p>
+<figure><img src="img/pas6-creu.png" alt="Blocs on left, on right i on down button pressed"></figure>
+
+<h2 id="pas-7-gira-la-peca-amb-el-boto-a">Pas 7. Gira la peça amb el botó A</h2>
+<p>Girar una peça un quart de volta és fàcil amb els desplaçaments: cada quadrat que era a (x, y) passa a (−y, x). Per exemple, el quadrat de la dreta (1, 0) passa a baix (0, 1).</p>
+<p><strong>Funció girar</strong></p>
+<ol>
+<li>Crea la funció <code>girar</code>.</li>
+<li><code>for m from 0 to 3</code>. A dins:<ul>
+<li><code>set guarda to pecaX get value at m</code>. Guardem la x abans de perdre-la.</li>
+<li><code>pecaX set value at m to (0 − (pecaY get value at m))</code>. La nova x és −y.</li>
+<li><code>pecaY set value at m to guarda</code>. La nova y és la x antiga.</li>
+</ul>
+</li>
+</ol>
+<p><strong>El botó A</strong></p>
+<ol>
+<li><strong>Controller</strong> › <code>on A button pressed</code>.</li>
+<li>A dins, <code>if tipus ≠ 3 then</code>. La peça 3 és el quadrat: si el giréssim, es mouria de lloc.</li>
+<li>Dins d'aquest <code>if</code>:<ul>
+<li><code>call girar</code>.</li>
+<li><code>if not (call potMoure 0 0) then</code> → tres vegades <code>call girar</code>. Si girada no hi cap, tres girs més la tornen a deixar com estava (4 quarts de volta = una volta sencera).</li>
+<li><code>call dibuixar</code>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Prova-ho:</strong> prem <strong>espai</strong> o <strong>Z</strong> mentre cau una peça. Ha de girar. Al costat d'una paret o d'altres peces, si no hi cap, no ha de girar.</p>
+<p><strong>Així han de quedar:</strong></p>
+<figure><img src="img/pas7-girar.png" alt="Funció girar"></figure>
+
+<figure><img src="img/pas7-boto-A.png" alt="Bloc on A button pressed"></figure>
+
+<h2 id="pas-8-esborra-les-linies-plenes-i-suma-punts">Pas 8. Esborra les línies plenes i suma punts</h2>
+<p>Una fila és plena quan cap de les seves 10 caselles val 0. Llavors s'esborra, totes les files de sobre baixen una posició i guanyes 100 punts.</p>
+<p><strong>Funció filaPlena</strong></p>
+<ol>
+<li>Crea la funció <code>filaPlena</code> amb un paràmetre <strong>Number</strong>: <code>numFila</code>.</li>
+<li><code>for c from 0 to 9</code>. A dins: <code>if tauler get value at (numFila × 10 + c) = 0 then return false</code>.</li>
+<li>Fora del <code>for</code>: <code>return true</code>.</li>
+</ol>
+<p><strong>Funció esborrarLinies</strong></p>
+<ol>
+<li>Crea la funció <code>esborrarLinies</code>.</li>
+<li><code>set linia to 19</code>: comencem per la fila de baix.</li>
+<li><strong>Loops</strong> › <code>while linia ≥ 0</code>. A dins, un <code>if … then … else</code> amb <code>call filaPlena linia</code>:<ul>
+<li>Si és plena:</li>
+<li><code>repeat 10 times</code> → <strong>Arrays</strong> › <code>tauler remove value at (linia × 10)</code>. Treu les 10 caselles d'aquella fila.</li>
+<li><code>repeat 10 times</code> → <strong>Arrays</strong> › <code>tauler insert 0 at beginning</code>. Afegeix una fila buida a dalt de tot, i així les de sobre baixen.</li>
+<li><code>change score by 100</code>.</li>
+<li>Si no (<strong>else</strong>): <code>change linia by -1</code>. Passem a la fila de sobre.</li>
+</ul>
+</li>
+</ol>
+<p>Quan esborres una fila, no canvies <code>linia</code>: la fila que ha baixat a aquell lloc també pot ser plena.</p>
+<p><strong>Acaba fixarPeca:</strong> dins de <code>fixarPeca</code>, entre el <code>for</code> i <code>call novaPeca</code>, afegeix <code>call esborrarLinies</code>.</p>
+<p><strong>Prova-ho:</strong> omple una fila sencera. Ha de desaparèixer, les peces de sobre han de baixar i la puntuació ha de pujar 100.</p>
+<p><strong>Així han de quedar:</strong></p>
+<figure><img src="img/pas8-filaPlena.png" alt="Funció filaPlena"></figure>
+
+<figure><img src="img/pas8-esborrarLinies.png" alt="Funció esborrarLinies"></figure>
+
+<figure><img src="img/pas8-fixarPeca.png" alt="Funció fixarPeca acabada, amb call esborrarLinies"></figure>
+
+<h2 id="pas-9-passa-el-joc-a-la-retro">Pas 9. Passa el joc a la RETRO</h2>
+<p>Fes-ho igual que amb el joc de naus. Fes servir <strong>Chrome</strong> o <strong>Edge</strong>.</p>
+<ol>
+<li>Connecta la RETRO a l'ordinador amb el cable USB i engega-la.</li>
+<li>A MakeCode, prem <strong>Download</strong>.</li>
+<li>Si et demana el maquinari, tria <strong>F4</strong>.</li>
+<li>A la llista de dispositius, tria <strong>Arcade (app)</strong> i prem <strong>Connecta</strong>.</li>
+<li>Espera que acabi. Si no troba la consola, prem <strong>reset</strong> a la RETRO i torna a prémer <strong>Download</strong>.</li>
+</ol>
+<p>A la consola, la creu mou la peça i el botó <strong>A</strong> la gira.</p>
+<h2 id="si-alguna-cosa-no-funciona">Si alguna cosa no funciona</h2>
+<table>
+<thead>
+<tr>
+<th>Què passa</th>
+<th>Què has de revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No es veu el tauler negre</td>
+<td>El <code>set taulerSprite to sprite …</code> ha de tenir la variable <code>pantalla</code> al lloc del dibuix.</td>
+</tr>
+<tr>
+<td>La peça surt desfeta o estranya</td>
+<td>Els textos <code>formesX</code> i <code>formesY</code> han de tenir exactament 28 xifres. Compara'ls amb la taula del pas 1.</td>
+</tr>
+<tr>
+<td>Totes les peces són del mateix color</td>
+<td>A <code>novaPeca</code>, <code>colorPeca</code> ha de llegir <code>char from colors at tipus</code>.</td>
+</tr>
+<tr>
+<td>Les peces no cauen</td>
+<td><code>on game update every 500 ms</code> ha d'estar solt, no dins d'<code>on start</code>.</td>
+</tr>
+<tr>
+<td>Les peces travessen el terra o altres peces</td>
+<td>Revisa els tres <code>if</code> de <code>potMoure</code> i el <code>return true</code> del final (fora del <code>for</code>).</td>
+</tr>
+<tr>
+<td>La peça no es veu fins que la mous</td>
+<td>Falta <code>call dibuixar</code> al final d'<code>on start</code> o del bloc de la gravetat.</td>
+</tr>
+<tr>
+<td>Les peces no es queden al tauler</td>
+<td>A <code>fixarPeca</code>, la posició ha de ser <code>cy × 10 + cx</code> i el valor <code>colorPeca</code>.</td>
+</tr>
+<tr>
+<td>El quadrat es mou quan el gires</td>
+<td>Falta el <code>if tipus ≠ 3</code> al botó A.</td>
+</tr>
+<tr>
+<td>Una peça girada queda dins d'una altra</td>
+<td>Falten els tres <code>call girar</code> dins de l'<code>if not potMoure</code>.</td>
+</tr>
+<tr>
+<td>Les files plenes no s'esborren</td>
+<td>Falta <code>call esborrarLinies</code> a <code>fixarPeca</code>, o <code>filaPlena</code> no té el <code>return true</code> fora del <code>for</code>.</td>
+</tr>
+<tr>
+<td>El joc es penja en esborrar una fila</td>
+<td>A <code>esborrarLinies</code>, el <code>change linia by -1</code> ha d'anar dins de l'<strong>else</strong>.</td>
+</tr>
+<tr>
+<td>S'esborra una fila però queda tot desplaçat</td>
+<td>Els dos <code>repeat 10 times</code> han d'anar separats: primer els 10 <code>remove</code>, després els 10 <code>insert</code>.</td>
+</tr>
+<tr>
+<td>Hi ha blocs grisos o un triangle groc</td>
+<td>Un bloc no està ben encaixat o falta una variable. Arrossega'l fins que faci «clic».</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reptes-per-millorar-el-joc">Reptes per millorar el joc</h2>
+<p>Si acabes abans, tria'n un o més.</p>
+<table>
+<thead>
+<tr>
+<th>Repte</th>
+<th>Pista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mantenir premut esquerra o dreta mou la peça sense parar</td>
+<td>Als blocs <code>on left button pressed</code> i <code>on right button pressed</code>, canvia <strong>pressed</strong> per <strong>repeated</strong>.</td>
+</tr>
+<tr>
+<td>El botó B deixa caure la peça de cop</td>
+<td><code>on B button pressed</code> → <strong>Loops</strong> › <code>while call potMoure 0 1</code> → <code>change posY by 1</code>. Després, <code>call dibuixar</code>.</td>
+</tr>
+<tr>
+<td>Sona un so quan esborres una línia</td>
+<td><strong>Music</strong> › <code>play sound</code> a <code>esborrarLinies</code>, al costat de <code>change score by 100</code>.</td>
+</tr>
+<tr>
+<td>Les peces tenen uns altres colors</td>
+<td>Canvia les xifres del text <code>colors</code> (de 1 a 9). Evita el 15, que és negre com el fons del tauler.</td>
+</tr>
+</tbody>
+</table>
+</main>
+</div>
+<footer class="peu">
+  <a href="../../index.html">← Tots els jocs</a> · <a href="manual.pdf" download>Manual en PDF</a>
+</footer>
+</body>
+</html>
