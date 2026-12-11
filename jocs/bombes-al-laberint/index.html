@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bombes al laberint · Manual de l'alumne · RETRO Arcade</title>
+<link rel="stylesheet" href="../../assets/estil.css">
+</head>
+<body class="manual">
+<header class="cap">
+  <a class="tornar" href="../../index.html">← Tots els jocs</a>
+  <p class="avant">Manual de l'alumne · MakeCode Arcade i RETRO Arcade</p>
+  <h1>Bombes al laberint</h1>
+  <p class="xips"><span class="xip">Dificultat: <b>★★☆ Mitjana</b></span>
+  <span class="xip">Llargada: <b>🧩🧩 Mitjà</b></span></p>
+  <a class="boto-pdf" href="manual.pdf" download>📄 Descarrega el manual en PDF</a>
+</header>
+<div class="cos">
+<nav class="index" aria-label="Apartats del manual">
+  <p><b>En aquest manual</b></p>
+  <ol>
+<li><a href="#el-joc-que-faras">El joc que faràs</a></li>
+<li><a href="#abans-de-comencar">Abans de començar</a></li>
+<li><a href="#pas-1-dibuixa-el-laberint">Pas 1. Dibuixa el laberint</a></li>
+<li><a href="#pas-2-el-jugador">Pas 2. El jugador</a></li>
+<li><a href="#pas-3-els-monstres">Pas 3. Els monstres</a></li>
+<li><a href="#pas-4-posa-una-bomba">Pas 4. Posa una bomba</a></li>
+<li><a href="#pas-5-lexplosio">Pas 5. L&#x27;explosió</a></li>
+<li><a href="#pas-6-guanyar-i-perdre">Pas 6. Guanyar i perdre</a></li>
+<li><a href="#pas-7-passa-el-joc-a-la-retro">Pas 7. Passa el joc a la RETRO</a></li>
+<li><a href="#si-alguna-cosa-no-funciona">Si alguna cosa no funciona</a></li>
+<li><a href="#reptes-per-millorar-el-joc">Reptes per millorar el joc</a></li>
+  </ol>
+</nav>
+<main class="contingut">
+<h2 id="el-joc-que-faras">El joc que faràs</h2>
+<p><strong>Objectiu del joc:</strong> estàs atrapat en un laberint amb tres monstres. Posa bombes amb el botó <strong>A</strong> per obrir camí entre els totxos i atrapar els monstres amb l'explosió. Guanyes quan els has atrapat tots tres. Si un monstre et toca o et crema la teva pròpia bomba, perds. És un joc inspirat en el clàssic Bomberman.</p>
+<figure><img src="img/joc.png" alt="Captura del joc Bombes al laberint: una explosió en creu i tres monstres"></figure>
+
+<table>
+<thead>
+<tr>
+<th>Dificultat</th>
+<th>★★☆ Mitjana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Llargada</strong></td>
+<td>🧩🧩 Mitjà</td>
+</tr>
+<tr>
+<td><strong>Què has de saber abans</strong></td>
+<td>Haver fet Batalla aèria i Corre i salta.</td>
+</tr>
+<tr>
+<td><strong>Què aprendràs</strong></td>
+<td>Dibuixar un mapa de rajoles, fer servir parets, crear les teves pròpies funcions i fer que una bomba exploti en forma de creu.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="abans-de-comencar">Abans de començar</h2>
+<p>Faràs aquest joc en 7 passos. Prova'l cada vegada que el manual t'ho digui.</p>
+<p><strong>Dues idees noves</strong></p>
+<ul>
+<li><strong>Mapa de rajoles (tilemap).</strong> El laberint és una graella de quadrets de 16 × 16 punts, que s'anomenen <strong>rajoles</strong>. El nostre mapa té <strong>11 columnes</strong> i <strong>9 files</strong>. Les columnes i les files es compten des de 0: la casella de dalt a l'esquerra és la columna 0, fila 0.</li>
+<li><strong>Parets.</strong> Algunes rajoles són <strong>paret</strong>: ningú les pot travessar. Al nostre joc, els murs grisos i els totxos són paret. Quan una bomba trenca un totxo, aquella casella deixa de ser paret.</li>
+</ul>
+<p><strong>Obre el projecte</strong></p>
+<ol>
+<li>Entra a <strong>arcade.makecode.com</strong>, prem <strong>New Project</strong> i posa-li el nom <code>Bombes al laberint</code>.</li>
+<li>Treballa a la pestanya <strong>Blocks</strong>.</li>
+<li>Crea aquestes variables a <strong>Variables › Make a Variable…</strong>: <code>jugador</code>, <code>enemic</code>, <code>enemics</code>, <code>bomba</code>, <code>bombaPosada</code>, <code>foc</code>, <code>lloc</code>, <code>columna</code>, <code>fila</code>.</li>
+</ol>
+<p>Al simulador: <strong>fletxes</strong> = creu, <strong>espai</strong> o <strong>Z</strong> = botó A.</p>
+<h2 id="pas-1-dibuixa-el-laberint">Pas 1. Dibuixa el laberint</h2>
+<ol>
+<li>Dins d'<code>on start</code>, posa <strong>Scene</strong> › <code>set tilemap to tilemap [ ]</code>.</li>
+<li>Clica el quadre gris: s'obre l'<strong>editor de mapes</strong>.</li>
+<li>Canvia la mida del mapa a <strong>11 × 9</strong> (a baix a l'esquerra de l'editor).</li>
+<li>Necessites tres rajoles: un <strong>mur</strong> gris, un <strong>totxo</strong> i <strong>terra</strong>. Les pots triar de la galeria (<strong>Gallery</strong>) o dibuixar-les tu (<strong>My Tiles</strong> › botó per crear una rajola nova).</li>
+<li>Pinta el mapa com el de la imatge de sota: tot el contorn i les columnes de dins de mur, uns quants totxos, i la resta de terra.</li>
+<li>Tria l'eina de <strong>parets</strong> (la icona del mur) i pinta per sobre de tots els murs i tots els totxos. Les parets es veuen marcades en un altre color.</li>
+<li>Prem <strong>Done</strong>.</li>
+</ol>
+<p>Així ha de quedar el mapa. Els personatges no cal dibuixar-los al mapa: només indiquen on començaran el jugador (blau) i els tres monstres (lila).</p>
+<figure><img src="img/mapa.png" alt="Mapa del laberint d&#x27;11 columnes i 9 files"></figure>
+
+<p>Rajoles que fem servir, d'esquerra a dreta: mur, totxo i terra.</p>
+<figure><img src="img/rajoles.png" alt="Rajoles: mur, totxo i terra"></figure>
+
+<p><strong>Prova-ho:</strong> prem ▶. Has de veure el laberint al simulador.</p>
+<h2 id="pas-2-el-jugador">Pas 2. El jugador</h2>
+<p>Al final d'<code>on start</code>, posa:</p>
+<ol>
+<li><strong>Sprites</strong> › <code>set mySprite to sprite [ ] of kind Player</code>. Canvia la variable per <code>jugador</code> i dibuixa un personatge <strong>petit</strong>, d'unes 10 × 10 caselles, perquè passi bé pels passadissos.</li>
+<li><strong>Scene</strong> › <code>place mySprite on top of tilemap col 1 row 1</code>, amb <code>jugador</code>. Comença a la casella de dalt a l'esquerra.</li>
+<li><strong>Controller</strong> › <code>move jugador with buttons</code>. Clica el ⊕ i posa <strong>vx 60</strong> i <strong>vy 60</strong>.</li>
+<li><strong>Scene</strong> › <code>camera follow sprite jugador</code>. El mapa és una mica més gran que la pantalla i la càmera et seguirà.</li>
+</ol>
+<p><strong>Prova-ho:</strong> mou el jugador amb les fletxes. No ha de poder travessar els murs ni els totxos. Si els travessa, torna al pas 1 i marca'ls com a paret.</p>
+<h2 id="pas-3-els-monstres">Pas 3. Els monstres</h2>
+<p>Hi haurà tres monstres. En lloc de repetir els mateixos blocs tres vegades, faràs una <strong>funció</strong> que crea un monstre on li diguis.</p>
+<ol>
+<li><strong>Advanced › Functions › Make a Function…</strong>. Posa-li el nom <code>crearEnemic</code> i afegeix quatre paràmetres <strong>Number</strong>: <code>col</code>, <code>fila</code>, <code>vx</code> i <code>vy</code>.</li>
+<li>Dins de la funció:<ul>
+<li><code>set enemic to sprite [ ] of kind Enemy</code>. Dibuixa un monstre d'unes 12 × 12 caselles.</li>
+<li><code>place enemic on top of tilemap col (col) row (fila)</code>. Arrossega els paràmetres des de la capçalera de la funció.</li>
+<li><code>set enemic vx to (vx)</code> i <code>set enemic vy to (vy)</code>.</li>
+<li><strong>Sprites</strong> › <code>set enemic bounce on wall ON</code>: quan toca una paret, fa mitja volta.</li>
+</ul>
+</li>
+<li>Al final d'<code>on start</code>: <code>set enemics to 3</code> i tres blocs <code>call crearEnemic</code>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Monstre</th>
+<th>col</th>
+<th>fila</th>
+<th>vx</th>
+<th>vy</th>
+<th>Com es mou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>7</td>
+<td>1</td>
+<td>30</td>
+<td>0</td>
+<td>De costat a costat</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6</td>
+<td>5</td>
+<td>-30</td>
+<td>0</td>
+<td>De costat a costat</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+<td>7</td>
+<td>0</td>
+<td>-30</td>
+<td>Amunt i avall</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Prova-ho:</strong> han d'aparèixer tres monstres que van i vénen sense travessar les parets. Si un et toca, de moment no passa res.</p>
+<figure><img src="img/pas3-crearEnemic.png" alt="Funció crearEnemic"></figure>
+
+<p>Així quedarà <code>on start</code> quan acabis el pas 6. Els blocs <code>bombaPosada</code> i <code>score</code> els afegiràs als passos 4 i 6.</p>
+<figure><img src="img/pas1-on-start.png" alt="Bloc on start complet"></figure>
+
+<h2 id="pas-4-posa-una-bomba">Pas 4. Posa una bomba</h2>
+<p>Quan premis A, apareixerà una bomba on ets. Només pots tenir una bomba alhora.</p>
+<ol>
+<li>A <code>on start</code>, afegeix <code>set bombaPosada to false</code> (<strong>Logic</strong> › <code>false</code>).</li>
+<li><strong>Controller</strong> › <code>on A button pressed</code>. A dins, <strong>Logic</strong> › <code>if not bombaPosada then</code>.</li>
+<li>Dins de l'<code>if</code>:<ul>
+<li><code>set bomba to sprite [ ] of kind …</code>. Dibuixa una bomba i, al tipus, tria <strong>Add a new kind…</strong> i escriu <code>Bomba</code>.</li>
+<li><strong>Scene</strong> › <code>place bomba on top of</code> <strong>Scene</strong> › <code>tilemap location of jugador</code>. La bomba es posa al centre de la casella on ets.</li>
+<li><strong>Sprites</strong> › <code>set bomba lifespan to 2000</code>: la bomba durarà 2 segons i després desapareixerà sola.</li>
+<li><code>set bombaPosada to true</code>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Prova-ho:</strong> prem espai. Ha d'aparèixer una bomba que desapareix al cap de 2 segons. Si prems espai una altra vegada mentre hi és, no n'ha de sortir cap altra. (De moment, després de la primera ja no en sortiran més: ho arreglaràs al pas 5.)</p>
+<figure><img src="img/pas4-bomba.png" alt="Bloc on A button pressed que posa la bomba"></figure>
+
+<h2 id="pas-5-lexplosio">Pas 5. L'explosió</h2>
+<p>Quan la bomba desapareix, explota: crema la seva casella i les quatre del costat (dalt, baix, esquerra i dreta). Això fa una creu.</p>
+<p><strong>La funció cremar</strong></p>
+<p>Aquesta funció crema una sola casella. Crea-la amb dos paràmetres <strong>Number</strong>: <code>col</code> i <code>fila</code>.</p>
+<ol>
+<li><code>set lloc to</code> <strong>Scene</strong> › <code>tilemap col (col) row (fila)</code>.</li>
+<li><strong>Logic</strong> › <code>if not (tile at lloc is [mur]) then</code>. Els murs no es poden cremar. El bloc <code>tile at … is</code> és a <strong>Scene</strong>; tria el mur al desplegable.</li>
+<li>Dins de l'<code>if</code>:<ul>
+<li>Un altre <code>if tile at lloc is [totxo] then</code> amb dos blocs a dins: <strong>Scene</strong> › <code>set [terra] at lloc</code> (el totxo es converteix en terra) i <strong>Scene</strong> › <code>set wall OFF at lloc</code> (ja no és paret).</li>
+<li>Sota d'aquest <code>if</code> (però encara dins del primer): <code>set foc to sprite [ ] of kind …</code>. Dibuixa una flama de 16 × 16 i crea el tipus nou <code>Foc</code>.</li>
+<li><code>place foc on top of lloc</code> i <code>set foc lifespan to 500</code>: la flama dura mig segon.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas5-cremar.png" alt="Funció cremar"></figure>
+
+<p><strong>Quan la bomba desapareix</strong></p>
+<ol>
+<li><strong>Sprites</strong> › <code>on destroyed sprite of kind Bomba</code>.</li>
+<li>A dins, <code>set columna to</code> (<code>tilemap location of sprite</code> › <strong>column</strong>) i <code>set fila to</code> (… › <strong>row</strong>). Arrossega <code>sprite</code> des de la capçalera del bloc.</li>
+<li>Cinc vegades <code>call cremar</code>: la casella de la bomba i les quatre del costat.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Casella</th>
+<th>col</th>
+<th>fila</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La de la bomba</td>
+<td>columna</td>
+<td>fila</td>
+</tr>
+<tr>
+<td>Dreta</td>
+<td>columna + 1</td>
+<td>fila</td>
+</tr>
+<tr>
+<td>Esquerra</td>
+<td>columna − 1</td>
+<td>fila</td>
+</tr>
+<tr>
+<td>A sota</td>
+<td>columna</td>
+<td>fila + 1</td>
+</tr>
+<tr>
+<td>A sobre</td>
+<td>columna</td>
+<td>fila − 1</td>
+</tr>
+</tbody>
+</table>
+<ol start="4">
+<li>Al final, <code>set bombaPosada to false</code>: ja pots posar una altra bomba.</li>
+</ol>
+<figure><img src="img/pas5-explosio.png" alt="Bloc on destroyed sprite of kind Bomba"></figure>
+
+<p><strong>Prova-ho:</strong> posa una bomba al costat d'un totxo i allunya't dues caselles, o amaga't darrere d'una cantonada. Quan exploti, han de sortir cinc flames en creu i el totxo s'ha de convertir en terra. Els murs grisos no s'han de trencar mai.</p>
+<h2 id="pas-6-guanyar-i-perdre">Pas 6. Guanyar i perdre</h2>
+<ol>
+<li>A <code>on start</code>, afegeix <strong>Info</strong> › <code>set score to 0</code>.</li>
+<li><strong>Sprites</strong> › <code>on sprite of kind Foc overlaps otherSprite of kind Enemy</code>:<ul>
+<li><code>destroy otherSprite</code>, <strong>Info</strong> › <code>change score by 1</code> i <code>change enemics by -1</code>.</li>
+<li><code>if enemics = 0 then</code> → <strong>Game</strong> › <code>game over WIN</code>.</li>
+</ul>
+</li>
+<li><code>on sprite of kind Player overlaps otherSprite of kind Foc</code> → <code>game over LOSE</code>. Compte amb les teves bombes!</li>
+<li><code>on sprite of kind Player overlaps otherSprite of kind Enemy</code> → <code>game over LOSE</code>.</li>
+</ol>
+<figure><img src="img/pas6-enemic-cremat.png" alt="Bloc on sprite of kind Foc overlaps otherSprite of kind Enemy"></figure>
+
+<figure><img src="img/pas6-jugador-cremat.png" alt="Bloc on sprite of kind Player overlaps otherSprite of kind Foc"></figure>
+
+<figure><img src="img/pas6-jugador-enemic.png" alt="Bloc on sprite of kind Player overlaps otherSprite of kind Enemy"></figure>
+
+<p><strong>Prova-ho:</strong> atrapa un monstre amb una explosió: ha de desaparèixer i la puntuació ha de pujar 1. Quan els atrapis tots tres, guanyes. Si et toca un monstre o la teva flama, perds.</p>
+<p><strong>Truc per jugar:</strong> després de posar una bomba, allunya't dues caselles en línia recta o gira una cantonada. L'explosió només arriba a una casella de distància.</p>
+<h2 id="pas-7-passa-el-joc-a-la-retro">Pas 7. Passa el joc a la RETRO</h2>
+<p>Fes servir <strong>Chrome</strong> o <strong>Edge</strong>.</p>
+<ol>
+<li>Connecta la RETRO a l'ordinador amb el cable USB i engega-la.</li>
+<li>A MakeCode, prem <strong>Download</strong>.</li>
+<li>Si et demana el maquinari, tria <strong>F4</strong>.</li>
+<li>A la llista de dispositius, tria <strong>Arcade (app)</strong> i prem <strong>Connecta</strong>.</li>
+<li>Espera que acabi. Si no troba la consola, prem <strong>reset</strong> a la RETRO i torna a prémer <strong>Download</strong>.</li>
+</ol>
+<h2 id="si-alguna-cosa-no-funciona">Si alguna cosa no funciona</h2>
+<table>
+<thead>
+<tr>
+<th>Què passa</th>
+<th>Què has de revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El jugador o els monstres travessen murs o totxos</td>
+<td>A l'editor de mapes, marca'ls amb l'eina de <strong>parets</strong>.</td>
+</tr>
+<tr>
+<td>El jugador s'encalla a les cantonades</td>
+<td>Fes el dibuix del jugador més petit (unes 10 × 10 caselles).</td>
+</tr>
+<tr>
+<td>Els monstres no es mouen</td>
+<td>Revisa els números de <code>vx</code> i <code>vy</code> de cada <code>call crearEnemic</code>.</td>
+</tr>
+<tr>
+<td>Els monstres s'enganxen a la paret</td>
+<td>Falta <code>set enemic bounce on wall ON</code> a la funció <code>crearEnemic</code>.</td>
+</tr>
+<tr>
+<td>Només es pot posar una bomba en tota la partida</td>
+<td>Falta <code>set bombaPosada to false</code> al final d'<code>on destroyed … Bomba</code>.</td>
+</tr>
+<tr>
+<td>La bomba no explota</td>
+<td>Revisa <code>set bomba lifespan to 2000</code> i que el bloc <code>on destroyed</code> sigui del tipus <strong>Bomba</strong>.</td>
+</tr>
+<tr>
+<td>Les flames surten en un lloc estrany</td>
+<td>Revisa la taula del pas 5: cada <code>cremar</code> ha de tenir el +1 o el −1 al lloc correcte.</td>
+</tr>
+<tr>
+<td>Els totxos es cremen però no desapareixen</td>
+<td>Dins de <code>cremar</code>, falta <code>set [terra] at lloc</code>.</td>
+</tr>
+<tr>
+<td>Després de cremar un totxo encara no pots passar</td>
+<td>Falta <code>set wall OFF at lloc</code>.</td>
+</tr>
+<tr>
+<td>Les bombes trenquen els murs grisos</td>
+<td>El primer <code>if</code> de <code>cremar</code> ha de tenir <strong>not</strong> i el mur al desplegable.</td>
+</tr>
+<tr>
+<td>Atrapes tots els monstres però no guanyes</td>
+<td>A <code>on start</code> ha de ser <code>set enemics to 3</code>, i al bloc del foc, <code>change enemics by -1</code>.</td>
+</tr>
+<tr>
+<td>Hi ha blocs grisos o un triangle groc</td>
+<td>Un bloc no està ben encaixat. Arrossega'l fins que faci «clic».</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reptes-per-millorar-el-joc">Reptes per millorar el joc</h2>
+<table>
+<thead>
+<tr>
+<th>Repte</th>
+<th>Pista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un quart monstre</td>
+<td>Afegeix un altre <code>call crearEnemic</code> amb una casella de terra lliure, i posa <code>enemics</code> a 4.</td>
+</tr>
+<tr>
+<td>Sona un so quan explota la bomba</td>
+<td><strong>Music</strong> › <code>play sound … in background</code> dins d'<code>on destroyed … Bomba</code>.</td>
+</tr>
+<tr>
+<td>Tens 3 vides</td>
+<td><code>set life to 3</code> a <code>on start</code>. Quan et toca un monstre, <code>change life by -1</code> i torna el jugador a la columna 1, fila 1, en lloc de <code>game over</code>.</td>
+</tr>
+<tr>
+<td>Un segon nivell</td>
+<td>Quan guanyes, en lloc de <code>game over WIN</code>, posa un mapa nou amb <code>set tilemap to</code> i crea monstres nous.</td>
+</tr>
+<tr>
+<td>Explosió més gran</td>
+<td>Fes que <code>cremar</code> també cremi a 2 caselles de distància. Compte: si hi ha un mur al mig, no hauria de passar!</td>
+</tr>
+</tbody>
+</table>
+</main>
+</div>
+<footer class="peu">
+  <a href="../../index.html">← Tots els jocs</a> · <a href="manual.pdf" download>Manual en PDF</a>
+</footer>
+</body>
+</html>

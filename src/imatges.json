@@ -33,5 +33,18 @@
   "Funció filaPlena": "pas8-filaPlena.png",
   "Funció esborrarLinies": "pas8-esborrarLinies.png",
   "Funció fixarPeca acabada, amb call esborrarLinies": "pas8-fixarPeca.png"
+ },
+ "bombes-al-laberint": {
+  "Captura del joc Bombes al laberint: una explosió en creu i tres monstres": "joc.png",
+  "Mapa del laberint d'11 columnes i 9 files": "mapa.png",
+  "Rajoles: mur, totxo i terra": "rajoles.png",
+  "Funció crearEnemic": "pas3-crearEnemic.png",
+  "Bloc on start complet": "pas1-on-start.png",
+  "Bloc on A button pressed que posa la bomba": "pas4-bomba.png",
+  "Funció cremar": "pas5-cremar.png",
+  "Bloc on destroyed sprite of kind Bomba": "pas5-explosio.png",
+  "Bloc on sprite of kind Foc overlaps otherSprite of kind Enemy": "pas6-enemic-cremat.png",
+  "Bloc on sprite of kind Player overlaps otherSprite of kind Foc": "pas6-jugador-cremat.png",
+  "Bloc on sprite of kind Player overlaps otherSprite of kind Enemy": "pas6-jugador-enemic.png"
  }
 }

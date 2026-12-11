@@ -20,6 +20,16 @@
     "llargada": "Mitjà"
   },
   {
+    "id": "bombes-al-laberint",
+    "titol": "Bombes al laberint",
+    "resum": "Posa bombes per obrir camí entre els totxos i atrapa els tres monstres del laberint.",
+    "estrelles": 2,
+    "dificultat": "Mitjana",
+    "abans": "Batalla aèria i Corre i salta.",
+    "peces": 2,
+    "llargada": "Mitjà"
+  },
+  {
     "id": "tetris",
     "titol": "Tetris",
     "resum": "Col·loca les peces que cauen i completa files senceres per guanyar punts.",
