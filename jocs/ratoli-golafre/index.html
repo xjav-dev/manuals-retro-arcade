@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El ratolí golafre · Manual de l'alumne · RETRO Arcade</title>
+<link rel="stylesheet" href="../../assets/estil.css">
+</head>
+<body class="manual">
+<header class="cap">
+  <a class="tornar" href="../../index.html">← Tots els jocs</a>
+  <p class="avant">Manual de l'alumne · MakeCode Arcade i RETRO Arcade</p>
+  <h1>El ratolí golafre</h1>
+  <p class="xips"><span class="xip">Dificultat: <b>★★☆ Mitjana</b></span>
+  <span class="xip">Llargada: <b>🧩🧩 Mitjà</b></span></p>
+  <a class="boto-pdf" href="manual.pdf" download>📄 Descarrega el manual en PDF</a>
+</header>
+<div class="cos">
+<nav class="index" aria-label="Apartats del manual">
+  <p><b>En aquest manual</b></p>
+  <ol>
+<li><a href="#el-joc-que-faras">El joc que faràs</a></li>
+<li><a href="#abans-de-comencar">Abans de començar</a></li>
+<li><a href="#pas-1-dibuixa-el-laberint">Pas 1. Dibuixa el laberint</a></li>
+<li><a href="#pas-2-omple-el-laberint-de-molles">Pas 2. Omple el laberint de molles</a></li>
+<li><a href="#pas-3-el-ratoli-que-menja">Pas 3. El ratolí que menja</a></li>
+<li><a href="#pas-4-les-abelles">Pas 4. Les abelles</a></li>
+<li><a href="#pas-5-les-picades-i-les-vides">Pas 5. Les picades i les vides</a></li>
+<li><a href="#pas-6-passa-el-joc-a-la-retro">Pas 6. Passa el joc a la RETRO</a></li>
+<li><a href="#si-alguna-cosa-no-funciona">Si alguna cosa no funciona</a></li>
+<li><a href="#reptes-per-millorar-el-joc">Reptes per millorar el joc</a></li>
+  </ol>
+</nav>
+<main class="contingut">
+<h2 id="el-joc-que-faras">El joc que faràs</h2>
+<p><strong>Objectiu del joc:</strong> ets un ratolí amb molta gana dins d'un laberint ple de molles de formatge. Menja-te-les <strong>totes</strong> per guanyar. Però vigila: dues abelles volen per sobre del laberint i et persegueixen. Si una abella et pica, perds una vida i tots tornen a la sortida. Tens <strong>3 vides</strong>. És un joc inspirat en el clàssic Pac-Man.</p>
+<figure><img src="img/joc.png" alt="Captura del joc El ratolí golafre: el ratolí, dues abelles i les molles del laberint"></figure>
+
+<table>
+<thead>
+<tr>
+<th>Dificultat</th>
+<th>★★☆ Mitjana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Llargada</strong></td>
+<td>🧩🧩 Mitjà</td>
+</tr>
+<tr>
+<td><strong>Què has de saber abans</strong></td>
+<td>Haver fet Batalla aèria i Bombes al laberint (per saber fer un mapa de rajoles).</td>
+</tr>
+<tr>
+<td><strong>Què aprendràs</strong></td>
+<td>Repetir uns blocs per a cada casella del mapa amb un bucle, fer que un personatge en persegueixi un altre, fer que un personatge travessi parets i comptar vides.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="abans-de-comencar">Abans de començar</h2>
+<p>Faràs aquest joc en 6 passos. Prova'l cada vegada que el manual t'ho digui.</p>
+<p><strong>Dues idees noves</strong></p>
+<ul>
+<li><strong>Bucle per a cada element d'una llista.</strong> El laberint té 46 caselles de terra. En lloc de posar 46 molles una a una, demanaràs a MakeCode la llista de totes les caselles de terra i li diràs: <em>per a cada casella de la llista, posa-hi una molla</em>. Els blocs de dins del bucle es repeteixen una vegada per cada casella.</li>
+<li><strong>Seguir un altre personatge.</strong> El bloc <code>follow</code> fa que un sprite vagi sempre cap a un altre. Les abelles seguiran el ratolí.</li>
+</ul>
+<p><strong>Obre el projecte</strong></p>
+<ol>
+<li>Entra a <strong>arcade.makecode.com</strong>, prem <strong>New Project</strong> i posa-li el nom <code>El ratolí golafre</code>.</li>
+<li>Treballa a la pestanya <strong>Blocks</strong>.</li>
+<li>Crea aquestes variables a <strong>Variables › Make a Variable…</strong>: <code>ratoli</code>, <code>abella1</code>, <code>abella2</code>, <code>molla</code>.</li>
+</ol>
+<p>Al simulador: <strong>fletxes</strong> = creu.</p>
+<h2 id="pas-1-dibuixa-el-laberint">Pas 1. Dibuixa el laberint</h2>
+<ol>
+<li>Dins d'<code>on start</code>, posa <strong>Scene</strong> › <code>set tilemap to tilemap [ ]</code> i clica el quadre gris per obrir l'<strong>editor de mapes</strong>.</li>
+<li>Canvia la mida del mapa a <strong>11 × 9</strong>.</li>
+<li>Fes dues rajoles a <strong>My Tiles</strong>: un <strong>mur</strong> (blau, amb la vora més clara) i <strong>terra</strong> (tota negra).</li>
+<li>Pinta el mapa com el de la imatge: tot el contorn i els blocs de dins de mur, i la resta de terra.</li>
+<li>Amb l'eina de <strong>parets</strong>, pinta per sobre de <strong>tots els murs</strong>. Prem <strong>Done</strong>.</li>
+</ol>
+<p>Així ha de quedar el mapa. Els personatges només indiquen on començaran: el ratolí a baix al mig i les abelles a les cantonades de dalt.</p>
+<figure><img src="img/mapa.png" alt="Mapa del laberint d&#x27;11 columnes i 9 files"></figure>
+
+<p>Rajoles, d'esquerra a dreta: mur, terra, i terra amb una molla (la molla no és una rajola: la faràs al pas 2).</p>
+<figure><img src="img/rajoles.png" alt="Rajoles: mur, terra i una molla"></figure>
+
+<p><strong>Prova-ho:</strong> prem ▶. Has de veure part del laberint al simulador.</p>
+<h2 id="pas-2-omple-el-laberint-de-molles">Pas 2. Omple el laberint de molles</h2>
+<ol>
+<li>Sota el bloc del mapa, posa <strong>Loops</strong> › <code>for element value of list</code>. Clica <code>value</code> i canvia el nom per <code>lloc</code>.</li>
+<li>Al forat de la llista, posa <strong>Scene</strong> › <code>array of all [ ] locations</code> i tria la rajola de <strong>terra</strong>. Això és la llista de totes les caselles de terra.</li>
+<li>Dins del bucle:<ul>
+<li><code>set molla to sprite [ ] of kind Food</code>. Dibuixa una molla groga de 4 × 4 caselles.</li>
+<li><strong>Scene</strong> › <code>place molla on top of lloc</code>. Arrossega <code>lloc</code> des del bloc del bucle.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas2-molles.png" alt="Bucle que posa una molla a cada casella de terra"></figure>
+
+<p><strong>Prova-ho:</strong> cada casella de terra ha de tenir una molla al mig, i cap mur.</p>
+<h2 id="pas-3-el-ratoli-que-menja">Pas 3. El ratolí que menja</h2>
+<ol>
+<li>A <code>on start</code>, sota el bucle (no a dins!): <code>set ratoli to sprite [ ] of kind Player</code>. Dibuixa un ratolí <strong>petit</strong>, d'unes 10 × 10 caselles.</li>
+<li><strong>Controller</strong> › <code>move ratoli with buttons</code> amb <strong>vx 60</strong> i <strong>vy 60</strong>, i <strong>Scene</strong> › <code>camera follow sprite ratoli</code>.</li>
+<li>Crea una funció <strong>Advanced › Functions › Make a Function…</strong> que es digui <code>tornarAlPrincipi</code>. De moment, a dins només hi poses <code>place ratoli on top of tilemap col 5 row 7</code>.</li>
+<li>Al final d'<code>on start</code>, posa <code>call tornarAlPrincipi</code>.</li>
+<li><strong>Sprites</strong> › <code>on sprite of kind Player overlaps otherSprite of kind Food</code>. A dins:<ul>
+<li><code>destroy otherSprite</code>: la molla desapareix.</li>
+<li><strong>Info</strong> › <code>change score by 1</code>.</li>
+<li><code>if (length of array (array of sprites of kind Food)) = 0 then</code> → <strong>Game</strong> › <code>game over WIN</code>. Vol dir: si ja no queda cap molla, guanyes. <code>length of array</code> és a <strong>Arrays</strong> i <code>array of sprites of kind</code> a <strong>Sprites</strong>.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas3-menjar.png" alt="Bloc on sprite of kind Player overlaps otherSprite of kind Food"></figure>
+
+<p><strong>Prova-ho:</strong> el ratolí surt a baix al mig, no travessa els murs i es menja les molles. Cada molla suma 1 punt. Si te les menges totes (46), guanyes.</p>
+<h2 id="pas-4-les-abelles">Pas 4. Les abelles</h2>
+<ol>
+<li>A <code>on start</code>, <strong>abans</strong> de <code>call tornarAlPrincipi</code>, posa <code>set abella1 to sprite [ ] of kind Enemy</code>. Dibuixa una abella d'unes 12 × 10 caselles.</li>
+<li><strong>Sprites</strong> › <code>set mySprite stay in screen ON</code>, amb <code>abella1</code>, i al desplegable tria <strong>ghost through walls</strong>. Les abelles volen: passen per sobre dels murs.</li>
+<li><strong>Sprites</strong> › <code>set myEnemy follow mySprite</code>: posa <code>abella1</code> i <code>ratoli</code>. Clica el ⊕ i posa la velocitat a <strong>25</strong>.</li>
+<li>Repeteix-ho per a <code>abella2</code>, amb un altre color i velocitat <strong>20</strong>.</li>
+<li>A la funció <code>tornarAlPrincipi</code>, afegeix <code>place abella1 on top of tilemap col 1 row 1</code> i <code>place abella2 on top of tilemap col 9 row 1</code>.</li>
+</ol>
+<figure><img src="img/pas4-tornar.png" alt="Funció tornarAlPrincipi"></figure>
+
+<p><strong>Compte amb l'ordre.</strong> <code>call tornarAlPrincipi</code> ha d'anar després de crear les dues abelles. Si la crides abans, la funció intenta moure unes abelles que encara no existeixen i el joc falla.</p>
+<p>Així queda <code>on start</code> sencer, amb els blocs del pas 5 inclosos:</p>
+<figure><img src="img/on-start.png" alt="Bloc on start complet"></figure>
+
+<p><strong>Prova-ho:</strong> les abelles surten de les cantonades de dalt, volen per sobre dels murs i van cap al ratolí. Ell es pot escapar perquè és més ràpid. Si una abella el toca, de moment no passa res.</p>
+<h2 id="pas-5-les-picades-i-les-vides">Pas 5. Les picades i les vides</h2>
+<ol>
+<li>Al final d'<code>on start</code>, afegeix <strong>Info</strong> › <code>set score to 0</code> i <code>set life to 3</code>. A dalt de la pantalla apareixeran tres cors.</li>
+<li><strong>Sprites</strong> › <code>on sprite of kind Player overlaps otherSprite of kind Enemy</code>. A dins:<ul>
+<li><strong>Info</strong> › <code>change life by -1</code>.</li>
+<li><code>call tornarAlPrincipi</code>: el ratolí i les abelles tornen al lloc on han començat.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas5-picada.png" alt="Bloc on sprite of kind Player overlaps otherSprite of kind Enemy"></figure>
+
+<p>No cal programar el final de la partida: quan les vides arriben a 0, MakeCode fa sol el <code>game over</code>.</p>
+<p><strong>Prova-ho:</strong> deixa que una abella et toqui. Has de perdre un cor i tots han de tornar a la sortida. Les molles que t'has menjat no tornen. Amb 0 cors, s'acaba la partida.</p>
+<h2 id="pas-6-passa-el-joc-a-la-retro">Pas 6. Passa el joc a la RETRO</h2>
+<p>Fes servir <strong>Chrome</strong> o <strong>Edge</strong>.</p>
+<ol>
+<li>Connecta la RETRO a l'ordinador amb el cable USB i engega-la.</li>
+<li>A MakeCode, prem <strong>Download</strong>.</li>
+<li>Si et demana el maquinari, tria <strong>F4</strong>.</li>
+<li>A la llista de dispositius, tria <strong>Arcade (app)</strong> i prem <strong>Connecta</strong>.</li>
+<li>Espera que acabi. Si no troba la consola, prem <strong>reset</strong> a la RETRO i torna a prémer <strong>Download</strong>.</li>
+</ol>
+<h2 id="si-alguna-cosa-no-funciona">Si alguna cosa no funciona</h2>
+<table>
+<thead>
+<tr>
+<th>Què passa</th>
+<th>Què has de revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El ratolí travessa els murs</td>
+<td>A l'editor de mapes, marca tots els murs amb l'eina de <strong>parets</strong>.</td>
+</tr>
+<tr>
+<td>El ratolí s'encalla a les cantonades</td>
+<td>Fes el dibuix del ratolí més petit (unes 10 × 10 caselles).</td>
+</tr>
+<tr>
+<td>Hi ha molles dins dels murs, o cap molla</td>
+<td>A <code>array of all [ ] locations</code> has de triar la rajola de <strong>terra</strong>.</td>
+</tr>
+<tr>
+<td>Només hi ha una molla</td>
+<td>El bloc <code>place molla on top of lloc</code> ha d'anar <strong>dins</strong> del bucle.</td>
+</tr>
+<tr>
+<td>Les molles es mouen amb el ratolí o surten totes al mateix lloc</td>
+<td>A <code>place molla on top of</code>, ha de posar <code>lloc</code>, no una altra casella.</td>
+</tr>
+<tr>
+<td>El ratolí surt dins d'un mur</td>
+<td>A <code>tornarAlPrincipi</code>: columna 5, fila 7.</td>
+</tr>
+<tr>
+<td>El joc s'atura amb un error en començar</td>
+<td><code>call tornarAlPrincipi</code> ha d'anar després de crear el ratolí i les abelles.</td>
+</tr>
+<tr>
+<td>Les abelles s'encallen als murs</td>
+<td>Falta <code>ghost through walls ON</code> a cada abella.</td>
+</tr>
+<tr>
+<td>Les abelles no es mouen</td>
+<td>Revisa el bloc <code>follow</code> i la velocitat (clica el ⊕).</td>
+</tr>
+<tr>
+<td>Una picada treu totes les vides</td>
+<td>Falta <code>call tornarAlPrincipi</code> al bloc de les abelles: sense ell, l'abella continua tocant el ratolí.</td>
+</tr>
+<tr>
+<td>Et menges totes les molles però no guanyes</td>
+<td>Revisa l'<code>if</code>: el tipus ha de ser <strong>Food</strong> i el número <strong>0</strong>.</td>
+</tr>
+<tr>
+<td>Hi ha blocs grisos o un triangle groc</td>
+<td>Un bloc no està ben encaixat. Arrossega'l fins que faci «clic».</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reptes-per-millorar-el-joc">Reptes per millorar el joc</h2>
+<table>
+<thead>
+<tr>
+<th>Repte</th>
+<th>Pista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una tercera abella</td>
+<td>Una <code>abella3</code> amb velocitat 15, que surti d'una altra cantonada. No t'oblidis d'afegir-la a <code>tornarAlPrincipi</code>.</td>
+</tr>
+<tr>
+<td>So en menjar</td>
+<td><strong>Music</strong> › <code>play sound … in background</code> dins del bloc de les molles.</td>
+</tr>
+<tr>
+<td>Les abelles van més ràpid quan queden poques molles</td>
+<td>Dins del bloc de les molles: <code>if score = 30</code> → torna a posar el <code>follow</code> de cada abella amb velocitat 35.</td>
+</tr>
+<tr>
+<td>Un formatge gros</td>
+<td>Posa un sprite d'un tipus nou, <code>Formatge</code>, en una casella. Quan el ratolí el toca, les abelles s'aturen 5 segons (<code>follow</code> amb velocitat 0, <strong>Loops</strong> › <code>pause 5000</code> i torna-les a posar en marxa).</td>
+</tr>
+<tr>
+<td>Un segon laberint</td>
+<td>Quan no queden molles, en lloc de <code>game over WIN</code>, canvia el mapa amb <code>set tilemap to</code>, torna a fer el bucle de les molles i <code>call tornarAlPrincipi</code>.</td>
+</tr>
+</tbody>
+</table>
+</main>
+</div>
+<footer class="peu">
+  <a href="../../index.html">← Tots els jocs</a> · <a href="manual.pdf" download>Manual en PDF</a>
+</footer>
+</body>
+</html>

@@ -40,6 +40,16 @@
     "llargada": "Mitjà"
   },
   {
+    "id": "ratoli-golafre",
+    "titol": "El ratolí golafre",
+    "resum": "Menja't totes les molles del laberint abans que les abelles et piquin tres vegades.",
+    "estrelles": 2,
+    "dificultat": "Mitjana",
+    "abans": "Batalla aèria i Bombes al laberint.",
+    "peces": 2,
+    "llargada": "Mitjà"
+  },
+  {
     "id": "tetris",
     "titol": "Tetris",
     "resum": "Col·loca les peces que cauen i completa files senceres per guanyar punts.",
