@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duel de pales · Manual de l'alumne · RETRO Arcade</title>
+<link rel="stylesheet" href="../../assets/estil.css">
+</head>
+<body class="manual">
+<header class="cap">
+  <a class="tornar" href="../../index.html">← Tots els jocs</a>
+  <p class="avant">Manual de l'alumne · MakeCode Arcade i RETRO Arcade</p>
+  <h1>Duel de pales</h1>
+  <p class="xips"><span class="xip">Dificultat: <b>★★☆ Mitjana</b></span>
+  <span class="xip">Llargada: <b>🧩🧩 Mitjà</b></span></p>
+  <a class="boto-pdf" href="manual.pdf" download>📄 Descarrega el manual en PDF</a>
+</header>
+<div class="cos">
+<nav class="index" aria-label="Apartats del manual">
+  <p><b>En aquest manual</b></p>
+  <ol>
+<li><a href="#el-joc-que-faras">El joc que faràs</a></li>
+<li><a href="#abans-de-comencar">Abans de començar</a></li>
+<li><a href="#pas-1-les-dues-pales">Pas 1. Les dues pales</a></li>
+<li><a href="#pas-2-la-pala-del-jugador-2">Pas 2. La pala del jugador 2</a></li>
+<li><a href="#pas-3-la-pilota">Pas 3. La pilota</a></li>
+<li><a href="#pas-4-rebota-a-dalt-i-a-baix">Pas 4. Rebota a dalt i a baix</a></li>
+<li><a href="#pas-5-rebota-a-les-pales">Pas 5. Rebota a les pales</a></li>
+<li><a href="#pas-6-punts-i-guanyador">Pas 6. Punts i guanyador</a></li>
+<li><a href="#pas-7-passa-el-joc-a-la-retro">Pas 7. Passa el joc a la RETRO</a></li>
+<li><a href="#si-alguna-cosa-no-funciona">Si alguna cosa no funciona</a></li>
+<li><a href="#reptes-per-millorar-el-joc">Reptes per millorar el joc</a></li>
+  </ol>
+</nav>
+<main class="contingut">
+<h2 id="el-joc-que-faras">El joc que faràs</h2>
+<p><strong>Objectiu del joc:</strong> és un joc per a <strong>dues persones amb una sola consola</strong>. Cadascú mou una pala per tornar la pilota a l'altre costat. Si la pilota passa per darrere de la pala del teu rival, guanyes un punt. El primer que arriba a <strong>5 punts</strong> guanya. Cada cop que una pala toca la pilota, la pilota va una mica més ràpid. És un joc inspirat en el clàssic Pong.</p>
+<figure><img src="img/joc.png" alt="Captura del joc Duel de pales: la pala blava, la pala vermella i la pilota"></figure>
+
+<table>
+<thead>
+<tr>
+<th>Jugador</th>
+<th>Pala</th>
+<th>Com la mou</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Jugador 1</strong></td>
+<td>Blava, a l'esquerra</td>
+<td>Creu: <strong>amunt</strong> i <strong>avall</strong></td>
+</tr>
+<tr>
+<td><strong>Jugador 2</strong></td>
+<td>Vermella, a la dreta</td>
+<td>Botó <strong>A</strong> = amunt, botó <strong>B</strong> = avall</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Dificultat</th>
+<th>★★☆ Mitjana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Llargada</strong></td>
+<td>🧩🧩 Mitjà</td>
+</tr>
+<tr>
+<td><strong>Què has de saber abans</strong></td>
+<td>Haver fet Batalla aèria.</td>
+</tr>
+<tr>
+<td><strong>Què aprendràs</strong></td>
+<td>Fer que dues persones juguin amb la mateixa consola, fer rebotar una pilota canviant-ne la velocitat, fer servir el valor absolut i portar el marcador de dos jugadors.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="abans-de-comencar">Abans de començar</h2>
+<p>Faràs aquest joc en 7 passos. Prova'l cada vegada que el manual t'ho digui.</p>
+<p><strong>Com es juga a dues persones.</strong> Poseu-vos un al costat de l'altre amb la consola al mig. El jugador 1 fa servir la creu, que és a l'esquerra de la consola, i el jugador 2 els botons A i B, que són a la dreta. Les dues pales es mouen només amunt i avall.</p>
+<p><strong>Al simulador</strong> (amb el teclat de l'ordinador):</p>
+<table>
+<thead>
+<tr>
+<th>Jugador</th>
+<th>Amunt</th>
+<th>Avall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jugador 1</td>
+<td>Fletxa ↑</td>
+<td>Fletxa ↓</td>
+</tr>
+<tr>
+<td>Jugador 2</td>
+<td><strong>Espai</strong> (botó A)</td>
+<td><strong>Enter</strong> (botó B)</td>
+</tr>
+</tbody>
+</table>
+<p>Passa el ratolí per sobre del simulador perquè reaccioni a les tecles. També pots clicar els botons dibuixats a la consola del simulador.</p>
+<p><strong>Obre el projecte</strong></p>
+<ol>
+<li>Entra a <strong>arcade.makecode.com</strong>, prem <strong>New Project</strong> i posa-li el nom <code>Duel de pales</code>.</li>
+<li>Treballa a la pestanya <strong>Blocks</strong>.</li>
+<li>Crea aquestes variables a <strong>Variables › Make a Variable…</strong>: <code>pala1</code>, <code>pala2</code>, <code>pilota</code>, <code>velocitat</code>.</li>
+</ol>
+<p><strong>Una idea nova: el valor absolut.</strong> El valor absolut d'un número és el mateix número sense el signe menys: el valor absolut de −50 és 50, i el de 50 també és 50. El faràs servir per decidir cap a on ha d'anar la pilota quan rebota. El bloc és a <strong>Math</strong> › <code>absolute of</code>.</p>
+<h2 id="pas-1-les-dues-pales">Pas 1. Les dues pales</h2>
+<p>Dins d'<code>on start</code>, posa:</p>
+<ol>
+<li><strong>Scene</strong> › <code>set background color to</code> i tria el <strong>negre</strong>.</li>
+<li><strong>Sprites</strong> › <code>set mySprite to sprite [ ] of kind Player</code>. Canvia la variable per <code>pala1</code> i dibuixa una pala <strong>blava</strong> de 4 caselles d'ample i 24 d'alt.</li>
+<li><strong>Sprites</strong> › <code>set pala1 position to x 6 y 60</code>: a l'esquerra de la pantalla.</li>
+<li><strong>Sprites</strong> › <code>set pala1 stay in screen ON</code>: així no sortirà per dalt ni per baix.</li>
+<li><strong>Controller</strong> › <code>move pala1 with buttons</code>. Clica el ⊕ i posa <strong>vx 0</strong> i <strong>vy 100</strong>. Amb vx 0, la pala no es mou de costat.</li>
+<li>Repeteix els passos 2 a 4 per a <code>pala2</code>: dibuixa-la <strong>vermella</strong>, de la mateixa mida, i posa-la a <strong>x 154</strong>, y 60, a la dreta. A la pala 2 <strong>no</strong> li posis <code>move with buttons</code>.</li>
+</ol>
+<p><strong>Prova-ho:</strong> amb les fletxes ↑ i ↓ la pala blava ha de pujar i baixar sense sortir de la pantalla. La vermella, de moment, no es mou.</p>
+<h2 id="pas-2-la-pala-del-jugador-2">Pas 2. La pala del jugador 2</h2>
+<p>El bloc <code>move with buttons</code> només funciona amb la creu. Per moure la pala vermella amb A i B, ho has de programar tu: mentre A està apretat, la pala puja; mentre B està apretat, baixa; si no n'hi ha cap d'apretat, s'atura.</p>
+<ol>
+<li><strong>Game</strong> › <code>on game update</code>. El que hi ha a dins es repeteix moltes vegades per segon.</li>
+<li>A dins, <strong>Logic</strong> › <code>if … then … else</code>. Clica el ⊕ per afegir un <code>else if</code>.</li>
+<li>Condicions: <strong>Controller</strong> › <code>is A button pressed</code> a l'<code>if</code> i <code>is B button pressed</code> a l'<code>else if</code>.</li>
+<li>A cada branca, <strong>Sprites</strong> › <code>set pala2 vy (velocity y) to</code>: <strong>−100</strong> per a A (amunt), <strong>100</strong> per a B (avall) i <strong>0</strong> a l'<code>else</code> (quieta).</li>
+</ol>
+<figure><img src="img/pas2-pala2.png" alt="Bloc on game update que mou la pala 2 amb els botons A i B"></figure>
+
+<p><strong>Per què no <code>on A button pressed</code>?</strong> Aquell bloc només s'executa una vegada, en el moment de prémer. Nosaltres volem que la pala es mogui <em>tota l'estona</em> que el botó està apretat.</p>
+<p><strong>Prova-ho:</strong> amb espai la pala vermella puja i amb Enter baixa. Quan deixes anar la tecla, s'atura.</p>
+<h2 id="pas-3-la-pilota">Pas 3. La pilota</h2>
+<ol>
+<li>A <code>on start</code>, afegeix <code>set pilota to sprite [ ] of kind …</code>. Dibuixa una pilota blanca de 4 × 4 caselles i, al tipus, tria <strong>Add a new kind…</strong> i escriu <code>Pilota</code>.</li>
+<li>Crea una funció: <strong>Advanced › Functions › Make a Function…</strong>. Posa-li el nom <code>servir</code> i afegeix un paràmetre <strong>Number</strong> que es digui <code>cap</code>.</li>
+<li>Dins de la funció:<ul>
+<li><code>set pilota position to x 80 y 60</code>: la pilota torna al mig.</li>
+<li><code>set pilota vx (velocity x) to (cap × 50)</code>. El bloc de multiplicar és a <strong>Math</strong>.</li>
+<li><code>set pilota vy (velocity y) to (pick random -30 to 30)</code>: cada servei surt amb una inclinació diferent.</li>
+</ul>
+</li>
+<li>Al final d'<code>on start</code>, posa <strong>Functions</strong> › <code>call servir</code> amb el número <strong>1</strong>.</li>
+</ol>
+<p>El paràmetre <code>cap</code> diu cap a on surt la pilota: amb <strong>1</strong> va cap a la dreta (vx = 50) i amb <strong>−1</strong> va cap a l'esquerra (vx = −50).</p>
+<figure><img src="img/pas3-servir.png" alt="Funció servir"></figure>
+
+<p>Així quedarà <code>on start</code> quan acabis el pas 6. Els dos blocs <code>set player … score</code> els afegiràs al pas 6.</p>
+<figure><img src="img/pas1-on-start.png" alt="Bloc on start complet"></figure>
+
+<p><strong>Prova-ho:</strong> la pilota surt del mig cap a la dreta i s'escapa per la pantalla. És normal: encara no rebota enlloc.</p>
+<h2 id="pas-4-rebota-a-dalt-i-a-baix">Pas 4. Rebota a dalt i a baix</h2>
+<p>La pilota ha de rebotar contra la part de dalt i la de baix de la pantalla, però no contra els costats: pels costats s'han de poder marcar punts.</p>
+<ol>
+<li>Afegeix un altre <strong>Game</strong> › <code>on game update</code>.</li>
+<li>Primer <code>if</code>: <code>pilota top &lt; 0</code> (ha tocat a dalt) → <code>set pilota vy to (absolute of pilota vy)</code>. Un número positiu fa que baixi.</li>
+<li>Segon <code>if</code>: <code>pilota bottom &gt; 120</code> (ha tocat a baix) → <code>set pilota vy to (0 − absolute of pilota vy)</code>. Un número negatiu fa que pugi.</li>
+</ol>
+<p>Els blocs <code>pilota top</code> i <code>pilota bottom</code> són a <strong>Sprites</strong>: és el bloc <code>mySprite x</code>, canviant <strong>x</strong> per <strong>top</strong> o <strong>bottom</strong>.</p>
+<figure><img src="img/pas4-parets.png" alt="Bloc on game update que fa rebotar la pilota a dalt i a baix"></figure>
+
+<p><strong>Per què el valor absolut i no canviar el signe?</strong> Si només canvies el signe de vy, la pilota que encara toca la vora el pot tornar a canviar al cop següent, i es queda enganxada tremolant. Amb el valor absolut, a dalt sempre surt cap avall i a baix sempre surt cap amunt.</p>
+<p><strong>Prova-ho:</strong> la pilota rebota a dalt i a baix, però encara travessa les pales i s'escapa pels costats.</p>
+<h2 id="pas-5-rebota-a-les-pales">Pas 5. Rebota a les pales</h2>
+<ol>
+<li><strong>Sprites</strong> › <code>on sprite of kind Pilota overlaps otherSprite of kind Player</code>. Les dues pales són del tipus Player, així que aquest bloc serveix per a totes dues.</li>
+<li><code>set velocitat to (min of (absolute of sprite vx + 5) and 150)</code>. Cada cop que toca una pala, la pilota va 5 punts més ràpid, fins a un màxim de 150. El bloc <code>min of</code> és a <strong>Math</strong>.</li>
+<li>Un <code>if sprite x &lt; 80 then … else</code>, per saber quina pala ha tocat:<ul>
+<li><strong>Pala esquerra</strong> (x &lt; 80): <code>set sprite left to otherSprite right</code> (treu la pilota de dins la pala) i <code>set sprite vx to velocitat</code> (cap a la dreta).</li>
+<li><strong>Pala dreta</strong> (else): <code>set sprite right to otherSprite left</code> i <code>set sprite vx to (0 − velocitat)</code> (cap a l'esquerra).</li>
+</ul>
+</li>
+<li>Al final, fora de l'<code>if</code>: <code>set sprite vy to ((sprite y − otherSprite y) × 5)</code>.</li>
+</ol>
+<figure><img src="img/pas5-pales.png" alt="Bloc on sprite of kind Pilota overlaps otherSprite of kind Player"></figure>
+
+<p>L'últim bloc fa que el lloc on toques la pilota importi: si la toques amb la part de dalt de la pala, surt cap amunt; amb el mig, surt recta; amb la part de baix, surt cap avall.</p>
+<p><strong>Prova-ho:</strong> juga amb un company o fes servir les dues mans. La pilota ha de rebotar a les dues pales i anar cada vegada més ràpid.</p>
+<h2 id="pas-6-punts-i-guanyador">Pas 6. Punts i guanyador</h2>
+<ol>
+<li>A <code>on start</code>, abans de <code>call servir</code>, afegeix <strong>Info</strong> › <code>set player 1 score to 0</code> i <code>set player 2 score to 0</code>. Són a la part <strong>Multiplayer</strong>, al final de la categoria Info; canvia el número del jugador al desplegable. Apareixeran els dos marcadors a dalt de la pantalla.</li>
+<li>Afegeix un tercer <strong>Game</strong> › <code>on game update</code> amb dos <code>if</code>:<ul>
+<li><code>if pilota right &lt; 0</code> (ha sortit per l'esquerra: punt per al jugador 2): <code>change player 2 score by 1</code>. Dins d'un altre <code>if player 2 score = 5</code>: <strong>Game</strong> › <code>use message "GUANYA EL JUGADOR 2!" for WIN</code> i <code>game over WIN</code>. Al final de l'<code>if</code> gran, <code>call servir -1</code>.</li>
+<li><code>if pilota left &gt; 160</code> (ha sortit per la dreta: punt per al jugador 1): el mateix per al jugador 1, i <code>call servir 1</code>.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas6-punts.png" alt="Bloc on game update que compta els punts i decideix qui guanya"></figure>
+
+<p>Després d'un punt, la pilota torna al mig i surt cap al jugador que l'ha deixat passar, perquè tingui l'oportunitat de tornar-la.</p>
+<p><strong>Prova-ho:</strong> deixa passar la pilota per cada costat. El marcador del rival ha de pujar 1 i la pilota ha de tornar al mig. Quan un jugador arriba a 5, surt el missatge amb el guanyador.</p>
+<h2 id="pas-7-passa-el-joc-a-la-retro">Pas 7. Passa el joc a la RETRO</h2>
+<p>Fes servir <strong>Chrome</strong> o <strong>Edge</strong>.</p>
+<ol>
+<li>Connecta la RETRO a l'ordinador amb el cable USB i engega-la.</li>
+<li>A MakeCode, prem <strong>Download</strong>.</li>
+<li>Si et demana el maquinari, tria <strong>F4</strong>.</li>
+<li>A la llista de dispositius, tria <strong>Arcade (app)</strong> i prem <strong>Connecta</strong>.</li>
+<li>Espera que acabi. Si no troba la consola, prem <strong>reset</strong> a la RETRO i torna a prémer <strong>Download</strong>.</li>
+</ol>
+<p>Ara poseu la consola entre tots dos i jugueu: el de l'esquerra amb la creu, el de la dreta amb A i B.</p>
+<h2 id="si-alguna-cosa-no-funciona">Si alguna cosa no funciona</h2>
+<table>
+<thead>
+<tr>
+<th>Què passa</th>
+<th>Què has de revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La pala blava també es mou de costat</td>
+<td>A <code>move pala1 with buttons</code>, vx ha de ser <strong>0</strong>.</td>
+</tr>
+<tr>
+<td>La pala vermella no es mou</td>
+<td>Al pas 2, revisa que les condicions siguin <strong>A</strong> i <strong>B</strong> i que la variable sigui <code>pala2</code>.</td>
+</tr>
+<tr>
+<td>La pala vermella va al revés</td>
+<td>A (amunt) ha de ser <strong>−100</strong> i B (avall) <strong>100</strong>.</td>
+</tr>
+<tr>
+<td>La pala vermella no s'atura</td>
+<td>Falta l'<code>else</code> amb <code>vy to 0</code>.</td>
+</tr>
+<tr>
+<td>Les pales surten de la pantalla</td>
+<td>Falta <code>stay in screen ON</code>.</td>
+</tr>
+<tr>
+<td>La pilota no es mou</td>
+<td>Revisa <code>call servir 1</code> al final d'<code>on start</code>, i que a <code>servir</code> hi hagi <code>cap × 50</code>.</td>
+</tr>
+<tr>
+<td>La pilota s'enganxa i tremola a dalt o a baix</td>
+<td>Al pas 4, falta el bloc <code>absolute of</code>.</td>
+</tr>
+<tr>
+<td>La pilota travessa les pales</td>
+<td>El bloc del pas 5 ha de ser del tipus <strong>Pilota</strong> amb <strong>Player</strong>, i la pilota ha de ser del tipus Pilota.</td>
+</tr>
+<tr>
+<td>La pilota s'enganxa a una pala</td>
+<td>Falten els blocs <code>set sprite left to otherSprite right</code> i <code>set sprite right to otherSprite left</code>.</td>
+</tr>
+<tr>
+<td>La pilota va massa ràpid de seguida</td>
+<td>Revisa el <code>min of … and 150</code> i el <strong>+ 5</strong>.</td>
+</tr>
+<tr>
+<td>El punt se'l queda qui no toca</td>
+<td>Revisa el pas 6: si la pilota surt per l'esquerra (right &lt; 0), el punt és del <strong>jugador 2</strong>.</td>
+</tr>
+<tr>
+<td>No surt el missatge del guanyador</td>
+<td>El número de l'<code>if</code> ha de ser <strong>5</strong>, i el <code>use message</code> ha d'anar abans del <code>game over</code>.</td>
+</tr>
+<tr>
+<td>Hi ha blocs grisos o un triangle groc</td>
+<td>Un bloc no està ben encaixat. Arrossega'l fins que faci «clic».</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reptes-per-millorar-el-joc">Reptes per millorar el joc</h2>
+<table>
+<thead>
+<tr>
+<th>Repte</th>
+<th>Pista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Una xarxa al mig</td>
+<td>Dibuixa un sprite d'una casella d'ample i 120 d'alt, amb ratlles, i posa'l a x 80, y 60. Fes-lo d'un tipus nou, <code>Decorat</code>, perquè la pilota no hi rebot.</td>
+</tr>
+<tr>
+<td>So quan la pilota toca una pala</td>
+<td><strong>Music</strong> › <code>play sound … in background</code> dins del bloc del pas 5.</td>
+</tr>
+<tr>
+<td>Partides més llargues</td>
+<td>Canvia el 5 per 10 als dos <code>if</code> del pas 6.</td>
+</tr>
+<tr>
+<td>Pales més petites a mesura que avança</td>
+<td>Quan un jugador arriba a 3 punts, canvia el dibuix de la seva pala per un de més curt (<code>set pala1 image to</code>).</td>
+</tr>
+<tr>
+<td>Mode entrenament per a un sol jugador</td>
+<td>Canvia el bloc del pas 2 perquè la pala vermella es mogui sola: si la pilota és més amunt que la pala, vy −60; si és més avall, vy 60. Com que va més a poc a poc que la pilota, de vegades fallarà.</td>
+</tr>
+</tbody>
+</table>
+</main>
+</div>
+<footer class="peu">
+  <a href="../../index.html">← Tots els jocs</a> · <a href="manual.pdf" download>Manual en PDF</a>
+</footer>
+</body>
+</html>

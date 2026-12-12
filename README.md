@@ -8,6 +8,7 @@ Manuals pas a pas per crear jocs amb blocs a [MakeCode Arcade](https://arcade.ma
 | --- | --- | --- | --- | --- |
 | Batalla aèria | ★☆☆ Fàcil | 🧩 Curt | [web](jocs/batalla-aeria/index.html) | [PDF](jocs/batalla-aeria/manual.pdf) |
 | Corre i salta | ★★☆ Mitjana | 🧩🧩 Mitjà | [web](jocs/corre-i-salta/index.html) | [PDF](jocs/corre-i-salta/manual.pdf) |
+| Duel de pales | ★★☆ Mitjana | 🧩🧩 Mitjà | [web](jocs/duel-de-pales/index.html) | [PDF](jocs/duel-de-pales/manual.pdf) |
 | Bombes al laberint | ★★☆ Mitjana | 🧩🧩 Mitjà | [web](jocs/bombes-al-laberint/index.html) | [PDF](jocs/bombes-al-laberint/manual.pdf) |
 | Tetris | ★★★ Difícil | 🧩🧩🧩 Llarg | [web](jocs/tetris/index.html) | [PDF](jocs/tetris/manual.pdf) |
 

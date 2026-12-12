@@ -20,6 +20,16 @@
     "llargada": "Mitjà"
   },
   {
+    "id": "duel-de-pales",
+    "titol": "Duel de pales",
+    "resum": "Dos jugadors i una sola consola: torna la pilota amb la teva pala i arriba primer a 5 punts.",
+    "estrelles": 2,
+    "dificultat": "Mitjana",
+    "abans": "Batalla aèria.",
+    "peces": 2,
+    "llargada": "Mitjà"
+  },
+  {
     "id": "bombes-al-laberint",
     "titol": "Bombes al laberint",
     "resum": "Posa bombes per obrir camí entre els totxos i atrapa els tres monstres del laberint.",
