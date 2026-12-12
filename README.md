@@ -13,11 +13,12 @@ Manuals pas a pas per crear jocs amb blocs a [MakeCode Arcade](https://arcade.ma
 | El ratolí golafre | ★★☆ Mitjana | 🧩🧩 Mitjà | [web](jocs/ratoli-golafre/index.html) | [PDF](jocs/ratoli-golafre/manual.pdf) |
 | Tetris | ★★★ Difícil | 🧩🧩🧩 Llarg | [web](jocs/tetris/index.html) | [PDF](jocs/tetris/manual.pdf) |
 
-Es recomana fer-los en aquest ordre: cada joc fa servir coses apreses a l'anterior.
+Per saber per quin joc començar, mireu el **[full de ruta](ruta/index.html)** ([PDF](ruta/full-de-ruta.pdf)): un diagrama que mostra quins jocs cal haver fet abans de cadascun i què s'hi aprèn.
 
 ## Què hi ha al repositori
 
 - `index.html` i `jocs/<joc>/index.html`: la web que veu l'alumnat.
+- `ruta/`: el full de ruta (diagrama de dependències) en web i en PDF. Es genera a partir dels camps `depen`, `aprens` i `ruta` de `src/jocs.json`.
 - `jocs/<joc>/manual.pdf`: el mateix manual en PDF, que es pot descarregar des de cada pàgina.
 - `jocs/<joc>/img/`: captures del joc i dels blocs.
 - `src/`: el text de cada manual en Markdown i les dades dels jocs.

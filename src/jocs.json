@@ -7,7 +7,18 @@
     "dificultat": "Fàcil",
     "abans": "res, és el primer joc.",
     "peces": 1,
-    "llargada": "Curt"
+    "llargada": "Curt",
+    "aprens": [
+      "Sprites",
+      "Moure amb els botons",
+      "Xocs entre sprites",
+      "Punts i vides"
+    ],
+    "depen": [],
+    "ruta": [
+      1,
+      0
+    ]
   },
   {
     "id": "corre-i-salta",
@@ -17,7 +28,23 @@
     "dificultat": "Mitjana",
     "abans": "Batalla aèria.",
     "peces": 2,
-    "llargada": "Mitjà"
+    "llargada": "Mitjà",
+    "aprens": [
+      "Gravetat i salts",
+      "Coses a l'atzar",
+      "Accions cada pocs mil·lisegons",
+      "Dificultat creixent"
+    ],
+    "depen": [
+      {
+        "id": "batalla-aeria",
+        "porta": "sprites i xocs"
+      }
+    ],
+    "ruta": [
+      0,
+      1
+    ]
   },
   {
     "id": "duel-de-pales",
@@ -27,7 +54,24 @@
     "dificultat": "Mitjana",
     "abans": "Batalla aèria.",
     "peces": 2,
-    "llargada": "Mitjà"
+    "llargada": "Mitjà",
+    "aprens": [
+      "Dos jugadors, una consola",
+      "Mantenir un botó premut",
+      "Rebots i valor absolut",
+      "Marcador de dos jugadors"
+    ],
+    "depen": [
+      {
+        "id": "batalla-aeria",
+        "porta": "sprites, xocs i punts"
+      }
+    ],
+    "ruta": [
+      2,
+      1
+    ],
+    "parella": true
   },
   {
     "id": "bombes-al-laberint",
@@ -37,7 +81,23 @@
     "dificultat": "Mitjana",
     "abans": "Batalla aèria i Corre i salta.",
     "peces": 2,
-    "llargada": "Mitjà"
+    "llargada": "Mitjà",
+    "aprens": [
+      "Mapa de rajoles",
+      "Parets",
+      "Funcions pròpies",
+      "Temps de vida d'un sprite"
+    ],
+    "depen": [
+      {
+        "id": "corre-i-salta",
+        "porta": "variables i condicions"
+      }
+    ],
+    "ruta": [
+      0,
+      2
+    ]
   },
   {
     "id": "ratoli-golafre",
@@ -47,7 +107,23 @@
     "dificultat": "Mitjana",
     "abans": "Batalla aèria i Bombes al laberint.",
     "peces": 2,
-    "llargada": "Mitjà"
+    "llargada": "Mitjà",
+    "aprens": [
+      "Bucle per a cada element",
+      "Llistes",
+      "Seguir un personatge",
+      "Travessar parets"
+    ],
+    "depen": [
+      {
+        "id": "bombes-al-laberint",
+        "porta": "mapa de rajoles i parets"
+      }
+    ],
+    "ruta": [
+      0,
+      3
+    ]
   },
   {
     "id": "tetris",
@@ -57,6 +133,26 @@
     "dificultat": "Difícil",
     "abans": "Batalla aèria i Corre i salta.",
     "peces": 3,
-    "llargada": "Llarg"
+    "llargada": "Llarg",
+    "aprens": [
+      "Llistes de dades",
+      "Funcions pròpies",
+      "Coordenades i girs"
+    ],
+    "depen": [
+      {
+        "id": "corre-i-salta",
+        "porta": "temporitzadors i atzar"
+      },
+      {
+        "id": "ratoli-golafre",
+        "porta": "llistes",
+        "tipus": "recomanat"
+      }
+    ],
+    "ruta": [
+      1,
+      3
+    ]
   }
 ]

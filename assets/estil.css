@@ -119,3 +119,62 @@ tr:nth-child(even) td { background: #fbfaff; }
 /* Captura del joc a l'inici de cada manual: píxels nítids */
 .contingut figure img[src$="joc.png"] { image-rendering: pixelated; width: 100%; max-width: 480px; }
 @media print { .contingut figure img[src$="joc.png"] { width: 90mm; } }
+
+/* Botó del full de ruta a la portada */
+.accions-cap { margin: 18px 0 0; }
+.boto-ruta { font-size: 19px; padding: 12px 22px; box-shadow: 0 2px 0 rgba(0,0,0,.15); }
+
+/* Full de ruta */
+.cos-ruta { max-width: 1180px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.caixa { min-width: 0; }
+.caixa { background: #fff; border: 1px solid var(--vora); border-radius: 16px; padding: 8px 28px 24px; }
+.caixa h2 { color: var(--lila-fosc); font-size: 28px; margin: 20px 0 12px; }
+.llegenda { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; color: var(--gris); }
+.llegenda li { display: flex; align-items: center; gap: 8px; }
+.mostra-fletxa { display: inline-block; width: 36px; border-top: 3px solid var(--lila); position: relative; }
+.mostra-fletxa::after { content: ""; position: absolute; right: -2px; top: -7px; border: 5px solid transparent; border-left: 8px solid var(--lila); }
+.mostra-fletxa.recomanat { border-top: 3px dashed var(--turquesa); }
+.mostra-fletxa.recomanat::after { border-left-color: var(--turquesa); }
+.est { color: var(--turquesa); font-weight: 700; letter-spacing: 1px; }
+.diagrama { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.diagrama-svg { display: block; width: 100%; min-width: 720px; max-width: 990px; height: auto; margin: 0 auto; font-family: inherit; }
+.diagrama-svg .aresta { fill: none; stroke: var(--lila); stroke-width: 3; }
+.diagrama-svg .aresta.recomanat { stroke: var(--turquesa); stroke-dasharray: 9 7; }
+.diagrama-svg .etiq rect { fill: #fff; stroke: var(--lila); stroke-width: 1.5; }
+.diagrama-svg .etiq text { font-size: 14px; fill: var(--lila-fosc); }
+.diagrama-svg .etiq.recomanat rect { stroke: var(--turquesa); stroke-dasharray: 4 3; }
+.diagrama-svg .etiq.recomanat text { fill: var(--turquesa); }
+.diagrama-svg .node .fons { fill: #fff; stroke: var(--vora); stroke-width: 2; }
+.diagrama-svg .node:hover .fons { stroke: var(--taronja); stroke-width: 3; }
+.diagrama-svg .node .marc { fill: none; stroke: var(--vora); }
+.diagrama-svg .node image { image-rendering: pixelated; }
+.diagrama-svg .nom { font-size: 20px; font-weight: 700; fill: var(--lila-fosc); }
+.diagrama-svg .estrelles { font-size: 18px; fill: var(--turquesa); font-weight: 700; letter-spacing: 1px; }
+.diagrama-svg .dada { font-size: 15px; fill: var(--text); }
+.diagrama-svg .insignia rect { fill: var(--taronja); }
+.diagrama-svg .insignia text { fill: #fff; font-size: 14px; font-weight: 700; }
+.nota-mobil { display: none; font-size: 14px; color: var(--gris); margin: 6px 0 0; }
+.cami li { margin: 8px 0; max-width: 80ch; }
+.apart { background: var(--lila-clar); border-radius: 12px; padding: 12px 16px; max-width: 80ch; }
+.taula-ruta { overflow-x: auto; }
+.taula-ruta td { font-size: 16px; }
+.taula-ruta .nowrap { white-space: nowrap; }
+.taula-ruta .rec { color: var(--turquesa); font-size: 14px; }
+.taula-ruta .parella { font-weight: 400; font-size: 14px; color: var(--gris); white-space: nowrap; }
+.concepte { display: inline-block; background: var(--lila-clar); color: var(--lila-fosc); border-radius: 999px; padding: 2px 10px; margin: 2px 4px 2px 0; font-size: 14px; }
+.consells li { margin: 6px 0; max-width: 80ch; }
+@media (max-width: 860px) {
+  .cos-ruta { padding: 16px; }
+  .caixa { padding: 4px 16px 18px; }
+  .nota-mobil { display: block; }
+}
+@media print {
+  .cos-ruta { display: block; padding: 0; max-width: none; }
+  .caixa { border: 0; padding: 0; margin: 0 0 6mm; break-inside: avoid; }
+  .caixa h2 { font-size: 15pt; margin: 4mm 0 2mm; }
+  .accions-cap, .nota-mobil { display: none; }
+  .diagrama-svg { min-width: 0; max-height: 165mm; }
+  .llegenda { font-size: 9pt; }
+  .taula-ruta td, .concepte { font-size: 9pt; }
+  .apart { background: var(--lila-clar); }
+}
