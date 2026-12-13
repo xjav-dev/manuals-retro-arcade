@@ -74,6 +74,32 @@
     "parella": true
   },
   {
+    "id": "trenca-maons",
+    "titol": "Trenca-maons",
+    "resum": "Fes rebotar la pilota amb la pala i trenca totes les files de maons en tres nivells.",
+    "estrelles": 2,
+    "dificultat": "Mitjana",
+    "abans": "Batalla aèria i Duel de pales.",
+    "peces": 2,
+    "llargada": "Mitjà",
+    "aprens": [
+      "Bucles niats",
+      "Tipus de sprites propis",
+      "Imatges creades pel programa",
+      "Passar de nivell"
+    ],
+    "depen": [
+      {
+        "id": "duel-de-pales",
+        "porta": "rebots i valor absolut"
+      }
+    ],
+    "ruta": [
+      2,
+      2
+    ]
+  },
+  {
     "id": "bombes-al-laberint",
     "titol": "Bombes al laberint",
     "resum": "Posa bombes per obrir camí entre els totxos i atrapa els tres monstres del laberint.",

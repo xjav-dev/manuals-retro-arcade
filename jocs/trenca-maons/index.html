@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trenca-maons · Manual de l'alumne · RETRO Arcade</title>
+<link rel="stylesheet" href="../../assets/estil.css">
+</head>
+<body class="manual">
+<header class="cap">
+  <a class="tornar" href="../../index.html">← Tots els jocs</a> <a class="tornar" href="../../ruta/index.html">· 🗺️ Full de ruta</a>
+  <p class="avant">Manual de l'alumne · MakeCode Arcade i RETRO Arcade</p>
+  <h1>Trenca-maons</h1>
+  <p class="xips"><span class="xip">Dificultat: <b>★★☆ Mitjana</b></span>
+  <span class="xip">Llargada: <b>🧩🧩 Mitjà</b></span></p>
+  <a class="boto-pdf" href="manual.pdf" download>📄 Descarrega el manual en PDF</a>
+</header>
+<div class="cos">
+<nav class="index" aria-label="Apartats del manual">
+  <p><b>En aquest manual</b></p>
+  <ol>
+<li><a href="#el-joc-que-faras">El joc que faràs</a></li>
+<li><a href="#abans-de-comencar">Abans de començar</a></li>
+<li><a href="#pas-1-la-pala-i-la-pilota">Pas 1. La pala i la pilota</a></li>
+<li><a href="#pas-2-treu-la-pilota-i-fes-la-rebotar">Pas 2. Treu la pilota i fes-la rebotar</a></li>
+<li><a href="#pas-3-rebota-a-la-pala">Pas 3. Rebota a la pala</a></li>
+<li><a href="#pas-4-construeix-la-paret">Pas 4. Construeix la paret</a></li>
+<li><a href="#pas-5-trenca-els-maons">Pas 5. Trenca els maons</a></li>
+<li><a href="#pas-6-passa-de-nivell">Pas 6. Passa de nivell</a></li>
+<li><a href="#pas-7-passa-el-joc-a-la-retro">Pas 7. Passa el joc a la RETRO</a></li>
+<li><a href="#si-alguna-cosa-no-funciona">Si alguna cosa no funciona</a></li>
+<li><a href="#reptes-per-millorar-el-joc">Reptes per millorar el joc</a></li>
+  </ol>
+</nav>
+<main class="contingut">
+<h2 id="el-joc-que-faras">El joc que faràs</h2>
+<p><strong>Objectiu del joc:</strong> mou la pala amb la creu i fes rebotar la pilota per trencar tots els maons de la paret. Cada maó val 1 punt. Si la pilota cau per sota de la pala, perds una vida. Tens <strong>3 vides</strong> i <strong>3 nivells</strong>: a cada nivell la paret té una fila més i la pilota va més ràpid. És un joc inspirat en el clàssic joc de trencar maons.</p>
+<figure><img src="img/joc.png" alt="Captura del joc Trenca-maons: la pala, la pilota i dues files de maons"></figure>
+
+<table>
+<thead>
+<tr>
+<th>Dificultat</th>
+<th>★★☆ Mitjana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Llargada</strong></td>
+<td>🧩🧩 Mitjà</td>
+</tr>
+<tr>
+<td><strong>Què has de saber abans</strong></td>
+<td>Haver fet Batalla aèria i Duel de pales (per saber fer rebotar una pilota amb el valor absolut).</td>
+</tr>
+<tr>
+<td><strong>Què aprendràs</strong></td>
+<td>Construir una paret amb un bucle dins d'un altre bucle, crear tipus de sprites nous, pintar imatges des del programa i passar de nivell.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="abans-de-comencar">Abans de començar</h2>
+<p>Faràs aquest joc en 7 passos. Prova'l cada vegada que el manual t'ho digui.</p>
+<p><strong>Dues idees noves</strong></p>
+<ul>
+<li><strong>Un bucle dins d'un altre bucle.</strong> La paret té files i columnes. El bucle de fora passa per cada <strong>fila</strong>, i el de dins posa els 10 maons d'aquella fila. Amb només tres blocs al mig, fas 20, 30 o 40 maons.</li>
+<li><strong>Tipus de sprites propis.</strong> A més de <code>Player</code> o <code>Enemy</code>, pots inventar tipus nous. En aquest joc en faràs dos: <code>Pilota</code> i <code>Mao</code>. Així MakeCode sap si la pilota ha tocat la pala o un maó.</li>
+</ul>
+<p><strong>Recorda com rebota la pilota.</strong> Com a Duel de pales, <code>vx</code> és la velocitat cap als costats i <code>vy</code>, amunt i avall. Si <code>vy</code> és negativa, la pilota puja. El bloc <code>absolute of</code> treu el signe menys: <code>absolute of vx</code> sempre és positiu (cap a la dreta) i <code>0 - absolute of vx</code> sempre és negatiu (cap a l'esquerra).</p>
+<p><strong>Obre el projecte</strong></p>
+<ol>
+<li>Entra a <strong>arcade.makecode.com</strong>, prem <strong>New Project</strong> i posa-li el nom <code>Trenca-maons</code>.</li>
+<li>Treballa a la pestanya <strong>Blocks</strong>.</li>
+<li>Crea aquestes variables a <strong>Variables › Make a Variable…</strong>: <code>pala</code>, <code>pilota</code>, <code>mao</code>, <code>nivell</code>, <code>velocitat</code>.</li>
+<li>Els tipus nous es fan des de qualsevol bloc que tingui <code>of kind</code>: obre el desplegable, tria <strong>Add a new kind…</strong> i escriu <code>Pilota</code>. Fes el mateix amb <code>Mao</code>.</li>
+</ol>
+<p>Al simulador: <strong>fletxes</strong> = creu.</p>
+<h2 id="pas-1-la-pala-i-la-pilota">Pas 1. La pala i la pilota</h2>
+<p>Dins d'<code>on start</code>, posa:</p>
+<ol>
+<li><strong>Scene</strong> › <code>set background color to</code> i tria el <strong>negre</strong>.</li>
+<li><code>set pala to sprite [ ] of kind Player</code>. Dibuixa una barra blau clar de <strong>24 × 4</strong> caselles.</li>
+<li><code>set pala position to x 80 y 112</code>, <code>set pala stay in screen ON</code> i <strong>Controller</strong> › <code>move pala with buttons</code>. Clica el ⊕ i posa <strong>vx 100</strong> i <strong>vy 0</strong>: la pala només anirà a esquerra i dreta.</li>
+<li><code>set pilota to sprite [ ] of kind Pilota</code>. Dibuixa una pilota blanca de <strong>4 × 4</strong>.</li>
+<li><code>set nivell to 1</code>, <code>set velocitat to 60</code>, <strong>Info</strong> › <code>set score to 0</code> i <code>set life to 3</code>.</li>
+</ol>
+<p>Així queda <code>on start</code> quan acabis el joc. Els dos <code>call</code> del final els afegiràs als passos 2 i 4.</p>
+<figure><img src="img/pas1-on-start.png" alt="Bloc on start complet"></figure>
+
+<p><strong>Prova-ho:</strong> la pala es mou només cap als costats i no surt de la pantalla. La pilota és quieta al mig.</p>
+<h2 id="pas-2-treu-la-pilota-i-fes-la-rebotar">Pas 2. Treu la pilota i fes-la rebotar</h2>
+<ol>
+<li>Crea una funció a <strong>Advanced › Functions › Make a Function…</strong> que es digui <code>treure</code>. A dins:<ul>
+<li><code>set pilota position to x (pala x) y 100</code>: la pilota surt just a sobre de la pala.</li>
+<li><code>set pilota vx to pick random -30 to 30</code>: surt una mica torta, cada vegada diferent.</li>
+<li><code>set pilota vy to 0 - velocitat</code>: negativa, cap amunt.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas2-treure.png" alt="Funció treure"></figure>
+
+<ol start="2">
+<li>Al final d'<code>on start</code>, posa <code>call treure</code>.</li>
+<li>Posa <strong>Game</strong> › <code>on game update</code> amb quatre <code>if</code>:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Si…</th>
+<th>Llavors…</th>
+<th>Per què</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pilota left &lt; 0</code></td>
+<td><code>set pilota vx to absolute of (pilota vx)</code></td>
+<td>Toca la paret esquerra: va cap a la dreta.</td>
+</tr>
+<tr>
+<td><code>pilota right &gt; 160</code></td>
+<td><code>set pilota vx to 0 - absolute of (pilota vx)</code></td>
+<td>Toca la paret dreta: va cap a l'esquerra.</td>
+</tr>
+<tr>
+<td><code>pilota top &lt; 0</code></td>
+<td><code>set pilota vy to velocitat</code></td>
+<td>Toca el sostre: baixa.</td>
+</tr>
+<tr>
+<td><code>pilota top &gt; 120</code></td>
+<td><code>change life by -1</code> i <code>call treure</code></td>
+<td>Ha caigut per sota: perds un cor i tornes a treure.</td>
+</tr>
+</tbody>
+</table>
+<figure><img src="img/pas2-parets.png" alt="Bloc on game update amb els rebots a les parets"></figure>
+
+<p><strong>Prova-ho:</strong> la pilota puja, rebota a les parets i al sostre i cau. Quan surt per baix, perds un cor i torna a sortir des de la pala. Amb 0 cors, s'acaba la partida.</p>
+<h2 id="pas-3-rebota-a-la-pala">Pas 3. Rebota a la pala</h2>
+<p>Posa <strong>Sprites</strong> › <code>on sprite of kind Pilota overlaps otherSprite of kind Player</code>. A dins:</p>
+<ol>
+<li><code>set sprite bottom to (otherSprite top)</code>. Col·loca la pilota just a sobre de la pala, perquè no s'hi quedi enganxada.</li>
+<li><code>set sprite vy to 0 - velocitat</code>. Torna amunt.</li>
+<li><code>set sprite vx to (sprite x - otherSprite x) × 4</code>. Si la pilota toca la pala pel costat dret, surt cap a la dreta; si toca pel mig, surt recta.</li>
+</ol>
+<figure><img src="img/pas3-pala.png" alt="Bloc on sprite of kind Pilota overlaps otherSprite of kind Player"></figure>
+
+<p><strong>Prova-ho:</strong> torna la pilota amb la pala. Prova de tocar-la amb una punta de la pala: ha de sortir cap a aquell costat.</p>
+<h2 id="pas-4-construeix-la-paret">Pas 4. Construeix la paret</h2>
+<p>Crea una funció nova que es digui <code>construirMur</code>. A dins:</p>
+<ol>
+<li><strong>Loops</strong> › <code>for index from 0 to 4</code>. Clica <code>index</code>, tria <strong>Rename variable</strong> i posa-li <code>fila</code>. En lloc del 4, posa la variable <code>nivell</code>. Al nivell 1 hi haurà les files 0 i 1: dues files.</li>
+<li>A dins, un altre <code>for</code>, amb la variable <code>columna</code>, <strong>from 0 to 9</strong>: deu maons per fila.</li>
+<li>Dins del segon bucle:<ul>
+<li><code>set mao to sprite [ ] of kind Mao</code>. En lloc de dibuixar, posa-hi <strong>Advanced › Images</strong> › <code>create image width 14 height 6</code>: un rectangle buit.</li>
+<li><strong>Images</strong> › <code>fill [picture] with [color]</code>. A la imatge, posa <strong>Sprites</strong> › <code>mao image</code>, i al color, <code>2 + fila</code>. Així cada fila té un color: 2 vermell, 3 rosa, 4 taronja i 5 groc.</li>
+<li><code>set mao position to x (columna × 16 + 8) y (fila × 8 + 20)</code>. Cada maó fa 14 píxels d'ample i el següent comença 16 més enllà: queda un espai de 2 entre maó i maó.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas4-mur.png" alt="Funció construirMur"></figure>
+
+<ol start="4">
+<li>A <code>on start</code>, posa <code>call construirMur</code> <strong>abans</strong> de <code>call treure</code>.</li>
+</ol>
+<p><strong>Prova-ho:</strong> has de veure dues files de 10 maons, una vermella i una rosa. La pilota encara els travessa: ho arreglaràs al pas 5.</p>
+<h2 id="pas-5-trenca-els-maons">Pas 5. Trenca els maons</h2>
+<p>Posa <code>on sprite of kind Pilota overlaps otherSprite of kind Mao</code>. A dins:</p>
+<ol>
+<li><code>destroy otherSprite</code>: el maó desapareix.</li>
+<li><code>if (sprite y &gt; otherSprite y) then … else …</code>:<ul>
+<li>a <strong>then</strong> (la pilota és per sota del maó): <code>set sprite vy to velocitat</code>, i baixa.</li>
+<li>a <strong>else</strong> (és per sobre): <code>set sprite vy to 0 - velocitat</code>, i puja.</li>
+</ul>
+</li>
+<li><code>change score by 1</code>.</li>
+</ol>
+<figure><img src="img/pas5-maons.png" alt="Bloc on sprite of kind Pilota overlaps otherSprite of kind Mao"></figure>
+
+<p><strong>Per què l'if?</strong> De vegades la pilota toca dos maons alhora. Si només canviessis el signe de <code>vy</code>, el canviaries dues vegades i la pilota continuaria recta. Amb l'<code>if</code>, sempre rebota cap al costat bo.</p>
+<p><strong>Prova-ho:</strong> cada maó que toques desapareix, suma 1 punt i fa rebotar la pilota.</p>
+<h2 id="pas-6-passa-de-nivell">Pas 6. Passa de nivell</h2>
+<p>Al final del bloc dels maons, afegeix:</p>
+<ol>
+<li><code>if (length of array (array of sprites of kind Mao)) = 0 then</code>: ja no queda cap maó. <code>length of array</code> és a <strong>Arrays</strong> i <code>array of sprites of kind</code> a <strong>Sprites</strong>.</li>
+<li>A dins, un altre <code>if nivell = 3 then … else …</code>:<ul>
+<li>a <strong>then</strong>: <strong>Game</strong> › <code>game over WIN</code>. Has superat els tres nivells.</li>
+<li>a <strong>else</strong>: <code>change nivell by 1</code>, <code>change velocitat by 10</code>, <code>call construirMur</code>, <code>call treure</code> i <strong>Sprites</strong> › <code>pala say (join "Nivell " nivell) for 1500 ms</code>.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas6-nivells.png" alt="Bloc dels maons acabat, amb el canvi de nivell"></figure>
+
+<p><strong>Prova-ho:</strong> quan trenques els 20 maons, apareix una paret de 3 files, la pilota torna a la pala, va una mica més ràpid i la pala diu «Nivell 2». Després del nivell 3, que té 4 files, guanyes. Si ho trenques tot, tens 90 punts.</p>
+<h2 id="pas-7-passa-el-joc-a-la-retro">Pas 7. Passa el joc a la RETRO</h2>
+<p>Fes servir <strong>Chrome</strong> o <strong>Edge</strong>.</p>
+<ol>
+<li>Connecta la RETRO a l'ordinador amb el cable USB i engega-la.</li>
+<li>A MakeCode, prem <strong>Download</strong>.</li>
+<li>Si et demana el maquinari, tria <strong>F4</strong>.</li>
+<li>A la llista de dispositius, tria <strong>Arcade (app)</strong> i prem <strong>Connecta</strong>.</li>
+<li>Espera que acabi. Si no troba la consola, prem <strong>reset</strong> a la RETRO i torna a prémer <strong>Download</strong>.</li>
+</ol>
+<h2 id="si-alguna-cosa-no-funciona">Si alguna cosa no funciona</h2>
+<table>
+<thead>
+<tr>
+<th>Què passa</th>
+<th>Què has de revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La pala puja i baixa</td>
+<td>A <code>move pala with buttons</code>, <strong>vy</strong> ha de ser 0.</td>
+</tr>
+<tr>
+<td>La pilota no es mou</td>
+<td>Falta <code>call treure</code> al final d'<code>on start</code>.</td>
+</tr>
+<tr>
+<td>La pilota surt de la pantalla pels costats</td>
+<td>Revisa els dos primers <code>if</code> del bloc <code>on game update</code>: <code>left &lt; 0</code> i <code>right &gt; 160</code>.</td>
+</tr>
+<tr>
+<td>La pilota tremola enganxada a una paret</td>
+<td>Fes servir <code>absolute of</code>, com a la taula del pas 2, i no només el canvi de signe.</td>
+</tr>
+<tr>
+<td>La pilota travessa la pala</td>
+<td>Al bloc de la pala, el segon tipus ha de ser <strong>Player</strong>, i la pala, de tipus Player.</td>
+</tr>
+<tr>
+<td>La pilota s'enganxa a la pala</td>
+<td>Falta <code>set sprite bottom to otherSprite top</code>.</td>
+</tr>
+<tr>
+<td>Només hi ha una fila o un sol maó</td>
+<td>El segon <code>for</code> ha d'anar <strong>dins</strong> del primer, i els tres blocs del maó, dins del segon.</td>
+</tr>
+<tr>
+<td>Tots els maons són al mateix lloc</td>
+<td>A la posició, fes servir les variables <code>columna</code> i <code>fila</code>, no números.</td>
+</tr>
+<tr>
+<td>Els maons no tenen color</td>
+<td>Falta el bloc <code>fill mao image with 2 + fila</code>.</td>
+</tr>
+<tr>
+<td>La pilota travessa els maons</td>
+<td>Al bloc dels maons, el segon tipus ha de ser <strong>Mao</strong>, i els maons, de tipus Mao.</td>
+</tr>
+<tr>
+<td>No passa de nivell</td>
+<td>Revisa l'<code>if</code>: <code>array of sprites of kind</code> <strong>Mao</strong> i el número <strong>0</strong>.</td>
+</tr>
+<tr>
+<td>Hi ha blocs grisos o un triangle groc</td>
+<td>Un bloc no està ben encaixat. Arrossega'l fins que faci «clic».</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reptes-per-millorar-el-joc">Reptes per millorar el joc</h2>
+<table>
+<thead>
+<tr>
+<th>Repte</th>
+<th>Pista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>So en trencar un maó</td>
+<td><strong>Music</strong> › <code>play sound … in background</code> dins del bloc dels maons.</td>
+</tr>
+<tr>
+<td>Més nivells</td>
+<td>Canvia el 3 de <code>if nivell = 3</code> per un 5. Hi haurà parets de fins a 6 files.</td>
+</tr>
+<tr>
+<td>Els maons valen més als nivells alts</td>
+<td>En lloc de <code>change score by 1</code>, posa <code>change score by nivell</code>.</td>
+</tr>
+<tr>
+<td>Una vida extra</td>
+<td>Quan passes de nivell, afegeix <code>change life by 1</code>.</td>
+</tr>
+<tr>
+<td>Pala més petita</td>
+<td>Al nivell 3, canvia el dibuix de la pala per un de 16 caselles amb <strong>Sprites</strong> › <code>set pala image to</code>.</td>
+</tr>
+</tbody>
+</table>
+</main>
+</div>
+<footer class="peu">
+  <a href="../../index.html">← Tots els jocs</a> · <a href="manual.pdf" download>Manual en PDF</a>
+</footer>
+</body>
+</html>

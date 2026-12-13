@@ -76,5 +76,15 @@
   "Bloc on up button pressed": "pas4-amunt.png",
   "Blocs de xoc amb la vora i amb el cos": "pas6-xocs.png",
   "Funció moure sencera": "moure-complet.png"
+ },
+ "trenca-maons": {
+  "Captura del joc Trenca-maons: la pala, la pilota i dues files de maons": "joc.png",
+  "Bloc on start complet": "pas1-on-start.png",
+  "Funció treure": "pas2-treure.png",
+  "Bloc on game update amb els rebots a les parets": "pas2-parets.png",
+  "Bloc on sprite of kind Pilota overlaps otherSprite of kind Player": "pas3-pala.png",
+  "Funció construirMur": "pas4-mur.png",
+  "Bloc on sprite of kind Pilota overlaps otherSprite of kind Mao": "pas5-maons.png",
+  "Bloc dels maons acabat, amb el canvi de nivell": "pas6-nivells.png"
  }
 }
