@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pluja de fruita · Manual de l'alumne · RETRO Arcade</title>
+<link rel="stylesheet" href="../../assets/estil.css">
+</head>
+<body class="manual">
+<header class="cap">
+  <a class="tornar" href="../../index.html">← Tots els jocs</a> <a class="tornar" href="../../ruta/index.html">· 🗺️ Full de ruta</a>
+  <p class="avant">Manual de l'alumne · MakeCode Arcade i RETRO Arcade</p>
+  <h1>Pluja de fruita</h1>
+  <p class="xips"><span class="xip">Dificultat: <b>★☆☆ Fàcil</b></span>
+  <span class="xip">Llargada: <b>🧩 Curt</b></span></p>
+  <a class="boto-pdf" href="manual.pdf" download>📄 Descarrega el manual en PDF</a>
+</header>
+<div class="cos">
+<nav class="index" aria-label="Apartats del manual">
+  <p><b>En aquest manual</b></p>
+  <ol>
+<li><a href="#el-joc-que-faras">El joc que faràs</a></li>
+<li><a href="#abans-de-comencar">Abans de començar</a></li>
+<li><a href="#pas-1-el-cistell">Pas 1. El cistell</a></li>
+<li><a href="#pas-2-fes-ploure-taronges">Pas 2. Fes ploure taronges</a></li>
+<li><a href="#pas-3-agafa-les-taronges">Pas 3. Agafa les taronges</a></li>
+<li><a href="#pas-4-compte-amb-les-pedres">Pas 4. Compte amb les pedres</a></li>
+<li><a href="#pas-5-passa-el-joc-a-la-retro">Pas 5. Passa el joc a la RETRO</a></li>
+<li><a href="#si-alguna-cosa-no-funciona">Si alguna cosa no funciona</a></li>
+<li><a href="#reptes-per-millorar-el-joc">Reptes per millorar el joc</a></li>
+  </ol>
+</nav>
+<main class="contingut">
+<h2 id="el-joc-que-faras">El joc que faràs</h2>
+<p><strong>Objectiu del joc:</strong> del cel cau fruita i també alguna pedra. Mou el cistell amb la creu per recollir <strong>20 taronges</strong> i guanyar. Cada taronja dona 1 punt. Si et cau una pedra al cistell, perds una vida. Tens <strong>3 vides</strong>.</p>
+<figure><img src="img/joc.png" alt="Captura del joc Pluja de fruita: el cistell, taronges i una pedra que cauen"></figure>
+
+<table>
+<thead>
+<tr>
+<th>Dificultat</th>
+<th>★☆☆ Fàcil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Llargada</strong></td>
+<td>🧩 Curt</td>
+</tr>
+<tr>
+<td><strong>Què has de saber abans</strong></td>
+<td>Res: és un bon primer joc. Si ja has fet Batalla aèria, et servirà per practicar el que hi vas aprendre.</td>
+</tr>
+<tr>
+<td><strong>Què aprendràs</strong></td>
+<td>Fer caure sprites des de llocs a l'atzar, esborrar els que surten de la pantalla, sumar punts, perdre vides i guanyar quan arribes a una puntuació.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="abans-de-comencar">Abans de començar</h2>
+<p>Faràs aquest joc en 5 passos. Prova'l cada vegada que el manual t'ho digui.</p>
+<p><strong>Tres idees</strong></p>
+<ul>
+<li><strong>Fer caure una cosa.</strong> Un sprite amb <strong>vy</strong> (velocitat vertical) positiva va cap avall. Com més gran és el número, més de pressa cau.</li>
+<li><strong>Un lloc a l'atzar.</strong> El bloc <code>pick random 10 to 150</code> tria un número diferent cada vegada. Així cada taronja cau per un lloc nou.</li>
+<li><strong>Esborrar el que surt de la pantalla.</strong> Amb <code>auto destroy ON</code>, un sprite s'esborra sol quan surt de la pantalla. Si no, se n'acumularien centenars i el joc aniria lent.</li>
+</ul>
+<p><strong>Obre el projecte</strong></p>
+<ol>
+<li>Entra a <strong>arcade.makecode.com</strong>, prem <strong>New Project</strong> i posa-li el nom <code>Pluja de fruita</code>.</li>
+<li>Treballa a la pestanya <strong>Blocks</strong>.</li>
+<li>Crea aquestes variables a <strong>Variables › Make a Variable…</strong>: <code>cistell</code>, <code>fruita</code>, <code>pedra</code>.</li>
+</ol>
+<p>Al simulador: <strong>fletxes</strong> = creu.</p>
+<h2 id="pas-1-el-cistell">Pas 1. El cistell</h2>
+<p>Dins d'<code>on start</code>, posa:</p>
+<ol>
+<li><strong>Scene</strong> › <code>set background color to</code> i tria el <strong>blau cel</strong>.</li>
+<li><strong>Variables</strong> › <code>set cistell to</code> i, al forat, <strong>Sprites</strong> › <code>sprite [ ] of kind Player</code>. Clica el quadre gris i dibuixa un cistell marró de <strong>16 × 8</strong> caselles.</li>
+<li><strong>Sprites</strong> › <code>set cistell position to x 80 y 108</code>: a baix de tot, al mig.</li>
+<li><strong>Sprites</strong> › <code>set cistell stay in screen ON</code>, perquè no surti per un costat.</li>
+<li><strong>Controller</strong> › <code>move cistell with buttons</code>. Clica el ⊕ i posa <strong>vx 100</strong> i <strong>vy 0</strong>: el cistell només anirà a esquerra i dreta.</li>
+<li><strong>Info</strong> › <code>set score to 0</code> i <code>set life to 3</code>.</li>
+</ol>
+<figure><img src="img/pas1-on-start.png" alt="Bloc on start complet"></figure>
+
+<p><strong>Prova-ho:</strong> prem ▶. El cistell ha de moure's cap als costats amb les fletxes, però no amunt ni avall.</p>
+<h2 id="pas-2-fes-ploure-taronges">Pas 2. Fes ploure taronges</h2>
+<ol>
+<li>Posa <strong>Game</strong> › <code>on game update every 500 ms</code> i canvia el número per <strong>800</strong>. El que hi posis a dins passarà cada 800 mil·lisegons.</li>
+<li>A dins:<ul>
+<li><code>set fruita to sprite [ ] of kind Food</code>. Dibuixa una taronja de <strong>8 × 8</strong> amb una fulla verda.</li>
+<li><code>set fruita position to x … y 0</code>. A la x, posa <strong>Math</strong> › <code>pick random 10 to 150</code>. La <strong>y 0</strong> vol dir a dalt de tot.</li>
+<li><code>set fruita vy to 50</code>. El bloc és a <strong>Sprites</strong>: tria <strong>vy (velocity y)</strong> al desplegable.</li>
+<li><code>set fruita auto destroy ON</code>. És el bloc <code>set mySprite stay in screen ON</code>: canvia <strong>stay in screen</strong> per <strong>auto destroy</strong> al desplegable.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas2-fruita.png" alt="Bloc on game update every 800 ms amb la taronja"></figure>
+
+<p><strong>Prova-ho:</strong> han de caure taronges, d'una en una, per llocs diferents. Encara no les pots agafar.</p>
+<h2 id="pas-3-agafa-les-taronges">Pas 3. Agafa les taronges</h2>
+<p>Posa <strong>Sprites</strong> › <code>on sprite of kind Player overlaps otherSprite of kind Food</code>. Vol dir: quan el cistell (Player) toca una taronja (Food). A dins:</p>
+<ol>
+<li><code>destroy otherSprite</code>: la taronja desapareix dins del cistell.</li>
+<li><strong>Info</strong> › <code>change score by 1</code>.</li>
+<li><strong>Logic</strong> › <code>if … then</code>. A la condició, posa <code>score = 20</code>: <code>score</code> és a <strong>Info</strong>. A dins, <strong>Game</strong> › <code>game over</code> i canvia-ho a <strong>WIN</strong>.</li>
+</ol>
+<figure><img src="img/pas3-agafar.png" alt="Bloc on sprite of kind Player overlaps otherSprite of kind Food"></figure>
+
+<p><strong>Prova-ho:</strong> cada taronja que agafes suma 1 punt. Quan n'agafes 20, has de veure «You win!».</p>
+<h2 id="pas-4-compte-amb-les-pedres">Pas 4. Compte amb les pedres</h2>
+<ol>
+<li>Posa un altre <code>on game update every</code> amb <strong>2000</strong> ms. A dins, fes el mateix que amb les taronges, però amb una <strong>pedra</strong>:<ul>
+<li><code>set pedra to sprite [ ] of kind Enemy</code>. Dibuixa una pedra grisa de 8 × 8.</li>
+<li><code>set pedra position to x (pick random 10 to 150) y 0</code>.</li>
+<li><code>set pedra vy to 70</code>: les pedres cauen més de pressa.</li>
+<li><code>set pedra auto destroy ON</code>.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas4-pedres.png" alt="Bloc on game update every 2000 ms amb la pedra"></figure>
+
+<ol start="2">
+<li>Posa <code>on sprite of kind Player overlaps otherSprite of kind Enemy</code>. A dins:<ul>
+<li><code>destroy otherSprite</code>.</li>
+<li><strong>Info</strong> › <code>change life by -1</code>.</li>
+<li><strong>Scene</strong> › <code>camera shake by 4 pixels for 500 ms</code>: la pantalla tremola un moment.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas4-xoc.png" alt="Bloc on sprite of kind Player overlaps otherSprite of kind Enemy"></figure>
+
+<p>No cal programar el final de la partida: quan les vides arriben a 0, MakeCode fa sol el <code>game over</code>.</p>
+<p><strong>Prova-ho:</strong> deixa que una pedra caigui al cistell. Has de perdre un cor i la pantalla ha de tremolar. Amb 0 cors, s'acaba la partida.</p>
+<h2 id="pas-5-passa-el-joc-a-la-retro">Pas 5. Passa el joc a la RETRO</h2>
+<p>Fes servir <strong>Chrome</strong> o <strong>Edge</strong>.</p>
+<ol>
+<li>Connecta la RETRO a l'ordinador amb el cable USB i engega-la.</li>
+<li>A MakeCode, prem <strong>Download</strong>.</li>
+<li>Si et demana el maquinari, tria <strong>F4</strong>.</li>
+<li>A la llista de dispositius, tria <strong>Arcade (app)</strong> i prem <strong>Connecta</strong>.</li>
+<li>Espera que acabi. Si no troba la consola, prem <strong>reset</strong> a la RETRO i torna a prémer <strong>Download</strong>.</li>
+</ol>
+<h2 id="si-alguna-cosa-no-funciona">Si alguna cosa no funciona</h2>
+<table>
+<thead>
+<tr>
+<th>Què passa</th>
+<th>Què has de revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El cistell no es mou</td>
+<td>Falta <code>move cistell with buttons</code> a <code>on start</code>.</td>
+</tr>
+<tr>
+<td>El cistell puja i baixa</td>
+<td>A <code>move cistell with buttons</code>, <strong>vy</strong> ha de ser 0.</td>
+</tr>
+<tr>
+<td>El cistell surt de la pantalla</td>
+<td>Falta <code>set cistell stay in screen ON</code>.</td>
+</tr>
+<tr>
+<td>No cau res</td>
+<td>Revisa el bloc <code>on game update every 800 ms</code> i que la fruita tingui <strong>vy 50</strong>.</td>
+</tr>
+<tr>
+<td>Les taronges cauen totes pel mateix lloc</td>
+<td>A la x, has de posar <code>pick random 10 to 150</code>, no un número.</td>
+</tr>
+<tr>
+<td>Les taronges apareixen a baix</td>
+<td>La <strong>y</strong> ha de ser 0.</td>
+</tr>
+<tr>
+<td>Les taronges no s'agafen</td>
+<td>Al bloc <code>on sprite … overlaps</code>, el primer tipus ha de ser <strong>Player</strong> i el segon, <strong>Food</strong>. La taronja ha de ser de tipus Food.</td>
+</tr>
+<tr>
+<td>No guanyes en arribar a 20</td>
+<td>L'<code>if</code> ha d'anar dins del bloc de les taronges, i el <code>game over</code> ha de dir <strong>WIN</strong>.</td>
+</tr>
+<tr>
+<td>Les pedres no treuen vides</td>
+<td>Les pedres han de ser de tipus <strong>Enemy</strong>, i el bloc, <code>overlaps otherSprite of kind Enemy</code>.</td>
+</tr>
+<tr>
+<td>Hi ha blocs grisos o un triangle groc</td>
+<td>Un bloc no està ben encaixat. Arrossega'l fins que faci «clic».</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reptes-per-millorar-el-joc">Reptes per millorar el joc</h2>
+<table>
+<thead>
+<tr>
+<th>Repte</th>
+<th>Pista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cada vegada més ràpid</td>
+<td>A les taronges, posa la <strong>vy</strong> a <code>50 + score</code>. Com més punts, més ràpid cauen.</td>
+</tr>
+<tr>
+<td>So en agafar fruita</td>
+<td><strong>Music</strong> › <code>play sound … in background</code> dins del bloc de les taronges.</td>
+</tr>
+<tr>
+<td>Fruita que fa punts dobles</td>
+<td>Un tercer <code>on game update every 5000 ms</code> amb una fruita d'un tipus nou (per exemple, una maduixa) que val 2 punts.</td>
+</tr>
+<tr>
+<td>Una vida extra</td>
+<td>Un cor que cau de tant en tant i que, si l'agafes, fa <code>change life by 1</code>.</td>
+</tr>
+<tr>
+<td>Un fons dibuixat</td>
+<td><strong>Scene</strong> › <code>set background image to</code> i dibuixa un cel amb núvols.</td>
+</tr>
+</tbody>
+</table>
+</main>
+</div>
+<footer class="peu">
+  <a href="../../index.html">← Tots els jocs</a> · <a href="manual.pdf" download>Manual en PDF</a>
+</footer>
+</body>
+</html>

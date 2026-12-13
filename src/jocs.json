@@ -1,5 +1,26 @@
 [
   {
+    "id": "pluja-de-fruita",
+    "titol": "Pluja de fruita",
+    "resum": "Mou el cistell per recollir 20 taronges que cauen del cel i esquiva les pedres.",
+    "estrelles": 1,
+    "dificultat": "Fàcil",
+    "abans": "res, és un bon primer joc.",
+    "peces": 1,
+    "llargada": "Curt",
+    "aprens": [
+      "Fer caure sprites",
+      "Llocs a l'atzar",
+      "Esborrar el que surt de la pantalla",
+      "Guanyar amb una puntuació"
+    ],
+    "depen": [],
+    "ruta": [
+      0,
+      0
+    ]
+  },
+  {
     "id": "batalla-aeria",
     "titol": "Batalla aèria",
     "resum": "Pilota una nau espacial i destrueix els enemics que cauen del cel.",

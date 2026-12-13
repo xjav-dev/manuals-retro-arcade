@@ -86,5 +86,13 @@
   "Funció construirMur": "pas4-mur.png",
   "Bloc on sprite of kind Pilota overlaps otherSprite of kind Mao": "pas5-maons.png",
   "Bloc dels maons acabat, amb el canvi de nivell": "pas6-nivells.png"
+ },
+ "pluja-de-fruita": {
+  "Captura del joc Pluja de fruita: el cistell, taronges i una pedra que cauen": "joc.png",
+  "Bloc on start complet": "pas1-on-start.png",
+  "Bloc on game update every 800 ms amb la taronja": "pas2-fruita.png",
+  "Bloc on sprite of kind Player overlaps otherSprite of kind Food": "pas3-agafar.png",
+  "Bloc on game update every 2000 ms amb la pedra": "pas4-pedres.png",
+  "Bloc on sprite of kind Player overlaps otherSprite of kind Enemy": "pas4-xoc.png"
  }
 }
