@@ -65,5 +65,16 @@
   "Funció tornarAlPrincipi": "pas4-tornar.png",
   "Bloc on start complet": "on-start.png",
   "Bloc on sprite of kind Player overlaps otherSprite of kind Enemy": "pas5-picada.png"
+ },
+ "la-serp": {
+  "Captura del joc La serp: una serp verda llarga i una poma": "joc.png",
+  "Bloc on start complet": "pas1-on-start.png",
+  "Funció mourePoma": "pas2-mourepoma.png",
+  "Inici de la funció moure: on anirà el cap": "pas3-moure-inici.png",
+  "Final de la funció moure: cap nou, menjar o treure la cua": "pas3-moure-cap.png",
+  "Bloc on game update every 150 ms": "pas3-interval.png",
+  "Bloc on up button pressed": "pas4-amunt.png",
+  "Blocs de xoc amb la vora i amb el cos": "pas6-xocs.png",
+  "Funció moure sencera": "moure-complet.png"
  }
 }

@@ -126,6 +126,32 @@
     ]
   },
   {
+    "id": "la-serp",
+    "titol": "La serp",
+    "resum": "Menja pomes per fer créixer la serp sense tocar les vores ni mossegar-te la cua.",
+    "estrelles": 3,
+    "dificultat": "Difícil",
+    "abans": "Batalla aèria i El ratolí golafre.",
+    "peces": 2,
+    "llargada": "Mitjà",
+    "aprens": [
+      "Llistes de sprites",
+      "Afegir i treure d'una llista",
+      "Moure's per caselles",
+      "Xocs amb un bucle"
+    ],
+    "depen": [
+      {
+        "id": "ratoli-golafre",
+        "porta": "llistes i bucle per a cada element"
+      }
+    ],
+    "ruta": [
+      0,
+      4
+    ]
+  },
+  {
     "id": "tetris",
     "titol": "Tetris",
     "resum": "Col·loca les peces que cauen i completa files senceres per guanyar punts.",
@@ -145,14 +171,14 @@
         "porta": "temporitzadors i atzar"
       },
       {
-        "id": "ratoli-golafre",
-        "porta": "llistes",
+        "id": "la-serp",
+        "porta": "llistes de sprites",
         "tipus": "recomanat"
       }
     ],
     "ruta": [
       1,
-      3
+      4
     ]
   }
 ]

@@ -11,6 +11,7 @@ Manuals pas a pas per crear jocs amb blocs a [MakeCode Arcade](https://arcade.ma
 | Duel de pales | ★★☆ Mitjana | 🧩🧩 Mitjà | [web](jocs/duel-de-pales/index.html) | [PDF](jocs/duel-de-pales/manual.pdf) |
 | Bombes al laberint | ★★☆ Mitjana | 🧩🧩 Mitjà | [web](jocs/bombes-al-laberint/index.html) | [PDF](jocs/bombes-al-laberint/manual.pdf) |
 | El ratolí golafre | ★★☆ Mitjana | 🧩🧩 Mitjà | [web](jocs/ratoli-golafre/index.html) | [PDF](jocs/ratoli-golafre/manual.pdf) |
+| La serp | ★★★ Difícil | 🧩🧩 Mitjà | [web](jocs/la-serp/index.html) | [PDF](jocs/la-serp/manual.pdf) |
 | Tetris | ★★★ Difícil | 🧩🧩🧩 Llarg | [web](jocs/tetris/index.html) | [PDF](jocs/tetris/manual.pdf) |
 
 Per saber per quin joc començar, mireu el **[full de ruta](ruta/index.html)** ([PDF](ruta/full-de-ruta.pdf)): un diagrama que mostra quins jocs cal haver fet abans de cadascun i què s'hi aprèn.

@@ -289,6 +289,7 @@ def pagina_ruta(jocs):
     <li><b>Corre i salta.</b> Gravetat, coses a l'atzar i accions que es repeteixen cada pocs mil·lisegons.</li>
     <li><b>Bombes al laberint.</b> El primer mapa de rajoles i les primeres funcions pròpies.</li>
     <li><b>El ratolí golafre.</b> Torna a fer servir el mapa de rajoles i et presenta les llistes.</li>
+    <li><b>La serp.</b> Tot el cos de la serp és una llista: hi afegeixes el cap i en treus la cua a cada salt.</li>
     <li><b>Tetris.</b> El repte final: tot el joc funciona amb una llista de 200 caselles.</li>
   </ol>
   <p class="apart"><b>Duel de pales</b> el pots fer quan vulguis després de Batalla aèria. És per jugar <b>dues persones amb una sola consola</b>: un mou la pala amb la creu i l'altre amb els botons A i B. Busca un company per provar-lo!</p>

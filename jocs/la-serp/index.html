@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La serp · Manual de l'alumne · RETRO Arcade</title>
+<link rel="stylesheet" href="../../assets/estil.css">
+</head>
+<body class="manual">
+<header class="cap">
+  <a class="tornar" href="../../index.html">← Tots els jocs</a> <a class="tornar" href="../../ruta/index.html">· 🗺️ Full de ruta</a>
+  <p class="avant">Manual de l'alumne · MakeCode Arcade i RETRO Arcade</p>
+  <h1>La serp</h1>
+  <p class="xips"><span class="xip">Dificultat: <b>★★★ Difícil</b></span>
+  <span class="xip">Llargada: <b>🧩🧩 Mitjà</b></span></p>
+  <a class="boto-pdf" href="manual.pdf" download>📄 Descarrega el manual en PDF</a>
+</header>
+<div class="cos">
+<nav class="index" aria-label="Apartats del manual">
+  <p><b>En aquest manual</b></p>
+  <ol>
+<li><a href="#el-joc-que-faras">El joc que faràs</a></li>
+<li><a href="#abans-de-comencar">Abans de començar</a></li>
+<li><a href="#pas-1-la-serp-de-tres-trossos">Pas 1. La serp de tres trossos</a></li>
+<li><a href="#pas-2-la-poma">Pas 2. La poma</a></li>
+<li><a href="#pas-3-fes-moure-la-serp">Pas 3. Fes moure la serp</a></li>
+<li><a href="#pas-4-gira-amb-la-creu">Pas 4. Gira amb la creu</a></li>
+<li><a href="#pas-5-xocar-amb-la-vora-i-amb-la-cua">Pas 5. Xocar amb la vora i amb la cua</a></li>
+<li><a href="#pas-6-passa-el-joc-a-la-retro">Pas 6. Passa el joc a la RETRO</a></li>
+<li><a href="#si-alguna-cosa-no-funciona">Si alguna cosa no funciona</a></li>
+<li><a href="#reptes-per-millorar-el-joc">Reptes per millorar el joc</a></li>
+  </ol>
+</nav>
+<main class="contingut">
+<h2 id="el-joc-que-faras">El joc que faràs</h2>
+<p><strong>Objectiu del joc:</strong> guies una serp verda per la pantalla. Cada poma que et menges et dona 1 punt i fa la serp un tros més llarga. Si toques la vora de la pantalla o et mossegues la cua, s'acaba la partida. Quants punts pots fer? És un joc inspirat en el clàssic joc de la serp dels primers telèfons mòbils.</p>
+<figure><img src="img/joc.png" alt="Captura del joc La serp: una serp verda llarga i una poma"></figure>
+
+<table>
+<thead>
+<tr>
+<th>Dificultat</th>
+<th>★★★ Difícil</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Llargada</strong></td>
+<td>🧩🧩 Mitjà</td>
+</tr>
+<tr>
+<td><strong>Què has de saber abans</strong></td>
+<td>Haver fet Batalla aèria i El ratolí golafre (per saber fer un bucle per a cada element d'una llista).</td>
+</tr>
+<tr>
+<td><strong>Què aprendràs</strong></td>
+<td>Guardar el cos de la serp en una llista de sprites, afegir i treure elements d'una llista, moure un personatge a salts de casella en casella i comprovar xocs amb un bucle.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="abans-de-comencar">Abans de començar</h2>
+<p>Faràs aquest joc en 6 passos. Prova'l cada vegada que el manual t'ho digui.</p>
+<p><strong>Tres idees noves</strong></p>
+<ul>
+<li><strong>La serp és una llista.</strong> Cada tros del cos és un sprite verd de 8 × 8 píxels. La llista <code>cos</code> els guarda en ordre: el primer (posició <strong>0</strong>) és el cap i l'últim és la cua.</li>
+<li><strong>La serp es mou a salts.</strong> No llisca com la nau de Batalla aèria: cada 150 mil·lisegons fa un salt d'una casella. I no cal moure tots els trossos! N'hi ha prou de posar un <strong>cap nou</strong> al davant i <strong>treure la cua</strong> del final. Sembla que tota la serp hagi avançat.</li>
+<li><strong>La direcció són dos números.</strong> <code>dx</code> diu si va cap a la dreta (1) o cap a l'esquerra (-1). <code>dy</code> diu si va avall (1) o amunt (-1). Quan un val 1 o -1, l'altre val 0.</li>
+</ul>
+<p><strong>La pantalla és una graella.</strong> La pantalla fa 160 × 120 píxels. Si la partim en caselles de 8, hi ha 20 columnes i 15 files. El centre d'una casella sempre és un múltiple de 8 més 4: 4, 12, 20, 28… Per això veuràs tants <code>× 8</code> i <code>+ 4</code> als blocs.</p>
+<p><strong>Obre el projecte</strong></p>
+<ol>
+<li>Entra a <strong>arcade.makecode.com</strong>, prem <strong>New Project</strong> i posa-li el nom <code>La serp</code>.</li>
+<li>Treballa a la pestanya <strong>Blocks</strong>.</li>
+<li>Crea aquestes variables a <strong>Variables › Make a Variable…</strong>: <code>cos</code>, <code>cap</code>, <code>cua</code>, <code>poma</code>, <code>dx</code>, <code>dy</code>, <code>novaDx</code>, <code>novaDy</code>, <code>nouX</code>, <code>nouY</code>.</li>
+</ol>
+<p>Al simulador: <strong>fletxes</strong> = creu.</p>
+<h2 id="pas-1-la-serp-de-tres-trossos">Pas 1. La serp de tres trossos</h2>
+<ol>
+<li>Dins d'<code>on start</code>, posa <strong>Scene</strong> › <code>set background color to</code> i tria el <strong>negre</strong>.</li>
+<li>Posa <code>set dx to 1</code>, <code>set dy to 0</code>, <code>set novaDx to 1</code> i <code>set novaDy to 0</code>. La serp començarà anant cap a la dreta.</li>
+<li>Posa <code>set cos to</code> i, al forat, <strong>Advanced › Arrays</strong> › <code>empty array</code>. Ara <code>cos</code> és una llista buida.</li>
+<li>Posa <strong>Loops</strong> › <code>for index from 0 to 2</code>. A dins:<ul>
+<li><code>set cap to sprite [ ] of kind Player</code>. Dibuixa un quadrat verd de <strong>8 × 8</strong> caselles. Si vols, deixa buides les quatre cantonades.</li>
+<li><strong>Sprites</strong> › <code>set cap position to x … y 60</code>. A la x hi poses <code>84 - index × 8</code> (dos blocs de <strong>Math</strong>). Per a index 0, 1 i 2 dona 84, 76 i 68: tres trossos l'un al costat de l'altre.</li>
+<li><strong>Arrays</strong> › <code>cos add value cap to end</code>. Cada tros nou va al final de la llista.</li>
+</ul>
+</li>
+</ol>
+<p>Així ha de quedar <code>on start</code>. Els tres últims blocs (la poma) els afegiràs al pas 2.</p>
+<figure><img src="img/pas1-on-start.png" alt="Bloc on start complet"></figure>
+
+<p><strong>Prova-ho:</strong> prem ▶. Has de veure tres quadrats verds enganxats al mig de la pantalla, sobre fons negre.</p>
+<h2 id="pas-2-la-poma">Pas 2. La poma</h2>
+<ol>
+<li>Crea una funció a <strong>Advanced › Functions › Make a Function…</strong> i posa-li el nom <code>mourePoma</code>.</li>
+<li>
+<p>A dins, posa <code>set poma position to x … y …</code>:</p>
+<ul>
+<li>a la x: <code>pick random 0 to 19</code> × 8 + 4</li>
+<li>a la y: <code>pick random 0 to 14</code> × 8 + 4</li>
+</ul>
+<p>Així la poma surt en una casella a l'atzar, sempre al centre, igual que els trossos de la serp.</p>
+</li>
+</ol>
+<figure><img src="img/pas2-mourepoma.png" alt="Funció mourePoma"></figure>
+
+<ol start="3">
+<li>A <code>on start</code>, <strong>sota</strong> el bucle (no a dins!), posa:<ul>
+<li><code>set poma to sprite [ ] of kind Food</code>. Dibuixa una poma vermella de 8 × 8.</li>
+<li><code>call mourePoma</code>.</li>
+<li><strong>Info</strong> › <code>set score to 0</code>.</li>
+</ul>
+</li>
+</ol>
+<p><strong>Prova-ho:</strong> prem ▶ unes quantes vegades. La poma ha de sortir cada vegada en un lloc diferent.</p>
+<h2 id="pas-3-fes-moure-la-serp">Pas 3. Fes moure la serp</h2>
+<p>Crea una funció nova que es digui <code>moure</code>. Fa un salt de la serp.</p>
+<p><strong>Primer, calcula on anirà el cap.</strong> Dins de <code>moure</code>, posa:</p>
+<ol>
+<li><code>set dx to novaDx</code> i <code>set dy to novaDy</code>. Ara no fan res: els entendràs al pas 4.</li>
+<li><code>set nouX to</code> … la x del cap més <code>dx × 8</code>. La x del cap es fa amb <strong>Sprites</strong> › <code>mySprite x</code>, i a dins hi poses <strong>Arrays</strong> › <code>cos get value at 0</code> (el primer de la llista, que és el cap).</li>
+<li><code>set nouY to</code> … el mateix amb la <strong>y</strong> i <code>dy × 8</code>.</li>
+</ol>
+<figure><img src="img/pas3-moure-inici.png" alt="Inici de la funció moure: on anirà el cap"></figure>
+
+<p><strong>Després, posa el cap nou i treu la cua.</strong> Continua a sota, dins de <code>moure</code>:</p>
+<ol>
+<li><code>set cap to sprite [ ] of kind Player</code>, amb el mateix quadrat verd. Pots fer clic dret al bloc d'<code>on start</code> i triar <strong>Duplicate</strong>.</li>
+<li><code>set cap position to x nouX y nouY</code>.</li>
+<li><strong>Arrays</strong> › <code>cos insert at 0 value cap</code>. El cap nou passa a ser el primer de la llista.</li>
+<li><strong>Logic</strong> › <code>if … then … else</code>. La condició és <code>nouX = poma x</code> <strong>and</strong> <code>nouY = poma y</code>: el cap és damunt de la poma.<ul>
+<li>A <strong>then</strong> (s'ha menjat la poma): <code>change score by 1</code> i <code>call mourePoma</code>. No treus la cua, i per això la serp creix un tros.</li>
+<li>A <strong>else</strong> (no ha menjat): <code>set cua to</code> <strong>Arrays</strong> › <code>get and remove last value from cos</code>, i després <strong>Sprites</strong> › <code>destroy cua</code>. La serp té la mateixa llargada que abans.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas3-moure-cap.png" alt="Final de la funció moure: cap nou, menjar o treure la cua"></figure>
+
+<ol start="5">
+<li>Fora de la funció, posa <strong>Game</strong> › <code>on game update every 150 ms</code> i, a dins, <code>call moure</code>.</li>
+</ol>
+<figure><img src="img/pas3-interval.png" alt="Bloc on game update every 150 ms"></figure>
+
+<p><strong>Prova-ho:</strong> la serp avança cap a la dreta, casella a casella. Si passa per damunt de la poma, se la menja, suma un punt i es fa un tros més llarga. Quan arriba a la vora, surt de la pantalla: ho arreglaràs al pas 5.</p>
+<h2 id="pas-4-gira-amb-la-creu">Pas 4. Gira amb la creu</h2>
+<ol>
+<li>Posa <strong>Controller</strong> › <code>on up button pressed</code>. A dins: <code>if dy = 0 then</code> → <code>set novaDx to 0</code> i <code>set novaDy to -1</code>.</li>
+</ol>
+<figure><img src="img/pas4-amunt.png" alt="Bloc on up button pressed"></figure>
+
+<ol start="2">
+<li>Fes els altres tres botons. Pots duplicar el bloc i canviar-ne els valors:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Botó</th>
+<th>Condició de l'if</th>
+<th>novaDx</th>
+<th>novaDy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>up</td>
+<td>dy = 0</td>
+<td>0</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>down</td>
+<td>dy = 0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>left</td>
+<td>dx = 0</td>
+<td>-1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>right</td>
+<td>dx = 0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Per què cal l'if?</strong> Una serp que va cap a la dreta no pot girar de cop cap a l'esquerra: es mossegaria a si mateixa. Només pot girar amunt o avall. L'<code>if</code> només deixa girar cap als costats.</p>
+<p><strong>Per què novaDx i no dx?</strong> Si prems dues fletxes molt de pressa entre dos salts, la serp podria fer mitja volta. Per això els botons només guarden la direcció <strong>nova</strong>, i <code>moure</code> la fa servir al principi de cada salt. Així la serp gira com a molt una vegada per salt.</p>
+<p><strong>Prova-ho:</strong> gira amb les quatre fletxes. Prova de girar cap enrere: no ha de passar res.</p>
+<h2 id="pas-5-xocar-amb-la-vora-i-amb-la-cua">Pas 5. Xocar amb la vora i amb la cua</h2>
+<p>Dins de <code>moure</code>, <strong>entre</strong> <code>set nouY</code> i <code>set cap to sprite</code>, afegeix dos blocs. Han d'anar abans de posar el cap nou: si no, el cap xocaria amb ell mateix.</p>
+<ol>
+<li><code>if … then</code> → <strong>Game</strong> › <code>game over</code> (LOSE). La condició és <code>nouX &lt; 0</code> <strong>or</strong> <code>nouX &gt; 160</code> <strong>or</strong> <code>nouY &lt; 0</code> <strong>or</strong> <code>nouY &gt; 120</code>: el cap nou sortiria de la pantalla. Necessites tres blocs <code>or</code> de <strong>Logic</strong>, l'un dins de l'altre.</li>
+<li><strong>Loops</strong> › <code>for element value of list</code>. Canvia <code>value</code> per <code>tros</code> i posa-hi la llista <code>cos</code>. A dins: <code>if tros x = nouX and tros y = nouY then</code> → <code>game over</code>. Vol dir: si algun tros del cos ja és a la casella on va el cap, la serp s'ha mossegat.</li>
+</ol>
+<figure><img src="img/pas6-xocs.png" alt="Blocs de xoc amb la vora i amb el cos"></figure>
+
+<p>Així queda la funció <code>moure</code> sencera:</p>
+<figure><img src="img/moure-complet.png" alt="Funció moure sencera"></figure>
+
+<p><strong>Prova-ho:</strong> porta la serp contra una vora: s'ha d'acabar la partida. Torna a començar, menja't unes quantes pomes i fes una volta tancada fins a tocar-te el cos: també s'ha d'acabar.</p>
+<h2 id="pas-6-passa-el-joc-a-la-retro">Pas 6. Passa el joc a la RETRO</h2>
+<p>Fes servir <strong>Chrome</strong> o <strong>Edge</strong>.</p>
+<ol>
+<li>Connecta la RETRO a l'ordinador amb el cable USB i engega-la.</li>
+<li>A MakeCode, prem <strong>Download</strong>.</li>
+<li>Si et demana el maquinari, tria <strong>F4</strong>.</li>
+<li>A la llista de dispositius, tria <strong>Arcade (app)</strong> i prem <strong>Connecta</strong>.</li>
+<li>Espera que acabi. Si no troba la consola, prem <strong>reset</strong> a la RETRO i torna a prémer <strong>Download</strong>.</li>
+</ol>
+<h2 id="si-alguna-cosa-no-funciona">Si alguna cosa no funciona</h2>
+<table>
+<thead>
+<tr>
+<th>Què passa</th>
+<th>Què has de revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La serp no es mou</td>
+<td>Falta <code>on game update every 150 ms</code> amb <code>call moure</code> a dins.</td>
+</tr>
+<tr>
+<td>La serp s'allarga sense parar</td>
+<td>A l'<strong>else</strong> hi ha d'haver <code>set cua to get and remove last value from cos</code> i <code>destroy cua</code>.</td>
+</tr>
+<tr>
+<td>La serp passa per la poma però no se la menja</td>
+<td>A <code>mourePoma</code> ha de ser <code>× 8 + 4</code>, i la serp ha de començar a x 84 i y 60. Si no, el cap i la poma mai no coincideixen.</td>
+</tr>
+<tr>
+<td>Els trossos queden separats o un damunt de l'altre</td>
+<td>El dibuix del tros ha de fer 8 × 8, i a <code>nouX</code> i <code>nouY</code> has de multiplicar per <strong>8</strong>.</td>
+</tr>
+<tr>
+<td>La partida s'acaba només començar</td>
+<td>Els dos blocs de xoc del pas 5 han d'anar <strong>abans</strong> de <code>set cap to sprite</code>.</td>
+</tr>
+<tr>
+<td>La partida s'acaba quan la serp toca la vora per dins</td>
+<td>Revisa la condició: ha de ser <code>&gt; 160</code> i <code>&gt; 120</code>, i <code>&lt; 0</code>.</td>
+</tr>
+<tr>
+<td>En girar molt de pressa fa mitja volta i perds</td>
+<td>Als botons has de canviar <code>novaDx</code> i <code>novaDy</code>, no <code>dx</code> i <code>dy</code>.</td>
+</tr>
+<tr>
+<td>La serp pot girar cap enrere</td>
+<td>Amunt i avall miren <code>dy = 0</code>. Esquerra i dreta miren <code>dx = 0</code>.</td>
+</tr>
+<tr>
+<td>Error a <code>cos get value at 0</code></td>
+<td>La llista <code>cos</code> s'ha de crear a <code>on start</code> abans del bucle.</td>
+</tr>
+<tr>
+<td>Hi ha blocs grisos o un triangle groc</td>
+<td>Un bloc no està ben encaixat. Arrossega'l fins que faci «clic».</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reptes-per-millorar-el-joc">Reptes per millorar el joc</h2>
+<table>
+<thead>
+<tr>
+<th>Repte</th>
+<th>Pista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>So en menjar</td>
+<td><strong>Music</strong> › <code>play sound … in background</code> a la part <strong>then</strong> de l'<code>if</code> de la poma.</td>
+</tr>
+<tr>
+<td>Una serp més llarga al principi</td>
+<td>Canvia el <code>2</code> del bucle d'<code>on start</code> per un número més gran.</td>
+</tr>
+<tr>
+<td>Cada vegada més ràpida</td>
+<td>Substitueix l'interval per <strong>Loops</strong> › <code>forever</code> amb <code>call moure</code> i <code>pause velocitat</code>. Crea la variable <code>velocitat</code> amb 150 i, cada vegada que mengis, fes <code>change velocitat by -5</code>.</td>
+</tr>
+<tr>
+<td>Sense vores</td>
+<td>En lloc de <code>game over</code> quan surts per la dreta, fes <code>set nouX to 4</code>; per l'esquerra, <code>set nouX to 156</code>. Fes el mateix amb la y (4 i 116).</td>
+</tr>
+<tr>
+<td>Una poma d'or</td>
+<td>Un segon sprite d'un tipus nou que val 3 punts i que surt cada 10 segons en una casella a l'atzar.</td>
+</tr>
+</tbody>
+</table>
+</main>
+</div>
+<footer class="peu">
+  <a href="../../index.html">← Tots els jocs</a> · <a href="manual.pdf" download>Manual en PDF</a>
+</footer>
+</body>
+</html>
