@@ -161,7 +161,7 @@ def _etiqueta(x, y, text, recomanat=False):
             f'<text x="{x}" y="{y + 5}" text-anchor="middle">{html.escape(text)}</text></g>')
 
 
-def _fletxa(origen, desti, text, recomanat=False):
+def _fletxa(origen, desti, text, recomanat=False, desp=None):
     """Camí en angle recte d'un joc a un altre, amb la seva etiqueta."""
     ox, oy = _caixa(*origen["ruta"])
     dx, dy = _caixa(*desti["ruta"])
@@ -179,11 +179,16 @@ def _fletxa(origen, desti, text, recomanat=False):
             lx, ly = (ocx + dcx) / 2, mig
         else:
             lx, ly = dcx, (oy + NODE_H + dy) / 2 - 4
-    else:  # salta files: surt pel costat i baixa per un carril lliure
-        x1 = ox + NODE_W if dcx > ocx else ox
+    else:  # salta files: surt pel costat, baixa pel passadís entre columnes i entra per dalt
+        dreta = dcx > ocx
+        x1 = ox + NODE_W if dreta else ox
         y1 = oy + NODE_H / 2
-        cami = f"M{x1},{y1} H{dcx} V{dy - 8}"
-        lx, ly = dcx, (y1 + dy) / 2 + 20
+        gx = x1 + (PAS_X - NODE_W) / 2 if dreta else x1 - (PAS_X - NODE_W) / 2
+        mig = dy - (PAS_Y - NODE_H) / 2
+        cami = f"M{x1},{y1} H{gx} V{mig} H{dcx} V{dy - 8}"
+        lx, ly = (gx + dcx) / 2, mig
+    if desp:  # ajust a mà de l'etiqueta quan en toca una altra
+        lx, ly = lx + desp[0], ly + desp[1]
     classe = "aresta recomanat" if recomanat else "aresta"
     return (f'<path class="{classe}" d="{cami}" marker-end="url(#{"punta-r" if recomanat else "punta"})"/>',
             _etiqueta(lx, ly, text, recomanat))
@@ -214,7 +219,7 @@ def diagrama_ruta(jocs, prefix):
     camins, etiquetes = [], []
     for j in jocs:
         for d in j["depen"]:
-            c, e = _fletxa(per_id[d["id"]], j, d["porta"], d.get("tipus") == "recomanat")
+            c, e = _fletxa(per_id[d["id"]], j, d["porta"], d.get("tipus") == "recomanat", d.get("desp_etiqueta"))
             camins.append(c)
             etiquetes.append(e)
     cols = max(j["ruta"][0] for j in jocs) + 1
@@ -294,6 +299,7 @@ def pagina_ruta(jocs):
   </ol>
   <p class="apart">Si és la primera vegada que programes, pots fer abans <b>Pluja de fruita</b>: és curt i només fa servir blocs bàsics. També va bé per repassar abans de començar els altres.</p>
   <p class="apart"><b>Duel de pales</b> el pots fer quan vulguis després de Batalla aèria. És per jugar <b>dues persones amb una sola consola</b>: un mou la pala amb la creu i l'altre amb els botons A i B. Busca un company per provar-lo! Després, amb el que hi has après dels rebots, pots fer <b>Trenca-maons</b>.</p>
+  <p class="apart">Quan hagis fet <b>Corre i salta</b> i <b>Bombes al laberint</b>, pots fer <b>Salta plataformes</b>: hi ajuntes la gravetat i el mapa de rajoles per crear tres nivells amb una granota que camina animada.</p>
 </section>
 <section class="caixa">
   <h2>Què aprens a cada joc</h2>

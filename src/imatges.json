@@ -94,5 +94,22 @@
   "Bloc on sprite of kind Player overlaps otherSprite of kind Food": "pas3-agafar.png",
   "Bloc on game update every 2000 ms amb la pedra": "pas4-pedres.png",
   "Bloc on sprite of kind Player overlaps otherSprite of kind Enemy": "pas4-xoc.png"
+ },
+ "salta-plataformes": {
+  "Captura del joc Salta plataformes: la granota, les plataformes de gespa, monedes i lava": "joc.png",
+  "Editor de mapes de rajoles amb el nivell 1, la mida 30 per 8 i el nom nivell1": "pas1-editor.png",
+  "Nivell 1 amb Show walls activat: la gespa marcada com a paret": "nivell1-parets.png",
+  "Nivell 1 acabat: gespa, dues basses de lava, monedes i el cofre al final": "nivell1.png",
+  "Bloc on A button pressed que fa saltar la granota si toca a terra": "pas3-salt.png",
+  "Funcions caminar i aturar": "pas4-funcions.png",
+  "Els quatre blocs de la creu: prémer camina i deixar anar atura": "pas4-controls.png",
+  "Funció tornarAlPrincipi": "pas5-tornar.png",
+  "Bloc que recull la moneda i suma un punt": "pas5-moneda.png",
+  "Bloc de la lava: treu una vida i torna a l'inici": "pas5-lava.png",
+  "Nivell 2: més plataformes i tres basses de lava": "nivell2.png",
+  "Nivell 3: basses de lava llargues que cal saltar per les plataformes": "nivell3.png",
+  "Funció carregarNivell que tria el mapa segons el nivell": "pas6-carregar.png",
+  "Bloc on start complet": "pas6-on-start.png",
+  "Bloc del cofre: passa de nivell o guanya al nivell 3": "pas7-cofre.png"
  }
 }

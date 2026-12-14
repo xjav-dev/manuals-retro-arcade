@@ -173,6 +173,44 @@
     ]
   },
   {
+    "id": "salta-plataformes",
+    "titol": "Salta plataformes",
+    "resum": "Porta la granota saltant per les plataformes, recull monedes, esquiva la lava i arriba al cofre dels tres nivells.",
+    "estrelles": 2,
+    "dificultat": "Mitjana",
+    "abans": "Corre i salta i Bombes al laberint.",
+    "peces": 2,
+    "llargada": "Mitjà",
+    "aprens": [
+      "Mons més grans que la pantalla",
+      "Càmera que segueix",
+      "Animacions",
+      "Nivells amb mapes"
+    ],
+    "depen": [
+      {
+        "id": "corre-i-salta",
+        "porta": "gravetat i salts",
+        "desp_etiqueta": [
+          0,
+          -110
+        ]
+      },
+      {
+        "id": "bombes-al-laberint",
+        "porta": "mapa de rajoles i parets",
+        "desp_etiqueta": [
+          185,
+          0
+        ]
+      }
+    ],
+    "ruta": [
+      1,
+      3
+    ]
+  },
+  {
     "id": "la-serp",
     "titol": "La serp",
     "resum": "Menja pomes per fer créixer la serp sense tocar les vores ni mossegar-te la cua.",

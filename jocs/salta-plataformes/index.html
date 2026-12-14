@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salta plataformes · Manual de l'alumne · RETRO Arcade</title>
+<link rel="stylesheet" href="../../assets/estil.css">
+</head>
+<body class="manual">
+<header class="cap">
+  <a class="tornar" href="../../index.html">← Tots els jocs</a> <a class="tornar" href="../../ruta/index.html">· 🗺️ Full de ruta</a>
+  <p class="avant">Manual de l'alumne · MakeCode Arcade i RETRO Arcade</p>
+  <h1>Salta plataformes</h1>
+  <p class="xips"><span class="xip">Dificultat: <b>★★☆ Mitjana</b></span>
+  <span class="xip">Llargada: <b>🧩🧩 Mitjà</b></span></p>
+  <a class="boto-pdf" href="manual.pdf" download>📄 Descarrega el manual en PDF</a>
+</header>
+<div class="cos">
+<nav class="index" aria-label="Apartats del manual">
+  <p><b>En aquest manual</b></p>
+  <ol>
+<li><a href="#el-joc-que-faras">El joc que faràs</a></li>
+<li><a href="#abans-de-comencar">Abans de començar</a></li>
+<li><a href="#pas-1-dibuixa-el-primer-nivell">Pas 1. Dibuixa el primer nivell</a></li>
+<li><a href="#pas-2-la-granota">Pas 2. La granota</a></li>
+<li><a href="#pas-3-salta">Pas 3. Salta!</a></li>
+<li><a href="#pas-4-camina-amb-animacio">Pas 4. Camina amb animació</a></li>
+<li><a href="#pas-5-monedes-lava-i-tornar-a-linici">Pas 5. Monedes, lava i tornar a l&#x27;inici</a></li>
+<li><a href="#pas-6-tres-nivells">Pas 6. Tres nivells</a></li>
+<li><a href="#pas-7-el-cofre">Pas 7. El cofre</a></li>
+<li><a href="#pas-8-passa-el-joc-a-la-retro">Pas 8. Passa el joc a la RETRO</a></li>
+<li><a href="#si-alguna-cosa-no-funciona">Si alguna cosa no funciona</a></li>
+<li><a href="#reptes-per-millorar-el-joc">Reptes per millorar el joc</a></li>
+  </ol>
+</nav>
+<main class="contingut">
+<h2 id="el-joc-que-faras">El joc que faràs</h2>
+<p><strong>Objectiu del joc:</strong> porta la granota d'una punta a l'altra del món saltant per les plataformes. Recull les monedes blaves (cada una val 1 punt) i no caiguis a la lava, que et treu una vida i et torna a l'inici. Quan arribes al <strong>cofre</strong>, passes al nivell següent. Hi ha <strong>3 nivells</strong> i tens <strong>3 vides</strong>. És un joc inspirat en els clàssics jocs de plataformes.</p>
+<figure><img src="img/joc.png" alt="Captura del joc Salta plataformes: la granota, les plataformes de gespa, monedes i lava"></figure>
+
+<table>
+<thead>
+<tr>
+<th>Dificultat</th>
+<th>★★☆ Mitjana</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Llargada</strong></td>
+<td>🧩🧩 Mitjà</td>
+</tr>
+<tr>
+<td><strong>Què has de saber abans</strong></td>
+<td>Haver fet Corre i salta (gravetat i salts) i Bombes al laberint (mapa de rajoles i parets).</td>
+</tr>
+<tr>
+<td><strong>Què aprendràs</strong></td>
+<td>Dibuixar mons més grans que la pantalla, fer que la càmera segueixi el personatge, animar un sprite mentre camina i passar de nivell canviant de mapa.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="abans-de-comencar">Abans de començar</h2>
+<p>Faràs aquest joc en 8 passos. Prova'l cada vegada que el manual t'ho digui.</p>
+<p><strong>Tres idees noves</strong></p>
+<ul>
+<li><strong>Un món més gran que la pantalla.</strong> El mapa de cada nivell fa <strong>30 caselles d'ample i 8 d'alt</strong>. A la pantalla només n'hi caben 10 d'ample, així que la càmera seguirà la granota mentre camina.</li>
+<li><strong>Parets per trepitjar.</strong> Com a Bombes al laberint, les rajoles poden ser <strong>parets</strong>. Aquí la gespa serà paret: la granota s'hi aguanta a sobre i no la travessa. La lava, les monedes i el cofre <strong>no</strong> són parets.</li>
+<li><strong>Una animació.</strong> Mentre camina, la granota canviarà entre dues imatges cada 150 mil·lisegons. Quan deixes anar la creu, l'animació s'atura.</li>
+</ul>
+<p><strong>Recorda com salta un sprite.</strong> Com a Corre i salta, la <strong>ay</strong> (acceleració cap avall) fa de gravetat, i una <strong>vy</strong> negativa fa que el sprite pugi. Només deixarem saltar la granota quan toca a terra.</p>
+<p><strong>Obre el projecte</strong></p>
+<ol>
+<li>Entra a <strong>arcade.makecode.com</strong>, prem <strong>New Project</strong> i posa-li el nom <code>Salta plataformes</code>.</li>
+<li>Treballa a la pestanya <strong>Blocks</strong>.</li>
+<li>Crea aquestes variables a <strong>Variables › Make a Variable…</strong>: <code>granota</code> i <code>nivell</code>.</li>
+</ol>
+<p>Al simulador: <strong>fletxes</strong> = creu, <strong>espai</strong> = botó A.</p>
+<h2 id="pas-1-dibuixa-el-primer-nivell">Pas 1. Dibuixa el primer nivell</h2>
+<p>El món del joc és un <strong>mapa de rajoles</strong> (tilemap). El dibuixaràs a la pestanya <strong>Assets</strong>.</p>
+<ol>
+<li>A dalt, prem <strong>Assets</strong>. Prem el quadre verd <strong>+</strong> i tria <strong>Tilemap</strong>.</li>
+<li>A baix a l'esquerra hi ha la mida del mapa. Canvia-la a <strong>30</strong> d'ample i <strong>8</strong> d'alt.</li>
+<li>A baix, al quadre del nom, escriu <code>nivell1</code>.</li>
+<li>A l'esquerra, prem <strong>Gallery</strong> i busca aquestes rajoles al desplegable de categories:<ul>
+<li><strong>Gespa</strong>: a <strong>Forest</strong>, la gespa verda amb floretes grogues.</li>
+<li><strong>Moneda</strong> (quadre blau) i <strong>cofre</strong>: a <strong>Dungeon</strong>.</li>
+<li><strong>Lava</strong> (vermella i groga): a <strong>Miscellaneous</strong> o a <strong>Dungeon</strong>.</li>
+</ul>
+</li>
+<li>Amb el <strong>llapis</strong>, dibuixa el nivell com a la imatge de sota. El terra va a la fila de baix de tot. Deixa lliure la casella on començarà la granota: la <strong>segona columna</strong>, a la <strong>penúltima fila</strong>.</li>
+<li>Ara les parets. Tria l'eina de <strong>parets</strong> (el botó amb un cub, al costat del quadre de la rajola) i pinta per sobre de <strong>tota la gespa</strong>. Activa <strong>Show walls</strong>, a dalt a la dreta, per veure on n'has posat.</li>
+<li>Prem <strong>Done</strong>.</li>
+</ol>
+<figure><img src="img/pas1-editor.png" alt="Editor de mapes de rajoles amb el nivell 1, la mida 30 per 8 i el nom nivell1"></figure>
+
+<figure><img src="img/nivell1-parets.png" alt="Nivell 1 amb Show walls activat: la gespa marcada com a paret"></figure>
+
+<figure><img src="img/nivell1.png" alt="Nivell 1 acabat: gespa, dues basses de lava, monedes i el cofre al final"></figure>
+
+<p>No posis parets damunt de la lava, les monedes ni el cofre: si no, la granota no els podrà tocar.</p>
+<h2 id="pas-2-la-granota">Pas 2. La granota</h2>
+<p>Torna a <strong>Blocks</strong>. Dins d'<code>on start</code>, posa:</p>
+<ol>
+<li><strong>Scene</strong> › <code>set background color to</code> i tria el <strong>blau cel</strong>.</li>
+<li><strong>Variables</strong> › <code>set granota to</code> i, al forat, <strong>Sprites</strong> › <code>sprite [ ] of kind Player</code>. Clica el quadre gris i dibuixa una granota verda de <strong>16 × 16</strong> caselles.</li>
+<li><strong>Controller</strong> › <code>move granota with buttons</code>. Clica el ⊕ i posa <strong>vx 80</strong> i <strong>vy 0</strong>: la granota només caminarà cap als costats.</li>
+<li><strong>Sprites</strong> › <code>set granota x to 0</code>. Al desplegable, canvia <strong>x</strong> per <strong>ay (acceleration y)</strong> i posa <strong>350</strong>. Aquesta és la gravetat.</li>
+<li><strong>Scene</strong> › <code>camera follow sprite granota</code>.</li>
+<li><strong>Scene</strong> › <code>set tilemap to</code>. Clica el quadre gris, ves a <strong>My Assets</strong> i tria <code>nivell1</code>.</li>
+<li><strong>Scene</strong> › <code>place granota on top of</code>. Al forat, posa <strong>Scene</strong> › <code>tilemap col 0 row 0</code> i canvia-ho a <strong>col 1</strong> i <strong>row 6</strong>. Les columnes i les files es compten des de 0.</li>
+</ol>
+<p>El bloc <code>on start</code> acabat el veuràs al pas 6, quan hi afegeixis els nivells.</p>
+<p><strong>Prova-ho:</strong> la granota ha de caure fins a la gespa i quedar-s'hi a sobre. Camina amb les fletxes: la càmera la segueix.</p>
+<h2 id="pas-3-salta">Pas 3. Salta!</h2>
+<p>Posa <strong>Controller</strong> › <code>on A button pressed</code>. A dins:</p>
+<ol>
+<li><strong>Logic</strong> › <code>if … then</code>.</li>
+<li>A la condició, <strong>Scene</strong> › <code>is granota hitting wall left</code> i canvia <strong>left</strong> per <strong>bottom</strong>. Vol dir: «la granota toca una paret per sota», és a dir, està a terra.</li>
+<li>Dins de l'<code>if</code>, <strong>Sprites</strong> › <code>set granota vy (velocity y) to -200</code>.</li>
+</ol>
+<figure><img src="img/pas3-salt.png" alt="Bloc on A button pressed que fa saltar la granota si toca a terra"></figure>
+
+<p><strong>Prova-ho:</strong> prem l'espai per saltar. Si tornes a prémer-lo enlaire, no ha de fer un segon salt.</p>
+<h2 id="pas-4-camina-amb-animacio">Pas 4. Camina amb animació</h2>
+<p>Faràs dues <strong>funcions</strong>: una per fer caminar la granota i una altra per aturar-la.</p>
+<ol>
+<li>Ves a <strong>Advanced</strong> › <strong>Functions</strong> › <strong>Make a Function…</strong>, posa-li el nom <code>caminar</code> i prem <strong>Done</strong>. Fes-ne una altra que es digui <code>aturar</code>.</li>
+<li>Dins de <code>caminar</code>, posa <strong>Animation</strong> › <code>animate granota frames … interval (ms) 150 loop ON</code>. Clica <strong>frames</strong> i dibuixa <strong>dues</strong> imatges de la granota amb les potes en posicions diferents. Truc: dibuixa la primera, prem el botó de duplicar el fotograma i canvia només les potes.</li>
+<li>Dins d'<code>aturar</code>, posa <strong>Animation</strong> › <code>stop all animations on granota</code> i, a sota, <strong>Sprites</strong> › <code>set granota image to</code>. Hi has de dibuixar la granota quieta, igual que a <code>on start</code>.</li>
+</ol>
+<figure><img src="img/pas4-funcions.png" alt="Funcions caminar i aturar"></figure>
+
+<ol start="4">
+<li>Ara posa quatre blocs <strong>Controller</strong> › <code>on … button pressed</code>:<ul>
+<li><code>on left button pressed</code> i <code>on right button pressed</code>: a dins, <strong>Functions</strong> › <code>call caminar</code>.</li>
+<li><code>on left button released</code> i <code>on right button released</code> (canvia <strong>pressed</strong> per <strong>released</strong>): a dins, <code>call aturar</code>.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas4-controls.png" alt="Els quatre blocs de la creu: prémer camina i deixar anar atura"></figure>
+
+<p><strong>Prova-ho:</strong> quan camines, la granota mou les potes. Quan deixes anar la fletxa, es queda quieta.</p>
+<h2 id="pas-5-monedes-lava-i-tornar-a-linici">Pas 5. Monedes, lava i tornar a l'inici</h2>
+<ol>
+<li>Fes una funció nova que es digui <code>tornarAlPrincipi</code>. Arrossega-hi el bloc <code>place granota on top of tilemap col 1 row 6</code> que tenies a <code>on start</code>. A sota, afegeix <code>set granota vy (velocity y) to 0</code>, perquè no arribi caient de pressa.</li>
+<li>A <code>on start</code>, al lloc on hi havia el bloc <code>place</code>, posa <code>call tornarAlPrincipi</code>. Afegeix-hi també <strong>Info</strong> › <code>set score to 0</code> i <code>set life to 3</code>.</li>
+</ol>
+<figure><img src="img/pas5-tornar.png" alt="Funció tornarAlPrincipi"></figure>
+
+<ol start="3">
+<li>Posa <strong>Scene</strong> › <code>on sprite of kind Player overlaps [ ] at location</code> i tria la rajola de la <strong>moneda</strong>. A dins:<ul>
+<li><strong>Scene</strong> › <code>set [ ] at [ ]</code>. Tria la rajola <strong>transparent</strong> (la de quadres) i arrossega el <code>location</code> del bloc de dalt fins al segon forat. Així la moneda desapareix.</li>
+<li><strong>Info</strong> › <code>change score by 1</code>.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas5-moneda.png" alt="Bloc que recull la moneda i suma un punt"></figure>
+
+<ol start="4">
+<li>Posa un altre <code>on sprite of kind Player overlaps [ ] at location</code>, ara amb la rajola de la <strong>lava</strong>. A dins:<ul>
+<li><strong>Info</strong> › <code>change life by -1</code>.</li>
+<li><code>call tornarAlPrincipi</code>.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas5-lava.png" alt="Bloc de la lava: treu una vida i torna a l&#x27;inici"></figure>
+
+<p>No cal programar el final de la partida: quan les vides arriben a 0, MakeCode fa sol el <code>game over</code>.</p>
+<p><strong>Prova-ho:</strong> agafa una moneda: ha de desaparèixer i sumar 1 punt. Salta a la lava: perds un cor i tornes a l'inici.</p>
+<h2 id="pas-6-tres-nivells">Pas 6. Tres nivells</h2>
+<ol>
+<li>A <strong>Assets</strong>, selecciona <code>nivell1</code> i prem <strong>Duplicate</strong> dues vegades. Canvia el nom de les còpies a <code>nivell2</code> i <code>nivell3</code> i redibuixa-les com a les imatges. Així ja tenen la mida bona i les parets de la gespa. Recorda posar paret a la gespa nova i treure-la d'on posis lava.</li>
+</ol>
+<figure><img src="img/nivell2.png" alt="Nivell 2: més plataformes i tres basses de lava"></figure>
+
+<figure><img src="img/nivell3.png" alt="Nivell 3: basses de lava llargues que cal saltar per les plataformes"></figure>
+
+<ol start="2">
+<li>Fes una funció nova que es digui <code>carregarNivell</code>. A dins:<ul>
+<li><strong>Logic</strong> › <code>if … then</code>. Prem el ⊕ de baix dues vegades per tenir un <strong>else if</strong> i un <strong>else</strong>.</li>
+<li>A la primera condició, <code>nivell = 1</code>: posa-hi <code>set tilemap to nivell1</code>.</li>
+<li>A l'<strong>else if</strong>, <code>nivell = 2</code>: <code>set tilemap to nivell2</code>.</li>
+<li>A l'<strong>else</strong>: <code>set tilemap to nivell3</code>.</li>
+<li>Després de l'<code>if</code>, a fora, <code>call tornarAlPrincipi</code>.</li>
+</ul>
+</li>
+</ol>
+<figure><img src="img/pas6-carregar.png" alt="Funció carregarNivell que tria el mapa segons el nivell"></figure>
+
+<ol start="3">
+<li>A <code>on start</code>, treu <code>set tilemap to nivell1</code> i <code>call tornarAlPrincipi</code>. Al final, posa <code>set nivell to 1</code> i <code>call carregarNivell</code>. Ha de quedar així:</li>
+</ol>
+<figure><img src="img/pas6-on-start.png" alt="Bloc on start complet"></figure>
+
+<p><strong>Prova-ho:</strong> el joc ha de començar igual, al nivell 1. Per comprovar els altres nivells, canvia un moment <code>set nivell to 1</code> per 2 o per 3. Després torna-ho a deixar a 1.</p>
+<h2 id="pas-7-el-cofre">Pas 7. El cofre</h2>
+<p>Posa un altre <code>on sprite of kind Player overlaps [ ] at location</code> amb la rajola del <strong>cofre</strong>. A dins:</p>
+<ol>
+<li><strong>Logic</strong> › <code>if … then … else</code> (prem el ⊕ una vegada). A la condició, <code>nivell = 3</code>.</li>
+<li>Dins de l'<code>if</code>: <strong>Game</strong> › <code>game over</code> i canvia-ho a <strong>WIN</strong>. Era l'últim nivell!</li>
+<li>Dins de l'<strong>else</strong>: <strong>Variables</strong> › <code>change nivell by 1</code> i <code>call carregarNivell</code>.</li>
+</ol>
+<figure><img src="img/pas7-cofre.png" alt="Bloc del cofre: passa de nivell o guanya al nivell 3"></figure>
+
+<p><strong>Prova-ho:</strong> arriba al cofre del nivell 1: has de passar al nivell 2 i començar a l'esquerra. Al cofre del nivell 3 has de veure «You win!».</p>
+<h2 id="pas-8-passa-el-joc-a-la-retro">Pas 8. Passa el joc a la RETRO</h2>
+<p>Fes servir <strong>Chrome</strong> o <strong>Edge</strong>.</p>
+<ol>
+<li>Connecta la RETRO a l'ordinador amb el cable USB i engega-la.</li>
+<li>A MakeCode, prem <strong>Download</strong>.</li>
+<li>Si et demana el maquinari, tria <strong>F4</strong>.</li>
+<li>A la llista de dispositius, tria <strong>Arcade (app)</strong> i prem <strong>Connecta</strong>.</li>
+<li>Espera que acabi. Si no troba la consola, prem <strong>reset</strong> a la RETRO i torna a prémer <strong>Download</strong>.</li>
+</ol>
+<h2 id="si-alguna-cosa-no-funciona">Si alguna cosa no funciona</h2>
+<table>
+<thead>
+<tr>
+<th>Què passa</th>
+<th>Què has de revisar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>La granota cau i desapareix per sota</td>
+<td>La gespa no és paret. Torna al mapa, tria l'eina de parets i pinta-la.</td>
+</tr>
+<tr>
+<td>La granota no cau, es queda enlaire</td>
+<td>Falta <code>set granota ay (acceleration y) to 350</code> a <code>on start</code>.</td>
+</tr>
+<tr>
+<td>La granota puja i baixa amb les fletxes</td>
+<td>A <code>move granota with buttons</code>, <strong>vy</strong> ha de ser 0.</td>
+</tr>
+<tr>
+<td>La granota no salta</td>
+<td>Al bloc del salt, ha de dir <strong>bottom</strong>, no left. La <strong>vy</strong> ha de ser <strong>-200</strong>, amb el signe menys.</td>
+</tr>
+<tr>
+<td>La granota salta enlaire sense parar</td>
+<td>Falta l'<code>if is granota hitting wall bottom</code>: el <code>set vy</code> ha d'anar a dins.</td>
+</tr>
+<tr>
+<td>La càmera no es mou</td>
+<td>Falta <code>camera follow sprite granota</code> a <code>on start</code>.</td>
+</tr>
+<tr>
+<td>La granota no mou les potes</td>
+<td>Has dibuixat la mateixa imatge dues vegades a <strong>frames</strong>, o falta <code>call caminar</code> als blocs de prémer.</td>
+</tr>
+<tr>
+<td>La granota s'atura però continua movent les potes</td>
+<td>Falten els blocs <code>released</code> amb <code>call aturar</code>.</td>
+</tr>
+<tr>
+<td>Les monedes no desapareixen</td>
+<td>A <code>set [ ] at location</code>, ha d'haver-hi la rajola transparent i el <code>location</code> del bloc de dalt.</td>
+</tr>
+<tr>
+<td>La lava no fa res</td>
+<td>Has posat paret a sobre de la lava. Treu-la: la granota s'ha d'enfonsar una mica per tocar-la.</td>
+</tr>
+<tr>
+<td>Al cofre no passa res</td>
+<td>El cofre no pot ser paret. Revisa també que el bloc tingui la rajola del cofre.</td>
+</tr>
+<tr>
+<td>Al nivell 2 apareixes en un lloc estrany</td>
+<td>La casella de la segona columna, penúltima fila, ha d'estar buida a tots els nivells.</td>
+</tr>
+<tr>
+<td>Hi ha blocs grisos o un triangle groc</td>
+<td>Un bloc no està ben encaixat. Arrossega'l fins que faci «clic».</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reptes-per-millorar-el-joc">Reptes per millorar el joc</h2>
+<table>
+<thead>
+<tr>
+<th>Repte</th>
+<th>Pista</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>So de moneda</td>
+<td><strong>Music</strong> › <code>play sound … in background</code> dins del bloc de la moneda.</td>
+</tr>
+<tr>
+<td>Un quart nivell</td>
+<td>Dibuixa <code>nivell4</code>, afegeix un altre <code>else if</code> a <code>carregarNivell</code> i, al cofre, canvia el 3 per 4.</td>
+</tr>
+<tr>
+<td>Contra rellotge</td>
+<td><strong>Info</strong> › <code>start countdown 60 (s)</code> a <code>on start</code>. Quan s'acaba el temps, la partida s'acaba.</td>
+</tr>
+<tr>
+<td>Una vida extra</td>
+<td>Una rajola nova, per exemple un cor, que fa <code>change life by 1</code> i desapareix com les monedes.</td>
+</tr>
+<tr>
+<td>Un enemic que es passeja</td>
+<td>Un sprite de tipus <code>Enemy</code> amb <strong>vx 30</strong> que canvia de sentit quan toca una paret, i un bloc <code>overlaps</code> que treu una vida.</td>
+</tr>
+<tr>
+<td>Un fons dibuixat</td>
+<td><strong>Scene</strong> › <code>set background image to</code> i dibuixa un cel amb núvols.</td>
+</tr>
+</tbody>
+</table>
+</main>
+</div>
+<footer class="peu">
+  <a href="../../index.html">← Tots els jocs</a> · <a href="manual.pdf" download>Manual en PDF</a>
+</footer>
+</body>
+</html>

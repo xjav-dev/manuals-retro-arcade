@@ -13,6 +13,7 @@ Manuals pas a pas per crear jocs amb blocs a [MakeCode Arcade](https://arcade.ma
 | Trenca-maons | ★★☆ Mitjana | 🧩🧩 Mitjà | [web](jocs/trenca-maons/index.html) | [PDF](jocs/trenca-maons/manual.pdf) |
 | Bombes al laberint | ★★☆ Mitjana | 🧩🧩 Mitjà | [web](jocs/bombes-al-laberint/index.html) | [PDF](jocs/bombes-al-laberint/manual.pdf) |
 | El ratolí golafre | ★★☆ Mitjana | 🧩🧩 Mitjà | [web](jocs/ratoli-golafre/index.html) | [PDF](jocs/ratoli-golafre/manual.pdf) |
+| Salta plataformes | ★★☆ Mitjana | 🧩🧩 Mitjà | [web](jocs/salta-plataformes/index.html) | [PDF](jocs/salta-plataformes/manual.pdf) |
 | La serp | ★★★ Difícil | 🧩🧩 Mitjà | [web](jocs/la-serp/index.html) | [PDF](jocs/la-serp/manual.pdf) |
 | Tetris | ★★★ Difícil | 🧩🧩🧩 Llarg | [web](jocs/tetris/index.html) | [PDF](jocs/tetris/manual.pdf) |
 
